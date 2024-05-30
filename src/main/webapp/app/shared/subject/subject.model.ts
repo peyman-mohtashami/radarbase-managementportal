@@ -17,6 +17,7 @@ export interface Subject {
     group?: string;
     password?: string;
     personName?: string;
+    email?: string;
     project?: Project;
     sources: MinimalSource[];
     attributes?: Record<string, string>;

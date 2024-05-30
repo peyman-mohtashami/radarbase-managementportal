@@ -115,6 +115,10 @@ class Subject(
     @Column(name = "person_name")
     var personName: String? = null
 
+    @JvmField
+    @Column(name = "email")
+    var email: String? = null
+
     val activeProject: Project?
         /**
          * Gets the active project of subject.

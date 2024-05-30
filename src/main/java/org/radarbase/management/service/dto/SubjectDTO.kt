@@ -60,6 +60,7 @@ class SubjectDTO : Serializable {
     var dateOfBirth: LocalDate? = null
     var enrollmentDate: ZonedDateTime? = null
     var personName: String? = null
+    var email: String? = null
 
     @set:JsonSetter(nulls = Nulls.AS_EMPTY)
     var roles: List<RoleDTO> = ArrayList()

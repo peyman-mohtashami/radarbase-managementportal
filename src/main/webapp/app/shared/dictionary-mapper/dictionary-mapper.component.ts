@@ -13,6 +13,7 @@ export class DictionaryMapperComponent implements OnInit, OnDestroy {
 
     @Input() options: string[];
     @Input() eventPrefix: string;
+    @Input() selectableAttributeKey: boolean = true;
     selectedKey: any;
     enteredValue: string;
 

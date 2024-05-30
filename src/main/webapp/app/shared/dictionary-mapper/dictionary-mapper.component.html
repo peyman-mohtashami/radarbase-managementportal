@@ -37,10 +37,12 @@
             </thead>
             <tbody>
             <td>
-                <select [(ngModel)]="selectedKey" class="form-control" required>
+                <select *ngIf="selectableAttributeKey" [(ngModel)]="selectedKey" class="form-control" required>
                     <option [ngValue]="null"></option>
                     <option *ngFor="let key of activeOptions();">{{key}}</option>
                 </select>
+                <input *ngIf="!selectableAttributeKey" type="text" class="form-control" [(ngModel)]="selectedKey"
+                       required>
             </td>
             <td>
                 <input type="text" class="form-control" name="attributeValue"
