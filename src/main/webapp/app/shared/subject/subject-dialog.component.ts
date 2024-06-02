@@ -54,7 +54,7 @@ export class SubjectDialogComponent implements OnInit, OnDestroy {
                 private formatter: NgbDateParserFormatter) {
         this.isSaving = false;
         this.authorities = ['ROLE_USER', 'ROLE_SYS_ADMIN'];
-        this.options = ['Human-readable-identifier', 'participant_group'];
+        this.options = ['Human-readable-identifier', 'participant_group', 'weeks'];
     }
 
     ngOnInit() {
@@ -94,6 +94,7 @@ export class SubjectDialogComponent implements OnInit, OnDestroy {
 
         this.subject.group = this.groupName; //this.project.groups.find(group => group.name === this.groupName)
 
+        console.log('Class: SubjectDialogComponent, Function: save, Line 97 this.subject' , this.subject);
         if (this.subject.id) {
             this.subjectService.update(this.subject)
             .subscribe((res: Subject) =>

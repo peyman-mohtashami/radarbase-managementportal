@@ -33,6 +33,7 @@
             "email": "Email",
             "externalLink": "External Link",
             "externalId": "External Id",
+            "lastPifuDate": "Last PIFU",
             "humanReadableId": "Human Readable ID",
             "enrolmentDate": "Enrolment Date",
             "removed": "Removed",

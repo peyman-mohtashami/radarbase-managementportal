@@ -8,6 +8,8 @@ export interface Subject {
     login?: string;
     externalLink?: string;
     externalId?: string;
+    email?: string;
+    lastPifuDate?: number;
     createdBy?: string;
     createdDate?: Date;
     dateOfBirth?: Date;

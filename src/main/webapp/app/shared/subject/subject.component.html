@@ -252,6 +252,17 @@
                             <ng-container *ngTemplateOutlet="!subject.externalId ? noneAvailable : undefined"></ng-container>
                         </div>
                     </div>
+
+
+                    <div class="subject-row__email">
+                        <span class="subject-row__field-label"
+                              [translate]="'managementPortalApp.subject.email'">
+                        </span>
+                        <div>
+                            {{subject.email ?? '-'}}
+                        </div>
+                    </div>
+
                     <div class="subject-row__status">
                         <span class="subject-row__field-label"
                             [translate]="'managementPortalApp.subject.status.title'">
@@ -279,17 +290,17 @@
                             </span>
                         </div>
                     </div>
-                    <div class="subject-row__sources">
-                        <span class="subject-row__field-label"
-                            [translate]="'managementPortalApp.subject.sources'">
-                        </span>
-                        <div>
-                            <ng-container *ngIf="!subject.sources || subject.sources.length === 0" [ngTemplateOutlet]="noneAvailable"></ng-container>
-                            <span *ngFor="let sources of subject.sources; let last = last">
-                                <a class="form-control-static" [routerLink]="['/source', sources.sourceName ]">{{sources.sourceTypeModel}}: {{sources.sourceName}}</a>{{last ? '' : ', '}}
-                            </span>
-                        </div>
-                    </div>
+<!--                    <div class="subject-row__sources">-->
+<!--                        <span class="subject-row__field-label"-->
+<!--                            [translate]="'managementPortalApp.subject.sources'">-->
+<!--                        </span>-->
+<!--                        <div>-->
+<!--                            <ng-container *ngIf="!subject.sources || subject.sources.length === 0" [ngTemplateOutlet]="noneAvailable"></ng-container>-->
+<!--                            <span *ngFor="let sources of subject.sources; let last = last">-->
+<!--                                <a class="form-control-static" [routerLink]="['/source', sources.sourceName ]">{{sources.sourceTypeModel}}: {{sources.sourceName}}</a>{{last ? '' : ', '}}-->
+<!--                            </span>-->
+<!--                        </div>-->
+<!--                    </div>-->
                     <div class="subject-row__attribute-data">
                         <span class="subject-row__field-label"
                             [translate]="'managementPortalApp.subject.attributeData'">
@@ -310,6 +321,17 @@
                         </div>
                     </div>
                 </div>
+
+                <div class="subject-row__custom">
+                        <span class="subject-row__field-label"
+                              [translate]="'managementPortalApp.subject.lastPifuDate'">
+                        </span>
+                    <div>
+                        {{subject.lastPifuDate ?? '-'}}
+<!--                        <span>On Demand PIFU</span><span>On date 12-02-2024</span>-->
+                    </div>
+                </div>
+
                 <div class="subject-row__actions">
                     <button *ngIf='!isProjectSpecific' [disabled]="subject.status !== 'ACTIVATED'"
                             type="submit"

@@ -33,6 +33,15 @@
                 [(ngModel)]="subject.externalId"
              />
         </div>
+
+        <div class="form-group">
+            <label class="form-control-label"
+                   [translate]="'managementPortalApp.subject.email'"
+                   for="field_email">
+            </label>
+            <input type="email" class="form-control" name="email" id="field_email" [(ngModel)]="subject.email"/>
+        </div>
+
         <div class="form-group" *ngIf="!isInProject">
             <label class="form-control-label"
                    for="field_project"
@@ -96,6 +105,8 @@
         </div>
 
         <jhi-dictionary-mapper [attributes]='subject.attributes' [options]="options" [eventPrefix]='attributeComponentEventPrefix'></jhi-dictionary-mapper>
+<!--        <jhi-dictionary-mapper [selectableAttributeKey]="false" [attributes]='subject.attributes' [options]="options" [eventPrefix]='attributeComponentEventPrefix'></jhi-dictionary-mapper>-->
+
     </div>
     <div class="modal-footer">
         <button type="button" class="btn btn-default" data-dismiss="modal" (click)="clear()">

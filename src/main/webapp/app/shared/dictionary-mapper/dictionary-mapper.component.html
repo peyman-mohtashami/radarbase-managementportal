@@ -41,6 +41,8 @@
                     <option [ngValue]="null"></option>
                     <option *ngFor="let key of activeOptions();">{{key}}</option>
                 </select>
+<!--                <input *ngIf="!selectableAttributeKey" type="text" class="form-control" [(ngModel)]="selectedKey"-->
+<!--                       required>-->
             </td>
             <td>
                 <input type="text" class="form-control" name="attributeValue"

@@ -20,6 +20,7 @@ export class SubjectService {
     }
 
     update(subject: Subject): Observable<Subject> {
+        console.log('Class: SubjectService, Function: discontinue, Line 28 subject' , subject);
         const copy: Subject = Object.assign({}, subject);
         return this.http.put<Subject>(this.resourceUrl, copy);
     }
