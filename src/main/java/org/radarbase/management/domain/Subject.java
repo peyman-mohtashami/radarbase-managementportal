@@ -31,6 +31,7 @@ import javax.persistence.Table;
 import javax.validation.constraints.NotNull;
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.util.Comparator;
 import java.util.HashMap;
@@ -68,6 +69,12 @@ public class Subject extends AbstractEntity implements Serializable {
 
     @Column(name = "external_id")
     private String externalId;
+
+    @Column(name = "email")
+    private String email;
+
+    @Column(name = "lastPifuDate")
+    private LocalDateTime lastPifuDate;
 
     @NotNull
     @Column(name = "removed", nullable = false)
@@ -136,6 +143,14 @@ public class Subject extends AbstractEntity implements Serializable {
         return externalId;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public LocalDateTime getLastPifuDate() {
+        return lastPifuDate;
+    }
+
     public Subject externalId(String enternalId) {
         this.externalId = enternalId;
         return this;
@@ -143,6 +158,14 @@ public class Subject extends AbstractEntity implements Serializable {
 
     public void setExternalId(String externalId) {
         this.externalId = externalId;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setLastPifuDate(LocalDateTime lastPifuDate) {
+        this.lastPifuDate = lastPifuDate;
     }
 
     public Boolean isRemoved() {

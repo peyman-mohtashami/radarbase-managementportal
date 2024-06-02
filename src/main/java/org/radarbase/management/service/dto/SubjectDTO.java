@@ -8,6 +8,7 @@ import com.fasterxml.jackson.annotation.Nulls;
 
 import java.io.Serializable;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -41,6 +42,10 @@ public class SubjectDTO implements Serializable {
     private String externalLink;
 
     private String externalId;
+
+    private String email;
+
+    private LocalDateTime lastPifuDate;
 
     private SubjectStatus status = SubjectStatus.DEACTIVATED;
 
@@ -174,8 +179,24 @@ public class SubjectDTO implements Serializable {
         return externalId;
     }
 
+    public String getEmail() {
+        return email;
+    }
+
+    public LocalDateTime getLastPifuDate() {
+        return lastPifuDate;
+    }
+
     public void setExternalId(String externalId) {
         this.externalId = externalId;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public void setLastPifuDate(LocalDateTime lastPifuDate) {
+        this.lastPifuDate = lastPifuDate;
     }
 
     public List<RoleDTO> getRoles() {
