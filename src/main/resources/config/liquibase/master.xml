@@ -36,6 +36,8 @@
     <include file="classpath:config/liquibase/changelog/20210920101000_add_groups.xml" relativeToChangelogFile="false"/>
     <include file="classpath:config/liquibase/changelog/20210929120000_add_date_of_birth.xml" relativeToChangelogFile="false"/>
     <include file="classpath:config/liquibase/changelog/20211006150000_add_person_name.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20211006180000_add_email.xml" relativeToChangelogFile="false"/>
+    <include file="classpath:config/liquibase/changelog/20211006190000_add_lastPifuDate.xml" relativeToChangelogFile="false"/>
     <include file="classpath:config/liquibase/changelog/20211006160000_add_source_deleted_flag.xml" relativeToChangelogFile="false"/>
     <include file="classpath:config/liquibase/changelog/20211006170000_add_enrollment_date.xml" relativeToChangelogFile="false"/>
     <include file="classpath:config/liquibase/changelog/20211018210000_add_indexes_for_subject.xml" relativeToChangelogFile="false"/>
