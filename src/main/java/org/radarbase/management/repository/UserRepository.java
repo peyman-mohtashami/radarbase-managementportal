@@ -43,4 +43,11 @@ public interface UserRepository extends JpaRepository<User, Long>,
 
     Page<User> findAllByLoginNot(Pageable pageable, String login);
 
+    @Query("select user from User user "
+        + "left join fetch user.roles roles where "
+        + "roles.authority.name = 'ROLE_SYS_ADMIN' "
+        + "or roles.authority.name = 'ROLE_ORGANIZATION_ADMIN' "
+        + "or roles.authority.name = 'ROLE_PROJECT_ADMIN' "
+        + "and user.activated= :activated")
+    List<User> findAllByProject(@Param("activated") boolean activated);
 }

@@ -2,11 +2,13 @@ package org.radarbase.management.service;
 
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.List;
 import java.util.Locale;
 import javax.mail.internet.MimeMessage;
 
 import org.radarbase.management.config.ManagementPortalProperties;
 import org.radarbase.management.domain.User;
+import org.radarbase.management.service.dto.SubjectDTO;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -70,6 +72,37 @@ public class MailService {
             message.setText(content, isHtml);
             javaMailSender.send(mimeMessage);
             log.debug("Sent email to User '{}'", to);
+        } catch (Exception e) {
+            log.warn("Email could not be sent to user '{}'", to, e);
+        }
+    }
+
+    /**
+     * Send an email.
+     * @param to email address to send to
+     * @param subject subject line
+     * @param content email contents
+     * @param isMultipart send as multipart
+     * @param isHtml send as html
+     */
+    @Async
+    public void sendEmailToGroup(String[] to, String subject, String content, boolean isMultipart,
+                          boolean isHtml) {
+        log.debug(
+                "Send email[multipart '{}' and html '{}'] to '{}' with subject '{}' and content={}",
+                isMultipart, isHtml, to, subject, content);
+
+        // Prepare message using a Spring helper
+        MimeMessage mimeMessage = javaMailSender.createMimeMessage();
+        try {
+            MimeMessageHelper message = new MimeMessageHelper(mimeMessage, isMultipart,
+                    StandardCharsets.UTF_8.name());
+            message.setTo(to);
+            message.setFrom(managementPortalProperties.getMail().getFrom());
+            message.setSubject(subject);
+            message.setText(content, isHtml);
+            javaMailSender.send(mimeMessage);
+            log.debug("Sent email to Users '{}'", to);
         } catch (Exception e) {
             log.warn("Email could not be sent to user '{}'", to, e);
         }
@@ -143,5 +176,13 @@ public class MailService {
         String content = templateEngine.process("passwordResetEmail", context);
         String subject = messageSource.getMessage("email.reset.title", null, locale);
         sendEmail(user.getEmail(), subject, content, false, true);
+    }
+
+    @Async
+    public void sendPifuSubmittedEmail(List<User> users, SubjectDTO subject) {
+        String content = "New PIFU is submitted for Subject " + subject.getLogin() + " at " + subject.getLastPifuDate();
+        List<String> toEmails = users.stream().map(User::getEmail).toList();
+        String[] result = toEmails.toArray(new String[0]);
+        sendEmailToGroup(result, "New PIFU is submitted", content, false, true);
     }
 }

@@ -7,20 +7,14 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import org.radarbase.auth.config.Constants;
 import org.radarbase.auth.exception.NotAuthorizedException;
 import org.radarbase.auth.token.RadarToken;
-import org.radarbase.management.domain.Project;
-import org.radarbase.management.domain.Source;
-import org.radarbase.management.domain.SourceType;
-import org.radarbase.management.domain.Subject;
+import org.radarbase.management.domain.*;
 import org.radarbase.management.repository.ProjectRepository;
 import org.radarbase.management.repository.SubjectRepository;
+import org.radarbase.management.repository.UserRepository;
 import org.radarbase.management.security.SecurityUtils;
-import org.radarbase.management.service.OrganizationService;
-import org.radarbase.management.service.ResourceUriService;
-import org.radarbase.management.service.RevisionService;
-import org.radarbase.management.service.SourceService;
-import org.radarbase.management.service.SourceTypeService;
-import org.radarbase.management.service.SubjectService;
+import org.radarbase.management.service.*;
 import org.radarbase.management.service.dto.MinimalSourceDetailsDTO;
+import org.radarbase.management.service.dto.ProjectDTO;
 import org.radarbase.management.service.dto.RevisionDTO;
 import org.radarbase.management.service.dto.SubjectDTO;
 import org.radarbase.management.service.mapper.SubjectMapper;
@@ -52,13 +46,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import javax.validation.Valid;
 import java.net.URISyntaxException;
-import java.util.Collections;
-import java.util.HashMap;
-import java.util.List;
-import java.util.Map;
-import java.util.NoSuchElementException;
-import java.util.Objects;
-import java.util.Optional;
+import java.time.LocalDateTime;
+import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
 
@@ -114,6 +103,13 @@ public class SubjectResource {
     private SourceService sourceService;
     @Autowired
     private OrganizationService organizationService;
+
+    @Autowired
+    private MailService mailService;
+
+    @Autowired
+    private UserRepository userRepository;
+
 
     /**
      * POST  /subjects : Create a new subject.
@@ -537,5 +533,62 @@ public class SubjectResource {
 
         // there should be only one source under a source-name.
         return ResponseEntity.ok(sourceService.safeUpdateOfAttributes(source, attributes));
+    }
+
+    @PostMapping("/subjects/{login:" + Constants.ENTITY_ID_REGEX + "}/pifu")
+//    @ApiResponses({
+//            @ApiResponse(responseCode = "200", description = "An existing source was updated"),
+//            @ApiResponse(responseCode = "400", description = "You must supply existing sourceId)"),
+//            @ApiResponse(responseCode = "404", description = "Either the subject or the source was"
+//                    + " not found.")
+//    })
+    @Timed
+    public ResponseEntity<SubjectDTO> updateSubjectLastPifu(@PathVariable String login,
+                                                                       @RequestBody String lastPifuDate)
+            throws NotFoundException, NotAuthorizedException {
+        checkPermission(token, SUBJECT_UPDATE);
+
+        // check the subject id
+        Subject subject = subjectRepository.findOneWithEagerBySubjectLogin(login)
+                .orElseThrow(() -> new NotFoundException("Subject ID not found",
+                        SUBJECT, ERR_SUBJECT_NOT_FOUND,
+                        Collections.singletonMap("subjectLogin", login)));
+
+        subjectService.checkSubjectProject(SUBJECT_UPDATE, subject, false);
+
+        SubjectDTO newSubject = subjectMapper.subjectToSubjectDTO(subject);
+        newSubject.setLastPifuDate(LocalDateTime.parse(lastPifuDate));
+
+        checkLastPifuDate(newSubject);
+        return ResponseEntity.ok(subjectService.updateSubject(newSubject));
+    }
+
+    private void checkLastPifuDate(SubjectDTO newSubjectDto) {
+        ProjectDTO project = newSubjectDto.getProject();
+        List<User> users = userRepository.findAllByProject(true)
+                .stream().filter(u -> {
+            List<Role> roles = u.getRoles().stream().toList();
+            for (Role role : roles) {
+                String authority = role.getAuthority().getName();
+                if (authority.equals("ROLE_SYS_ADMIN")) {
+                    return true;
+                }
+                if (authority.equals("ROLE_ORGANIZATION_ADMIN")) {
+                    String roleOrganization = role.getOrganization().getName();
+                    if (roleOrganization.equals(project.getOrganization().getName())) {
+                        return true;
+                    }
+                }
+                if (authority.equals("ROLE_PROJECT_ADMIN")) {
+                    String roleProject = role.getProject().getProjectName();
+                    if (roleProject.equals(project.getProjectName())) {
+                        return true;
+                    }
+                }
+            }
+            return false;
+        }).toList();
+
+        mailService.sendPifuSubmittedEmail(users, newSubjectDto);
     }
 }
