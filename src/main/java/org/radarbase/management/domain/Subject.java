@@ -74,7 +74,7 @@ public class Subject extends AbstractEntity implements Serializable {
     private String email;
 
     @Column(name = "lastPifuDate")
-    private LocalDateTime lastPifuDate;
+    private ZonedDateTime lastPifuDate;
 
     @NotNull
     @Column(name = "removed", nullable = false)
@@ -147,7 +147,7 @@ public class Subject extends AbstractEntity implements Serializable {
         return email;
     }
 
-    public LocalDateTime getLastPifuDate() {
+    public ZonedDateTime getLastPifuDate() {
         return lastPifuDate;
     }
 
@@ -164,7 +164,7 @@ public class Subject extends AbstractEntity implements Serializable {
         this.email = email;
     }
 
-    public void setLastPifuDate(LocalDateTime lastPifuDate) {
+    public void setLastPifuDate(ZonedDateTime lastPifuDate) {
         this.lastPifuDate = lastPifuDate;
     }
 

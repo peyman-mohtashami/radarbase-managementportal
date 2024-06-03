@@ -47,6 +47,7 @@ import org.springframework.web.bind.annotation.RestController;
 import javax.validation.Valid;
 import java.net.URISyntaxException;
 import java.time.LocalDateTime;
+import java.time.ZonedDateTime;
 import java.util.*;
 import java.util.stream.Collectors;
 import java.util.stream.Stream;
@@ -557,7 +558,7 @@ public class SubjectResource {
         subjectService.checkSubjectProject(SUBJECT_UPDATE, subject, false);
 
         SubjectDTO newSubject = subjectMapper.subjectToSubjectDTO(subject);
-        newSubject.setLastPifuDate(LocalDateTime.parse(lastPifuDate));
+        newSubject.setLastPifuDate(ZonedDateTime.parse(lastPifuDate));
 
         checkLastPifuDate(newSubject);
         return ResponseEntity.ok(subjectService.updateSubject(newSubject));

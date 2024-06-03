@@ -45,7 +45,7 @@ public class SubjectDTO implements Serializable {
 
     private String email;
 
-    private LocalDateTime lastPifuDate;
+    private ZonedDateTime lastPifuDate;
 
     private SubjectStatus status = SubjectStatus.DEACTIVATED;
 
@@ -183,7 +183,7 @@ public class SubjectDTO implements Serializable {
         return email;
     }
 
-    public LocalDateTime getLastPifuDate() {
+    public ZonedDateTime getLastPifuDate() {
         return lastPifuDate;
     }
 
@@ -195,7 +195,7 @@ public class SubjectDTO implements Serializable {
         this.email = email;
     }
 
-    public void setLastPifuDate(LocalDateTime lastPifuDate) {
+    public void setLastPifuDate(ZonedDateTime lastPifuDate) {
         this.lastPifuDate = lastPifuDate;
     }
 
