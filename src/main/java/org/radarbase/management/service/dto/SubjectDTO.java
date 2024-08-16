@@ -8,7 +8,6 @@ import com.fasterxml.jackson.annotation.Nulls;
 
 import java.io.Serializable;
 import java.time.LocalDate;
-import java.time.LocalDateTime;
 import java.time.ZonedDateTime;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -68,6 +67,8 @@ public class SubjectDTO implements Serializable {
 
     private LocalDate dateOfBirth;
 
+    private LocalDate lastInjectionLogDate;
+
     private ZonedDateTime enrollmentDate;
 
     private String personName;
@@ -125,6 +126,14 @@ public class SubjectDTO implements Serializable {
 
     public void setDateOfBirth(LocalDate dateOfBirth) {
         this.dateOfBirth = dateOfBirth;
+    }
+
+    public LocalDate getLastInjectionLogDate() {
+        return this.lastInjectionLogDate;
+    }
+
+    public void setLastInjectionLogDate(LocalDate lastInjectionLogDate) {
+        this.lastInjectionLogDate = lastInjectionLogDate;
     }
 
     public void setEnrollmentDate(ZonedDateTime enrollmentDate) {

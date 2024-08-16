@@ -44,6 +44,7 @@
             "createdBy": "Created By",
             "createdDate": "Created Date",
             "dateOfBirth": "Date of Birth",
+            "lastInjectionLogDate": "Last Injection Log Date",
             "enrollmentDate": "Enrollment Date",
             "enrollmentDateFrom": "Enrollment Date From",
             "enrollmentDateTo": "Enrollment Date To",

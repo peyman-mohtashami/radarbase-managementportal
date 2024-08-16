@@ -111,6 +111,9 @@ public class Subject extends AbstractEntity implements Serializable {
     @Column(name = "date_of_birth")
     private LocalDate dateOfBirth;
 
+    @Column(name = "last_injection_log_date")
+    private LocalDate lastInjectionLogDate;
+
     @Column(name = "enrollment_date")
     private ZonedDateTime enrollmentDate;
 
@@ -232,8 +235,16 @@ public class Subject extends AbstractEntity implements Serializable {
         this.dateOfBirth = dateOfBirth;
     }
 
+    public void setLastInjectionLogDate(LocalDate lastInjectionLogDate) {
+        this.lastInjectionLogDate = lastInjectionLogDate;
+    }
+
     public LocalDate getDateOfBirth() {
         return this.dateOfBirth;
+    }
+
+    public LocalDate getLastInjectionLogDate() {
+        return this.lastInjectionLogDate;
     }
 
     public void setEnrollmentDate(ZonedDateTime enrollmentDate) {

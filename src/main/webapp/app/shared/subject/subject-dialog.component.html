@@ -69,6 +69,7 @@
             <select class="form-control"
                 id="field_group"
                 name="group"
+                    required
                 [(ngModel)]="groupName"
             >
                 <option [ngValue]="null">-</option>
@@ -82,7 +83,7 @@
                    [translate]="'managementPortalApp.subject.personName'"
                    for="field_person_name">
             </label>
-            <input type="text" class="form-control" name="personName" id="field_person_name" [(ngModel)]="subject.personName"/>
+            <input required type="text" class="form-control" name="personName" id="field_person_name" [(ngModel)]="subject.personName"/>
         </div>
 
         <div class="form-group">
@@ -97,9 +98,30 @@
                        name="dateOfBirth"
                        placeholder="yyyy-mm-dd"
                        ngbDatepicker
+                       required
                        #dateOfBirthDatePicker="ngbDatepicker">
                 <div class="input-group-append">
                     <button class="btn btn-outline-secondary calendar" (click)="dateOfBirthDatePicker.toggle()" type="button"></button>
+                </div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label class="form-control-label"
+                   [translate]="'managementPortalApp.subject.lastInjectionLogDate'"
+                   for="field_last_injection_log_date">
+            </label>
+            <div class="input-group">
+                <input [(ngModel)]="lastInjectionLogDate"
+                       id="field_last_injection_log_date"
+                       class="form-control"
+                       name="lastInjectionLogDate"
+                       placeholder="yyyy-mm-dd"
+                       ngbDatepicker
+                       required
+                       #lastInjectionLogDatePicker="ngbDatepicker">
+                <div class="input-group-append">
+                    <button class="btn btn-outline-secondary calendar" (click)="lastInjectionLogDatePicker.toggle()" type="button"></button>
                 </div>
             </div>
         </div>

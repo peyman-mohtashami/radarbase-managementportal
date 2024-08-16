@@ -42,6 +42,7 @@ export class SubjectDialogComponent implements OnInit, OnDestroy {
     attributeComponentEventPrefix: 'subjectAttributes';
 
     dateOfBirth: NgbDateStruct;
+    lastInjectionLogDate: NgbDateStruct;
     private subscriptions: Subscription = new Subscription();
 
     constructor(public activeModal: NgbActiveModal,
@@ -68,6 +69,9 @@ export class SubjectDialogComponent implements OnInit, OnDestroy {
         if(this.subject.dateOfBirth) {
             this.dateOfBirth = this.formatter.parse(this.subject.dateOfBirth.toString());
         }
+        if(this.subject.lastInjectionLogDate) {
+            this.lastInjectionLogDate = this.formatter.parse(this.subject.lastInjectionLogDate.toString());
+        }
         this.subscriptions.add(this.registerEventChanges());
     }
 
@@ -89,6 +93,9 @@ export class SubjectDialogComponent implements OnInit, OnDestroy {
         this.isSaving = true;
         if (this.dateOfBirth && this.calendar.isValid(NgbDate.from(this.dateOfBirth))) {
             this.subject.dateOfBirth = new Date(this.formatter.format(this.dateOfBirth));
+        }
+        if (this.lastInjectionLogDate && this.calendar.isValid(NgbDate.from(this.lastInjectionLogDate))) {
+            this.subject.lastInjectionLogDate = new Date(this.formatter.format(this.lastInjectionLogDate));
         }
         this.subject.project = this.project;
 

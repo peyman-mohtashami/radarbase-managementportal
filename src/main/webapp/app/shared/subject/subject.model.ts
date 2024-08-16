@@ -10,6 +10,7 @@ export interface Subject {
     externalId?: string;
     email?: string;
     lastPifuDate?: number;
+    lastInjectionLogDate?: Date;
     createdBy?: string;
     createdDate?: Date;
     dateOfBirth?: Date;
