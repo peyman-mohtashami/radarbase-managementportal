@@ -22,12 +22,14 @@ bootRun {
     systemProperty "spring.profiles.active", profiles
 }
 
-task webpack(type: YarnTask, dependsOn: 'yarn_install') {
-    args = ["build:prod"]
+// Build Angular app for production and include it in the WAR
+// Requires yarn to be available (Dockerfile installs yarn)
+task webappBuild(type: Exec, dependsOn: 'yarn_install') {
+    commandLine 'yarn', 'run', 'build:prod'
 }
 
 war {
-    webAppDirName = 'build/www/'
+    webAppDirName = 'build/www/browser'
 }
 
 processResources {
@@ -46,4 +48,6 @@ processResources {
     }
 }
 
-processResources.dependsOn webpack
+// Ensure frontend is built before packaging
+processResources.dependsOn webappBuild
+bootWar.dependsOn webappBuild

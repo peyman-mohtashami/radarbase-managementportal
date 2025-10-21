@@ -1,0 +1,8 @@
+@let _sourceType = sourceType$();
+@if (_sourceType) {
+  <rb-tag class="bg-primary/10 text-primary">
+    {{ _sourceType.producer }}_{{ _sourceType.model }}_{{ _sourceType.catalogVersion }}
+  </rb-tag>
+} @else {
+  -
+}

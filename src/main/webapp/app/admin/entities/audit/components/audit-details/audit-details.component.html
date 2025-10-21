@@ -1,0 +1,14 @@
+<rb-details [name$]="ENTITY_NAME.audit"
+            [entity$]="entity$()"
+            [tableFields$]="tableFields$()"
+            [type$]="type$()"
+            [customTemplate$]="detailsTemplate" />
+
+
+<ng-template #detailsTemplate let-property>
+  @switch (property.name) {
+    @default {
+      {{ entity$()[property.name] || '-' }}
+    }
+  }
+</ng-template>

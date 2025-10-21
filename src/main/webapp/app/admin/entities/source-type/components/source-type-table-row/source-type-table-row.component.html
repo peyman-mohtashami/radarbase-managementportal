@@ -1,0 +1,62 @@
+<mat-card class="rb-table-row" [class]="
+    (updated$() ? 'bg-primary/5! ' : '') +
+    (expanded$() ? 'mb-2' : '')
+  ">
+  <div class="rb-table-main-row">
+    @for (tableElement of tableFields$(); track tableElement.name) {
+      <div [class]="tableElement.tableClass + ' ' + tableElement.width + ' ' + tableElement.classes"
+           [class.flex-1]="!tableElement.width"
+           [class.shrink-0]="!!tableElement.width">
+        @switch (tableElement.name) {
+          @case ('_name') {
+            <a
+              [routerLink]='["/admin/source-types", entity$().producer, entity$().model, entity$().catalogVersion]'
+              class="underline font-bold text-primary">
+                <span>
+                  {{ `${entity$().producer} [${entity$().model}] (${entity$().catalogVersion})` }}
+                </span>
+            </a>
+            @if (!configFields$() || configFields$()['name'] === undefined || configFields$()['name']) {
+              <p class="font-bold text-neutral-500 dark:text-neutral-300">{{ entity$().name }}</p>
+            }
+            @if (!configFields$() || configFields$()['description'] === undefined || configFields$()['description']) {
+              <p>{{ entity$().description }}</p>
+            }
+          }
+          @case ('sourceTypeScope') {
+            <rb-source-type-scope [sourceTypeScope$]="entity$()['sourceTypeScope']"/>
+          }
+          @case ('canRegisterDynamically') {
+            <rb-source-type-source-registration [canRegisterDynamically$]="entity$()['canRegisterDynamically']"/>
+          }
+          @case ("actions") {
+            <button mat-icon-button
+                    class="tiny block"
+                    [class.xs:hidden!]="extensionClass$() === 'block xs:hidden'"
+                    [class.sm:hidden!]="extensionClass$() === 'block sm:hidden'"
+                    [class.md:hidden!]="extensionClass$() === 'block md:hidden'"
+                    [class.lg:hidden!]="extensionClass$() === 'block lg:hidden'"
+                    [class.xl:hidden!]="extensionClass$() === 'block xl:hidden'"
+                    [class.2xl:hidden!]="extensionClass$() === 'block 2xl:hidden'"
+                    [class.3xl:hidden!]="extensionClass$() === 'block 3xl:hidden'"
+                    (click)="onExpansionClick($event)">
+                <span class="material-symbols-outlined text-xl!">
+                  {{ expanded$() ? 'expand_less' : 'expand_more' }}
+                </span>
+            </button>
+            <app-actions [entity$]="entity$()" [isExpanded$]="true"/>
+          }
+          @default {
+            {{ entity$()[tableElement.name] || '-' }}
+          }
+        }
+      </div>
+    }
+  </div>
+  <div class="rb-table-extension-row" [@detailExpand]="expanded$() ? 'expanded' : 'collapsed'">
+    <rb-source-type-details class="py-4"
+                            [entity$]='entity$()'
+                            [type$]="DetailType.TABLE"
+                            [tableFields$]="tableFields$()"/>
+  </div>
+</mat-card>

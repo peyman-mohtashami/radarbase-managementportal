@@ -7,7 +7,6 @@
     },
     "files": [
         "src/main/webapp/test.ts",
-        "src/main/webapp/app/polyfills.ts"
     ],
     "include": [
         "src/main/webapp/**/*.spec.ts",

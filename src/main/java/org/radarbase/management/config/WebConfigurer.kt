@@ -63,7 +63,7 @@ class WebConfigurer : ServletContextInitializer, WebServerFactoryCustomizer<Conf
     private fun setLocationForStaticAssets(factory: ConfigurableServletWebServerFactory) {
         val root: File
         val prefixPath = resolvePathPrefix()
-        root = File(prefixPath + "build/www/")
+        root = File(prefixPath + "build/www/browser/")
         if (root.exists() && root.isDirectory()) {
             factory.setDocumentRoot(root)
         }

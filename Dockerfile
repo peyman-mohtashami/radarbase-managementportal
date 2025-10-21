@@ -2,7 +2,7 @@
 FROM --platform=$BUILDPLATFORM eclipse-temurin:17-jdk as builder
 
 # Install NodeJS and Yarn
-RUN curl -sL https://deb.nodesource.com/setup_16.x | bash \
+RUN curl -sL https://deb.nodesource.com/setup_20.x | bash \
      && apt-get update && apt-get install -y \
         nodejs \
      && rm -rf /var/lib/apt/lists/* \
@@ -15,6 +15,7 @@ WORKDIR /code
 ENV GRADLE_OPTS="-Dorg.gradle.daemon=false -Dorg.gradle.project.prod=true -Dorg.gradle.vfs.watch=false"
 
 COPY package.json yarn.lock .yarnrc.yml /code/
+#COPY package.json yarn.lock /code/
 COPY .yarn /code/.yarn
 RUN yarn install --network-timeout 1000000
 
@@ -23,12 +24,13 @@ COPY gradlew build.gradle gradle.properties settings.gradle /code/
 COPY radar-auth/build.gradle radar-auth/
 
 RUN ./gradlew downloadDependencies
+RUN #./gradlew downloadDependencies --info --console=plain
 
 # now we copy our application source code and build it
 
 COPY angular.json proxy.conf.json tsconfig.app.json \
-    tsconfig.spec.json tsconfig.json tslint.json /code/
-COPY webpack webpack
+    tsconfig.spec.json tsconfig.json tslint.json postcss.config.js .postcssrc.json /code/
+#COPY webpack webpack
 
 COPY radar-auth radar-auth
 COPY src src

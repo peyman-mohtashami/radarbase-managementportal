@@ -1,0 +1,41 @@
+<rb-details [name$]="ENTITY_NAME.client"
+            [entity$]="entity$()"
+            [tableFields$]="tableFields$()"
+            [type$]="type$()"
+            [customTemplate$]="detailsTemplate"/>
+
+<ng-template #detailsTemplate let-property>
+  @switch (property.name) {
+    @case ('dynamic_registration') {
+      @if (entity$().additionalInformation?.['dynamic_registration']) {
+        <span class="text-green-700"><mat-icon>check</mat-icon></span>
+      } @else {
+        <span class="text-red-700"><mat-icon>clear</mat-icon></span>
+      }
+    }
+    @case ('resourceIds') {
+      <rb-client-tags [tags]="entity$().resourceIds" colorClass="bg-primary/10 text-primary"/>
+    }
+    @case ('authorizedGrantTypes') {
+      <rb-client-tags [tags]="entity$().authorizedGrantTypes" colorClass="bg-secondary/10 text-primary"/>
+    }
+    @case ('scope') {
+      <rb-client-tags [tags]="entity$().scope" colorClass="bg-tertiary/10 text-tertiary"/>
+    }
+    @case ('autoApproveScopes') {
+      <rb-client-tags [tags]="entity$().autoApproveScopes" colorClass="bg-secondary/10 text-primary"/>
+    }
+    @case ('accessTokenValiditySeconds') {
+      {{ entity$().accessTokenValiditySeconds | dhms }}
+    }
+    @case ('refreshTokenValiditySeconds') {
+      {{ entity$().refreshTokenValiditySeconds | dhms }}
+    }
+    @case ('registeredRedirectUri') {
+      <rb-client-tags [tags]="entity$().registeredRedirectUri" colorClass="bg-neutral-100 text-neutral-700"/>
+    }
+    @default {
+      {{ entity$()[property.name] || '-' }}
+    }
+  }
+</ng-template>

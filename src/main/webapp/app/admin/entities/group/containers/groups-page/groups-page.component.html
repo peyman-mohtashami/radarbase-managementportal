@@ -1,0 +1,88 @@
+<rb-entities-page-header [showTitle$]="true"
+                         [entityName$]="ENTITY_NAME.group"
+                         [enableAddButton$]="true"
+                         [permission$]="[{role: ROLES.SYS_ADMIN}]">
+  @if (tableFilters.length && entities$().length > MIN_ENTITIES_FOR_FILTERS) {
+    <rb-data-table-filter bottom-filter
+                          [filters$]='tableFilters'
+                          [filterOpened$]='isFilterOpened'
+                          (filterChanged)='switchFilter($event)'
+                          (filterEnableChanged)="onFilterEnabledChanged($event)"/>
+  }
+</rb-entities-page-header>
+
+@if (loading$()) {
+  <rb-loader/>
+}
+
+<div class='rb-table'
+     rbTableQueryReflector
+     [page]="page$()"
+     [sort]="sort$()"
+     [defaultSort]="{sortField: 'id', sortOrder: 'desc'}"
+     (activeQueryParams)="handleActiveQueryChange($event)">
+
+  @if (entities$().length) {
+    <div class="rb-table-header mat-app-background">
+      @for (tableField of tableFields; track tableField.name) {
+        @if (tableField.name === 'checkbox') {
+          <div [class]="tableField.tableClass + ' ' + tableField.width + ' ' + tableField.classes"
+               [class.flex-1]="!tableField.width"
+               [class.shrink-0]="!!tableField.width">
+            <mat-checkbox color="primary" (change)="$event ? masterToggle() : null"
+                          [checked]="selection.hasValue() && isAllSelected()"
+                          [indeterminate]="selection.hasValue() && !isAllSelected()"
+                          [aria-label]="checkboxLabel()"/>
+          </div>
+        } @else {
+          <div [class]="tableField.tableClass + ' ' + tableField.width + ' ' + tableField.classes"
+               [class.flex-1]="!tableField.width"
+               [class.shrink-0]="!!tableField.width">
+            <button class="rb-table-head group" [class]="tableField.sortable ? 'cursor-pointer': ''"
+                    (click)="switchSort(tableField)">
+              <span>{{ 'ADMIN.organization.' + tableField.name + '.tableLabel' | translate }}</span>
+              @if (tableField.sortable) {
+                <div class="rb-table-sort" [class.opacity-0]="sort$().sortField !== tableField.name">
+                      <span class="rb-sort-icon material-symbols-outlined">
+                        {{ sort$().sortField === tableField.name && sort$().sortOrder === 'asc' ? 'arrow_upward' : 'arrow_downward' }}
+                      </span>
+                </div>
+              }
+            </button>
+          </div>
+        }
+      }
+    </div>
+  }
+
+  @if (entities$().length) {
+    @for (entity of visibleEntities$(); track entity.id) {
+      <rb-group-table-row [entity$]="entity"
+                          [entityUpdateTrigger$]="dialogService.dialogUpdateEvent$()"
+                          [tableFields$]="tableFields"
+                          [extensionClass$]="extensionClass$()"
+                          [configFields$]="fields"
+                          class="block transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 hover:scale-[1.01]"/>
+
+    }
+  }
+</div>
+
+<div class="flex items-center p-4 text-sm font-bold">
+  @if (entities$().length === 0) {
+    <span>{{ 'ADMIN.group.noItemFound' | translate }}</span>
+  } @else {
+    @if (processedEntities$().length === 0) {
+      <span>{{ 'No item found with this filter' | translate }}</span>
+    }
+  }
+</div>
+
+@if (processedEntities$().length > MIN_ENTITIES_FOR_PAGINATION) {
+  <mat-paginator (page)="switchPage($event)"
+                 [length]="processedEntities$().length"
+                 [pageSize]="page$().pageSize"
+                 [pageSizeOptions]="PAGE_SIZE_OPTIONS"
+                 [pageIndex]="page$().pageIndex"
+                 aria-label="Select page"/>
+}

@@ -1,0 +1,9 @@
+@if (canRegisterDynamically$()) {
+  <rb-tag class="bg-secondary text-white">
+    {{ 'ADMIN.sourceType.canRegisterDynamically.dynamic' | translate }}
+  </rb-tag>
+} @else {
+  <rb-tag class="bg-secondary/10 text-primary">
+    {{ 'ADMIN.sourceType.canRegisterDynamically.manual' | translate }}
+  </rb-tag>
+}
