@@ -20,7 +20,7 @@ export const authGuard = () => {
               error: 'requiredLogin',
             },
           };
-          router.navigate(['login'], navigationExtras).then();
+          router.navigate(['/auth/login'], navigationExtras).then();
         }
       })
     )

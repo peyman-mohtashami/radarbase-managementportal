@@ -32,7 +32,7 @@ export class AuthEffects {
         this.actions$.pipe(
           ofType(AuthActions.logoutSuccessPasswordGrant),
           tap(() => {
-            this.router.navigate(['/login']).then();
+            this.router.navigate(['/auth/login']).then();
           })
         ),
       { dispatch: false }
