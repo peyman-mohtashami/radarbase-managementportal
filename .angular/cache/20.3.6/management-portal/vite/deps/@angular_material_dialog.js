@@ -6,10 +6,10 @@ import {
   createBlockScrollStrategy,
   createGlobalPositionStrategy,
   createOverlayRef
-} from "./chunk-CYTZQSLL.js";
+} from "./chunk-E2W74RQC.js";
 import {
   CdkScrollable
-} from "./chunk-ZC3TNLYM.js";
+} from "./chunk-ZH6KHA5H.js";
 import {
   BasePortalOutlet,
   CdkPortalOutlet,
@@ -17,13 +17,11 @@ import {
   PortalModule,
   TemplatePortal
 } from "./chunk-5DVBNSPD.js";
-import "./chunk-JLTMIOL2.js";
 import "./chunk-GWFLKVBH.js";
 import "./chunk-OPYMBVRX.js";
 import {
   _animationsDisabled
 } from "./chunk-Z4CEKB4Z.js";
-import "./chunk-M2DWL65S.js";
 import {
   A11yModule,
   Directionality,
@@ -37,6 +35,8 @@ import {
   coerceNumberProperty,
   hasModifierKey
 } from "./chunk-GCKULR75.js";
+import "./chunk-JLTMIOL2.js";
+import "./chunk-M2DWL65S.js";
 import {
   Platform
 } from "./chunk-DFLLXX4G.js";

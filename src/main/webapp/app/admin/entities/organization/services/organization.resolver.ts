@@ -17,8 +17,13 @@ export class OrganizationResolver implements Resolve<AppOrganization> {
     | AppOrganization {
     return this.entityService.getAll().pipe(
       map(entities => {
-        const entity = entities.find(entity =>
-          entity.name === route.paramMap.get('organizationId'))
+        const entity = entities.find(entity => {
+            const organizationName = route.paramMap.get('organizationId');
+            console.log('Class: OrganizationResolver, Function: , Line 22 organizationName' , organizationName);
+            if (!organizationName) return false;
+             return entity.name === decodeURIComponent(organizationName)
+            }
+        )
         if (entity) {
           return entity;
         } else {

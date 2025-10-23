@@ -9,21 +9,14 @@ import { provideRouter } from '@angular/router';
 import { routes } from './app.routes';
 import {provideAnimations} from '@angular/platform-browser/animations';
 import {provideHttpClient, withInterceptorsFromDi} from '@angular/common/http';
-import {provideTranslateService} from '@ngx-translate/core';
+import {provideTranslateService, TranslateLoader} from '@ngx-translate/core';
 import {provideStore} from '@ngrx/store';
 import {provideEffects} from '@ngrx/effects';
 import {provideEntityData} from '@ngrx/data';
 import {LoggerModule, NgxLoggerLevel} from 'ngx-logger';
 import {provideCore} from './core/provideCore';
-import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
 import {metaReducers, reducers} from './store/reducers';
-
-// Build an absolute i18n prefix based on the current document base URI so that
-// translation files are always requested under the deployed subpath (e.g., /managementportal/),
-// avoiding accidental requests to the domain root.
-const I18N_PREFIX = (typeof document !== 'undefined'
-  ? new URL('assets/i18n/', (document as any).baseURI).href
-  : 'assets/i18n/');
+import {RuntimeConfigTranslateLoader} from './core/locale/runtime-config-translate.loader';
 
 export const appConfig: ApplicationConfig = {
   providers: [
@@ -37,10 +30,7 @@ export const appConfig: ApplicationConfig = {
     provideTranslateService({
       lang: 'en',
       fallbackLang: 'en',
-      loader: provideTranslateHttpLoader({
-        prefix: I18N_PREFIX,
-        suffix: '.json'
-      })
+      loader: { provide: TranslateLoader, useClass: RuntimeConfigTranslateLoader }
     }),
     provideStore(reducers, {
       metaReducers,

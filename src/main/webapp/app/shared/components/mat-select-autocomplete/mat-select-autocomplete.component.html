@@ -1,13 +1,13 @@
-@if(!floatLabel()) {
+<!--@if(!floatLabel()) {-->
   <label for="clientId" class="text-sm">{{ label() }}</label>
-}
+<!--}-->
 <mat-form-field class='small-input w-full'
                 subscriptSizing="fixed"
-                appearance="outline"
-                [floatLabel]='floatLabel() ? "always" : "auto"'>
-  @if(floatLabel()) {
-  <mat-label>{{label()}}</mat-label>
-  }
+                appearance="outline">
+<!--                [floatLabel]='floatLabel() ? "always" : "auto"'>-->
+<!--  @if(floatLabel()) {-->
+<!--    <mat-label>{{label()}}</mat-label>-->
+<!--  }-->
   <mat-select [formControl]="form"
               placeholder=""
               [multiple]="multiple()"

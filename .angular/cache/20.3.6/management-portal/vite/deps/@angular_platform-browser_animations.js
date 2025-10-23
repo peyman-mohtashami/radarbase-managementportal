@@ -2,6 +2,7 @@ import {
   BrowserModule,
   DomRendererFactory2
 } from "./chunk-E74H6PWG.js";
+import "./chunk-KCUNMUSS.js";
 import {
   AUTO_STYLE,
   AnimationGroupPlayer,
@@ -11,7 +12,6 @@ import {
   style,
   ɵPRE_STYLE
 } from "./chunk-RT3RTPYJ.js";
-import "./chunk-KCUNMUSS.js";
 import "./chunk-ZMLREZMJ.js";
 import {
   ANIMATION_MODULE_TYPE,

@@ -351,35 +351,35 @@ html {
 // PSEUDO CHECKBOX
 
 html {
-  --mat-pseudo-checkbox-full-selected-icon-color: #69f0ae;
+  --mat-pseudo-checkbox-full-selected-icon-color: rgba(var(--rb-primary-rgb), 1);//#69f0ae;
   --mat-pseudo-checkbox-full-selected-checkmark-color: #303030;
   --mat-pseudo-checkbox-full-unselected-icon-color: rgba(255, 255, 255, 0.7);
   --mat-pseudo-checkbox-full-disabled-selected-checkmark-color: #303030;
   --mat-pseudo-checkbox-full-disabled-unselected-icon-color: color-mix(in srgb, white 38%, transparent);
   --mat-pseudo-checkbox-full-disabled-selected-icon-color: color-mix(in srgb, white 38%, transparent);
-  --mat-pseudo-checkbox-minimal-selected-checkmark-color: #69f0ae;
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: rgba(var(--rb-primary-rgb), 1);//#69f0ae;
   --mat-pseudo-checkbox-minimal-disabled-selected-checkmark-color: color-mix(in srgb, white 38%, transparent)
 }
 
 .mat-primary {
-  --mat-pseudo-checkbox-full-selected-icon-color: #7b1fa2;
-  --mat-pseudo-checkbox-full-selected-checkmark-color: #303030;
-  --mat-pseudo-checkbox-full-unselected-icon-color: rgba(255, 255, 255, 0.7);
+  --mat-pseudo-checkbox-full-selected-icon-color: rgba(var(--rb-primary-rgb), 1);//#7b1fa2;
+  --mat-pseudo-checkbox-full-selected-checkmark-color: var(--rb-on-primary);// #303030;
+  --mat-pseudo-checkbox-full-unselected-icon-color: rgba(var(--rb-primary-rgb), 0.7); //rgba(255, 255, 255, 0.7);
   --mat-pseudo-checkbox-full-disabled-selected-checkmark-color: #303030;
   --mat-pseudo-checkbox-full-disabled-unselected-icon-color: color-mix(in srgb, white 38%, transparent);
   --mat-pseudo-checkbox-full-disabled-selected-icon-color: color-mix(in srgb, white 38%, transparent);
-  --mat-pseudo-checkbox-minimal-selected-checkmark-color: #7b1fa2;
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: rgba(var(--rb-primary-rgb), 1);//#7b1fa2;
   --mat-pseudo-checkbox-minimal-disabled-selected-checkmark-color: color-mix(in srgb, white 38%, transparent)
 }
 
 .mat-accent {
-  --mat-pseudo-checkbox-full-selected-icon-color: #69f0ae;
-  --mat-pseudo-checkbox-full-selected-checkmark-color: #303030;
-  --mat-pseudo-checkbox-full-unselected-icon-color: rgba(255, 255, 255, 0.7);
+  --mat-pseudo-checkbox-full-selected-icon-color: rgba(var(--rb-accent-rgb), 1);//#69f0ae;
+  --mat-pseudo-checkbox-full-selected-checkmark-color: var(--rb-on-accent);//#303030;
+  --mat-pseudo-checkbox-full-unselected-icon-color: rgba(var(--rb-accent-rgb), 0.7);//rgba(255, 255, 255, 0.7);
   --mat-pseudo-checkbox-full-disabled-selected-checkmark-color: #303030;
   --mat-pseudo-checkbox-full-disabled-unselected-icon-color: color-mix(in srgb, white 38%, transparent);
   --mat-pseudo-checkbox-full-disabled-selected-icon-color: color-mix(in srgb, white 38%, transparent);
-  --mat-pseudo-checkbox-minimal-selected-checkmark-color: #69f0ae;
+  --mat-pseudo-checkbox-minimal-selected-checkmark-color: rgba(var(--rb-accent-rgb), 1);//#69f0ae;
   --mat-pseudo-checkbox-minimal-disabled-selected-checkmark-color: color-mix(in srgb, white 38%, transparent)
 }
 
@@ -3984,7 +3984,7 @@ html {
 /*  margin: 0 0 64px*/
 /*}*/
 
-html {
+//html {
   .dark {
 
     //.mat-app-background {
@@ -4635,10 +4635,10 @@ html {
 
   // Paginator
   .dark {
-    //--mat-paginator-container-text-color: rgba(255, 255, 255, 0.87);
-    //--mat-paginator-container-background-color: #424242;
-    //--mat-paginator-enabled-icon-color: rgba(255, 255, 255, 0.54);
-    //--mat-paginator-disabled-icon-color: rgba(255, 255, 255, 0.12);
+    --mat-paginator-container-text-color: rgba(255, 255, 255, 0.87);
+    --mat-paginator-container-background-color: #424242;
+    --mat-paginator-enabled-icon-color: rgba(255, 255, 255, 0.60);
+    --mat-paginator-disabled-icon-color: rgba(255, 255, 255, 0.30);
   }
 
   // TAB
@@ -5120,4 +5120,4 @@ html {
   .dark {
     //    --mat-timepicker-container-background-color: #424242;
   }
-}
+//}

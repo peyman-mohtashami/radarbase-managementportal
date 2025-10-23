@@ -19,7 +19,7 @@ import {
   withI18nSupport,
   withIncrementalHydration,
   withNoHttpTransferCache
-} from "./chunk-5KZQTPRJ.js";
+} from "./chunk-VQJHTSOH.js";
 import {
   BrowserDomAdapter,
   BrowserGetTestability,
@@ -37,10 +37,10 @@ import {
   platformBrowser,
   provideProtractorTestingSupport
 } from "./chunk-E74H6PWG.js";
-import "./chunk-AW6CVEVI.js";
 import {
   getDOM
 } from "./chunk-KCUNMUSS.js";
+import "./chunk-AW6CVEVI.js";
 import "./chunk-ZMLREZMJ.js";
 import "./chunk-VUQCNWTY.js";
 import "./chunk-3AGOWRMJ.js";

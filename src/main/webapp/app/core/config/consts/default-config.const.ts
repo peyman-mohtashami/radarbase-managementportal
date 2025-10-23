@@ -38,6 +38,7 @@ export const DEFAULT_CONFIG: ConfigState = {
     //   "rb-gray": "#858785"
     // }
   },
+  translationsBaseUrl: '/assets/i18n/',
   locale: [
     {
       "code": "en",

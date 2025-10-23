@@ -3,18 +3,14 @@ import {
   MatDividerModule
 } from "./chunk-RIGMF7FS.js";
 import {
-  NG_VALUE_ACCESSOR
-} from "./chunk-T34236GI.js";
-import {
-  SelectionModel
-} from "./chunk-7KBPM6PG.js";
-import "./chunk-JLTMIOL2.js";
-import {
   MatPseudoCheckboxModule
 } from "./chunk-SEZQLBJH.js";
 import {
   MatRippleModule
 } from "./chunk-VWFKEXWB.js";
+import {
+  NG_VALUE_ACCESSOR
+} from "./chunk-T34236GI.js";
 import {
   MAT_RIPPLE_GLOBAL_OPTIONS,
   RippleRenderer
@@ -30,7 +26,6 @@ import "./chunk-OPYMBVRX.js";
 import {
   _animationsDisabled
 } from "./chunk-Z4CEKB4Z.js";
-import "./chunk-M2DWL65S.js";
 import {
   A,
   CdkObserveContent,
@@ -44,6 +39,11 @@ import {
   coerceNumberProperty,
   hasModifierKey
 } from "./chunk-GCKULR75.js";
+import {
+  SelectionModel
+} from "./chunk-7KBPM6PG.js";
+import "./chunk-JLTMIOL2.js";
+import "./chunk-M2DWL65S.js";
 import {
   Platform
 } from "./chunk-DFLLXX4G.js";

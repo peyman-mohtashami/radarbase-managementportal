@@ -4,7 +4,7 @@
 
 export const environment = {
     production: true,
-    version: "4.0.0", //packageJson.version,
+    version: "2.1.3", //packageJson.version,
     // BASE_HREF: '/rest-sources/authorizer/',
     // BASE_HREF: '/management-portal/',
     // base url of the rest-sources authorizer app
@@ -13,7 +13,7 @@ export const environment = {
     // doValidate: false,
     // Grant-type of authorization
     // authorizationGrantType: 'password',
-    cookies: true,
+    // cookies: true,
     // Client id of the authorizer app.
     // appClientId: 'radar_rest_sources_authorizer',
     // Client secret of the authorizer app.

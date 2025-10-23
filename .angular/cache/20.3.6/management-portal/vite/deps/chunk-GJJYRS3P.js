@@ -1,12 +1,12 @@
 import {
   DomSanitizer
-} from "./chunk-5KZQTPRJ.js";
-import {
-  HttpClient
-} from "./chunk-AW6CVEVI.js";
+} from "./chunk-VQJHTSOH.js";
 import {
   MatCommonModule
 } from "./chunk-GCKULR75.js";
+import {
+  HttpClient
+} from "./chunk-AW6CVEVI.js";
 import {
   ChangeDetectionStrategy,
   Component,
@@ -973,4 +973,4 @@ export {
   MatIcon,
   MatIconModule
 };
-//# sourceMappingURL=chunk-RMIFKDA7.js.map
+//# sourceMappingURL=chunk-GJJYRS3P.js.map

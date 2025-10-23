@@ -79,19 +79,19 @@ export class ProjectDialogComponent implements OnInit, AfterViewInit {
     projectName: new FormControl<string | undefined>({value: '', disabled: this.dialogData.mode !== DialogMode.ADD}, {nonNullable: true, validators: [Validator.requiredValidator, Validator.stringIdValidator]}),
     humanReadableProjectName: new FormControl<string | undefined>('', {nonNullable: true, validators: [Validator.normalTextValidator]}),
     description: new FormControl<string | undefined>('', {validators: [Validator.longTextValidator], nonNullable: true}),
-    location: new FormControl<string | undefined>('', {nonNullable: true, validators: [Validator.normalTextValidator]}),
+    location: new FormControl<string | undefined>('', {nonNullable: true}), //, validators: [Validator.normalTextValidator]}),
     organizationName: new FormControl<string | undefined>({value: '', disabled: true}, {nonNullable: true}),
     organization: new FormControl<RadarOrganization | undefined>(this.dialogData.organization ?? this.dialogData.entity?.organization, {nonNullable: true, validators: [Validator.requiredValidator]}),
     projectStatus: new FormControl<ProjectStatus | undefined>(undefined, {nonNullable: true}),
     startDate: new FormControl<string | undefined>('', {nonNullable: true}),
     endDate: new FormControl<string | undefined>('', {nonNullable: true}),
-    sourceTypes: new FormControl<RadarSourceType[] | undefined>(undefined, {nonNullable: true}),
+    sourceTypes: new FormControl<RadarSourceType[]>([], {nonNullable: true}),
     attributes: new FormGroup({
-      "Work-package": new FormControl<string | undefined>('', {nonNullable: true, validators: [Validator.normalTextValidator]}),
-      "Phase": new FormControl<string | undefined>('', {nonNullable: true, validators: [Validator.normalTextValidator]}),
-      "External-project-url": new FormControl<string | undefined>('', {nonNullable: true, validators: [Validator.urlValidator]}),
-      "External-project-id": new FormControl<string | undefined>('', {nonNullable: true, validators: [Validator.stringIdValidator]}),
-      "Privacy-policy-url": new FormControl<string | undefined>('', {nonNullable: true, validators: [Validator.urlValidator]}),
+      "Work-package": new FormControl<string | undefined>('', {nonNullable: true}),//, validators: [Validator.normalTextValidator]}),
+      "Phase": new FormControl<string | undefined>('', {nonNullable: true}),//, validators: [Validator.normalTextValidator]}),
+      "External-project-url": new FormControl<string | undefined>('', {nonNullable: true}),//, validators: [Validator.urlValidator]}),
+      "External-project-id": new FormControl<string | undefined>('', {nonNullable: true}),//, validators: [Validator.stringIdValidator]}),
+      "Privacy-policy-url": new FormControl<string | undefined>('', {nonNullable: true}),//, validators: [Validator.urlValidator]}),
     }),
   });
 
@@ -121,13 +121,9 @@ export class ProjectDialogComponent implements OnInit, AfterViewInit {
 
   ngOnInit() {
     console.log('Class: ProjectDialogComponent, Function: ngOnInit, Line 122 ' , this.dialogData);
-    this.store?.select(locale)
-      // ?.getLocale()
-      // .pipe(takeUntil(this.subscription$))
-      .subscribe((locale) => {
-        // this.dateAdapter?.setLocale(locale.currentLanguage?.locale);
-        this.dateFormat = locale.currentLanguage?.dateFormat || 'mm/dd/yyy';
-      });
+    this.store?.select(locale).subscribe((locale) => {
+      this.dateFormat = locale.currentLanguage?.dateFormat || 'mm/dd/yyy';
+    });
 
     this.form.controls.projectName.addValidators(this.duplicateValidator);
     this.form.patchValue(this.dialogData.entity);

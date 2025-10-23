@@ -1,23 +1,23 @@
 // This file can be replaced during build by using the `fileReplacements` array.
 // `ng build` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
-import { NgxLoggerLevel } from "ngx-logger";
+// import { NgxLoggerLevel } from "ngx-logger";
 // import packageJson from '../../package.json';
 
 export const environment = {
     production: false,
-    version: "3.0.0", //packageJson.version,
+    version: "2.1.3", // packageJson.version,
     // BASE_HREF: '/rest-sources/authorizer/',
-    BASE_HREF: '/management-portal/',
+    // BASE_HREF: '/management-portal/',
     // base url of the rest-sources authorizer app
     // backendBaseUrl: 'https://radar-k3s-test.thehyve.net/rest-sources/backend',
     // If user validation is enabled
     // doValidate: false,
     // Grant-type of authorization
-    authorizationGrantType: 'password',
-    cookies: true,
+    // authorizationGrantType: 'password',
+    // cookies: true,
     // Client id of the authorizer app.
-    appClientId: 'radar_rest_sources_authorizer',
+    // appClientId: 'radar_rest_sources_authorizer',
     // Client secret of the authorizer app.
     // appClientSecret: '',
     // Callback URL registered in MP.

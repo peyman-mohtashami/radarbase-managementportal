@@ -1,8 +1,7 @@
 import {
   Title
-} from "./chunk-5KZQTPRJ.js";
+} from "./chunk-VQJHTSOH.js";
 import "./chunk-E74H6PWG.js";
-import "./chunk-AW6CVEVI.js";
 import {
   HashLocationStrategy,
   LOCATION_INITIALIZED,
@@ -11,6 +10,7 @@ import {
   PathLocationStrategy,
   ViewportScroller
 } from "./chunk-KCUNMUSS.js";
+import "./chunk-AW6CVEVI.js";
 import "./chunk-ZMLREZMJ.js";
 import {
   APP_BOOTSTRAP_LISTENER,

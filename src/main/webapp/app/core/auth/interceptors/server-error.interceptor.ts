@@ -69,7 +69,7 @@ export class ServerErrorInterceptor implements HttpInterceptor {
                     error: 'sessionExpired',
                   },
                 };
-                this.router.navigate(['/login'], navigationExtras).then();
+                this.router.navigate(['/auth/login'], navigationExtras).then();
               }
               break;
             }

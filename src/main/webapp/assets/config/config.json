@@ -35,7 +35,7 @@
     "dark": {
       "primary": "#22A2C9",
       "on-primary": "#ffffff",
-      "accent": "#004F6E",
+      "accent": "#22A2C9",
       "on-accent": "#ffffff",
       "tertiary": "#004F6E",
       "on-tertiary": "#ffffff"
@@ -54,6 +54,7 @@
       "rb-gray": "#858785"
     }
   },
+  "translationsBaseUrl": "/assets/i18n/",
   "locale": [
     {
       "code": "en",

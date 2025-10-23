@@ -11,5 +11,6 @@ export interface ConfigState {
   },
   theme: ThemeConfig;
   locale: Language[];
+  translationsBaseUrl?: string;
   entities?: any;
 }

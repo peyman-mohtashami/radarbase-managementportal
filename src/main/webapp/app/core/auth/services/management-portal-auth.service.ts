@@ -40,15 +40,15 @@ export class ManagementPortalAuthService extends AuthService {
   }
 
   override getUser(): Observable<ManagementPortalUser | null> {
-    if (environment.cookies) {
+    // if (environment.cookies) {
       return this.http.get<ManagementPortalUser>('api/account').pipe(
         catchError((err) => {
           return throwError(() => err);
         })
       );
-    } else {
-      return StorageService.getUser();
-    }
+    // } else {
+    //   return StorageService.getUser();
+    // }
   }
 
   override getUserFromStore(): Observable<ManagementPortalUser | undefined> {
@@ -67,9 +67,9 @@ export class ManagementPortalAuthService extends AuthService {
 
     return this.http.post<TokenData>(url, payload, options).pipe(
       tap((token) => {
-        if (!environment.cookies) {
-          StorageService.setAuthTokenData(token);
-        }
+        // if (!environment.cookies) {
+        //   StorageService.setAuthTokenData(token);
+        // }
       }),
       shareReplay(),
       switchMap((tokenData: TokenData) => {
@@ -86,9 +86,9 @@ export class ManagementPortalAuthService extends AuthService {
           .pipe(
             tap((user) => {
               this.store.dispatch(AuthActions.login({ user }));
-              if (!environment.cookies) {
-                StorageService.setUser(user);
-              }
+              // if (!environment.cookies) {
+              //   StorageService.setUser(user);
+              // }
             })
           );
       })
@@ -103,9 +103,9 @@ export class ManagementPortalAuthService extends AuthService {
     const url = 'api/logout';
     return this.http.post<void>(url, { observe: 'body' }).pipe(
       tap(() => {
-        if (!environment.cookies) {
-          StorageService.clearAuth();
-        }
+        // if (!environment.cookies) {
+        //   StorageService.clearAuth();
+        // }
         this.store.dispatch(AuthActions.logoutSuccessPasswordGrant())
         // this.router.navigate(['/login']).then();
       })

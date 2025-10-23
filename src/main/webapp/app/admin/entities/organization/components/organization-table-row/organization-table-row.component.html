@@ -76,7 +76,7 @@
         @if (!configFields$() || configFields$()['location'] === undefined || configFields$()['location']) {
           <div class="text-sm mt-4 flex gap-2 items-center text-gray-500 dark:text-gray-300">
             <span class="material-symbols-outlined">place</span>
-            <span>{{ entity$().location }}</span>
+            <span>{{ entity$().location || '-'}}</span>
           </div>
         }
       </div>

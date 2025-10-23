@@ -231,6 +231,8 @@ export class DataTableFilterComponent implements OnInit, OnDestroy {
 
   private applyStateChangesToUrlQueryParams(queryParams: Params): void {
     const currentUrlSegments = this.router.url.split('?')[0];
-    this.router.navigate([currentUrlSegments], {queryParams: queryParams}).then();
+    // console.log('Class: DataTableFilterComponent, Function: applyStateChangesToUrlQueryParams, Line 234 currentUrlSegments' , currentUrlSegments);
+    // console.log('Class: DataTableFilterComponent, Function: applyStateChangesToUrlQueryParams, Line 235 decodeURIComponent(currentUrlSegments)' , decodeURIComponent(currentUrlSegments));
+    this.router.navigate([decodeURIComponent(currentUrlSegments)], {queryParams: queryParams}).then();
   }
 }

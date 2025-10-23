@@ -58,7 +58,7 @@ export class SourceTypeDialogComponent implements OnInit, AfterViewInit {
     id: new FormControl<string | number | undefined>({ value: undefined, disabled: true }, {nonNullable: true}),
     producer: new FormControl<string>("", {nonNullable: true, validators: [Validator.requiredValidator, Validator.normalTextValidator]}),
     model: new FormControl<string>("", {nonNullable: true, validators: [Validator.requiredValidator, Validator.normalTextValidator]}),
-    catalogVersion: new FormControl<string>("", {nonNullable: true, validators: [Validator.requiredValidator, Validator.normalTextValidator]}),
+    catalogVersion: new FormControl<string>("", {nonNullable: true, validators: [Validator.requiredValidator]}),
     sourceTypeScope: new FormControl<any>("", {nonNullable: true, validators: [Validator.requiredValidator]}),
     canRegisterDynamically: new FormControl<boolean>(false, {nonNullable: true}),
     name: new FormControl<string>("", {nonNullable: true}),
