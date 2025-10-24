@@ -132,7 +132,8 @@ class SourceTypeResource(
     fun getAllSourceTypes(
         @PageableDefault(page = 0, size = Int.MAX_VALUE) pageable: Pageable?
     ): ResponseEntity<List<SourceTypeDTO>> {
-        authService.checkPermission(Permission.SOURCETYPE_READ)
+//        authService.checkPermission(Permission.SOURCETYPE_READ)
+        authService.checkScope(Permission.SOURCETYPE_READ)
         val page = sourceTypeService.findAll(pageable!!)
         val headers = PaginationUtil
             .generatePaginationHttpHeaders(page, "/api/source-types")
