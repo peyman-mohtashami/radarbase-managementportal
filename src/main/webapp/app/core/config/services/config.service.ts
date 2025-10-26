@@ -16,6 +16,15 @@ export class ConfigService {
     private store: Store<ConfigState>) {}
 
   init(): Observable<ConfigState> {
+      // const url = 'http://localhost/appconfig/api/global/config/ManagementPortalapp';
+      // return this.http.get<string>(url).pipe(
+      //       map((config) => this.validateConfig(JSON.parse(config))),
+      //       catchError(() => of(DEFAULT_CONFIG)),
+      //       tap((config) => {
+      //           console.log('Class: ConfigService, Function: , Line 24 config' , config);
+      //         this.store.dispatch(ConfigActions.setConfig(config))
+      //       }),
+      // )
     return this.http.get<ConfigState>(environment.configUrl || "assets/config/config.json").pipe(
       map((config) => this.validateConfig(config)),
       catchError(() => of(DEFAULT_CONFIG)),

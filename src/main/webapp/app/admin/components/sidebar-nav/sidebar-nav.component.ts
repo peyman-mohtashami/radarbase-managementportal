@@ -1,4 +1,4 @@
-import {Component, OnInit, viewChild} from '@angular/core';
+import {Component, input, OnInit, viewChild} from '@angular/core';
 import {ENTITY_NAME, ROLES} from '../../enums/entities';
 import {ENTITIES} from '../../consts/entities';
 import {animate, state, style, transition, trigger,} from '@angular/animations';
@@ -59,10 +59,13 @@ export class SidebarNavComponent implements OnInit {
   protected readonly ENTITY_NAME = ENTITY_NAME;
 
   accordion = viewChild.required(MatAccordion);
-  isMenuOpen = false;
+
+  isMenuOpen = input<boolean>(false);
+  // isMenuOpen = false;
 
   navGroupItems: NavGroupItem[] = [
     {
+        permission: [{ role: ROLES.SYS_ADMIN }, {role: ROLES.ORGANIZATION_ADMIN}, {role: ROLES.PROJECT_ADMIN}],
       close: false,
       header: {icon: 'workspaces', name: 'coreManagement'},
       navList: [
@@ -193,8 +196,8 @@ export class SidebarNavComponent implements OnInit {
   constructor(private store: Store) {}
 
   ngOnInit() {
-    this.store.select(isMenuOpen).subscribe((isMenuOpen) => {
-      this.isMenuOpen = isMenuOpen;
-    });
+    // this.store.select(isMenuOpen).subscribe((isMenuOpen) => {
+    //   this.isMenuOpen = isMenuOpen;
+    // });
   }
 }

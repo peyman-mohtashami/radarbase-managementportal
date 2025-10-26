@@ -2,14 +2,12 @@
              class="bg-linear-to-r! from-tertiary from-0 via-tertiary via-[256px] to-primary to-100% dark:from-tertiary-dark dark:to-primary-dark dark:via-tertiary-dark">
   <mat-toolbar-row class="justify-between">
     <div class="flex items-center sm:gap-2">
-      @if (user$ | async) {
         <button class="small"
                 mat-icon-button
                 aria-label="Menu button"
                 (click)="toggleMenu()">
           <span class="material-symbols-outlined">menu</span>
         </button>
-      }
       <rb-logo class="block mx-auto w-32" />
     </div>
 

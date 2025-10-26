@@ -21,7 +21,46 @@
 
 
 @layer utilities {
-  .rb-table {
+    /* Base scrollbar style */
+    .scrollbar::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+    }
+
+    .scrollbar::-webkit-scrollbar-track {
+        background: transparent; //#00ff00;//theme('colors.red.500');
+    }
+
+    .scrollbar::-webkit-scrollbar-thumb {
+        background-color: var(--rb-accent);//theme('colors.yellow.500');
+        border-radius: 9999px;
+        //border: 2px solid transparent;//theme('colors.red.300');
+    }
+
+    /* Firefox */
+    .scrollbar {
+        //scrollbar-base-color: #8e24aa;
+        //scrollbar-face-color: #0000ef;
+        //scrollbar-track-color: #0f766e;
+        scrollbar-width: thin;
+        scrollbar-color: var(--rb-accent) transparent;//#8e24aa; //theme('colors.cyan.500') theme('colors.cyan.200');
+    }
+
+    /* Optional hover effect */
+    .scrollbar::-webkit-scrollbar-thumb:hover {
+        background-color: var(--rb-accent); //theme('colors.orange.600');
+    }
+
+    //.scrollbar-light::-webkit-scrollbar-thumb {
+    //    background-color: theme('colors.blue.400');
+    //}
+    //
+    //.scrollbar-dark::-webkit-scrollbar-thumb {
+    //    background-color: theme('colors.blue.700');
+    //}
+
+
+    .rb-table {
     @apply w-full text-sm relative px-4;
   }
   .rb-table-header {

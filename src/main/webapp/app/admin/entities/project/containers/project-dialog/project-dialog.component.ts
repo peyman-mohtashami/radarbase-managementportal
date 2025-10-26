@@ -26,6 +26,7 @@ import {
   DialogBodyDescriptionComponent
 } from '../../../../components/dialog/dialog-body-description/dialog-body-description.component';
 import {DialogActionsComponent} from '../../../../components/dialog/dialog-actions/dialog-actions.component';
+import {JsonPipe} from "@angular/common";
 
 @Component({
   selector: 'rb-project-dialog',
@@ -51,6 +52,7 @@ import {DialogActionsComponent} from '../../../../components/dialog/dialog-actio
     MatSelect,
     MatDatepickerInput,
     MatSuffix,
+    JsonPipe,
   ]
 })
 export class ProjectDialogComponent implements OnInit, AfterViewInit {

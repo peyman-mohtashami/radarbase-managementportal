@@ -53,9 +53,16 @@ export class RbPermissionDirective implements OnDestroy {
   @Input() set rbPermission(
     roles: { role: string; entityName?: string }[] | undefined
   ) {
-    this._roles = roles;
-    this.checkPermission();
-    this._updateView();
+      if (!roles) {
+          this._roles = roles;
+          this._hasPermission = true;
+          this._updateView();
+      } else {
+          this._roles = roles;
+          this.checkPermission();
+          this._updateView();
+      }
+
   }
 
   /**
@@ -101,17 +108,17 @@ export class RbPermissionDirective implements OnDestroy {
   }
 
   private _updateView() {
+      console.log('Class: RbPermissionDirective, Function: _updateView, Line 104 this._hasPermission' , this._hasPermission);
     if (this._hasPermission === undefined) {
       return;
     }
+
     if (this._hasPermission) {
       if (!this._thenViewRef) {
         this._viewContainer.clear();
         this._elseViewRef = null;
         if (this._thenTemplateRef) {
-          this._thenViewRef = this._viewContainer.createEmbeddedView(
-            this._thenTemplateRef
-          );
+          this._thenViewRef = this._viewContainer.createEmbeddedView(this._thenTemplateRef);
         }
       }
     } else {
@@ -119,9 +126,7 @@ export class RbPermissionDirective implements OnDestroy {
         this._viewContainer.clear();
         this._thenViewRef = null;
         if (this._elseTemplateRef) {
-          this._elseViewRef = this._viewContainer.createEmbeddedView(
-            this._elseTemplateRef
-          );
+          this._elseViewRef = this._viewContainer.createEmbeddedView(this._elseTemplateRef);
         }
       }
     }

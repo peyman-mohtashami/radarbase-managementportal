@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import {Component, inject, model} from '@angular/core';
 import { Store } from '@ngrx/store';
 
 import { user } from '../../../core/auth/store/auth.selectors';
@@ -42,6 +42,8 @@ export class ToolbarComponent {
   user$ = this.store.select(user);
   isLightTheme$ = this.store.select(isLightTheme);
 
+  // menuEvent = model(true);
+
   logout(): void {
     this.store.dispatch(AuthActions.logoutPasswordGrant());
   }
@@ -49,6 +51,10 @@ export class ToolbarComponent {
   switchLanguage(currentLanguage: Language): void {
     this.store.dispatch(LocaleActions.switchLanguage({ currentLanguage }));
   }
+
+  // toggleMenu() {
+  //     this.menuEvent.set(!this.menuEvent());
+  // }
 
   toggleMenu(): void {
     this.store.dispatch(UiActions.toggleMenu());

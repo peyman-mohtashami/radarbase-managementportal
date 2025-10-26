@@ -1,5 +1,16 @@
 <div class="mat-app-background">
-  <rb-toolbar/>
-  <router-outlet/>
+    <rb-toolbar/>
+    <div class="fixed inset-0 top-[56px] flex">
+        <div class="absolute lg:relative inset-0 -left-64 lg:left-0 z-50 w-64 h-full bg-tertiary flex flex-col justify-between pb-2 transition-property:width duration-300 flex-shrink-0"
+             [class]="isMenuOpened ? 'w-64 left-0' : 'w-[72px]'">
+            <div class="flex-grow overflow-auto overflow-y-auto scrollbar">
+                <rb-sidebar-nav class="min-h-0" [isMenuOpen]="isMenuOpened"/>
+            </div>
+            <rb-footer class="" [isMenuOpen$]="isMenuOpened"/>
+        </div>
+        <div class="flex-grow">
+            <router-outlet/>
+        </div>
+    </div>
 </div>
 

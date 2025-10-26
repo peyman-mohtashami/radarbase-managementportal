@@ -72,6 +72,7 @@ export class ProjectDialogService {
   }
 
   createDialogRef(mode: DialogMode, entity: AppProject | undefined, entities: AppProject[], organization: RadarOrganization | undefined, organizations: AppOrganization[], sourceTypes: AppSourceType[]): MatDialogRef<ProjectDialogComponent> {
+    console.log('Class: ProjectDialogService, Function: createDialogRef, Line 75 mode, entity, entities, organization, organizations, sourceTypes' , mode, entity, entities, organization, organizations, sourceTypes);
     return this.dialog.open(ProjectDialogComponent, {
       data: {mode, entity, entities, organization, organizations, sourceTypes},
       panelClass: 'tailwind-slide-panel',

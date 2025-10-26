@@ -8,10 +8,9 @@
                                 [label$]="'Project'"
                                 [entityName$]="dialogData.entity.projectName"/>
   }
-
   @if (dialogData.mode === DialogMode.ADD || dialogData.mode === DialogMode.EDIT) {
     <form [formGroup]='form' novalidate>
-      @if (!dialogData.organization && !dialogData.entity.organization) {
+      @if (!dialogData.organization && !dialogData.entity?.organization) {
         <rb-mat-select-autocomplete formControlName='organization'
                                     [legend]="('ADMIN.project.organization.label' | translate) + ' *'"
                                     [options]='dialogData.organizations'
