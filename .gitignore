@@ -178,4 +178,4 @@ Desktop.ini
 !.yarn/versions
 .pnp.*
 
-.angular/cache
+.angular/cache/
