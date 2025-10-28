@@ -11,7 +11,7 @@
           @case ('_name') {
             <a
               [routerLink]='["/admin/source-types", entity$().producer, entity$().model, entity$().catalogVersion]'
-              class="underline font-bold text-primary">
+              class="underline font-bold text-primary dark:text-primary-dark">
                 <span>
                   {{ `${entity$().producer} [${entity$().model}] (${entity$().catalogVersion})` }}
                 </span>

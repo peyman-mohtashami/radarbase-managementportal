@@ -32,6 +32,14 @@
       "tertiary": "#4F6E00",
       "on-tertiary": "#ffffff"
     },
+    "_dark": {
+      "primary": "#22A2C9",
+      "on-primary": "#ffffff",
+      "accent": "#22A2C9",
+      "on-accent": "#ffffff",
+      "tertiary": "#004F6E",
+      "on-tertiary": "#ffffff"
+    },
     "dark": {
       "primary": "#22A2C9",
       "on-primary": "#ffffff",

@@ -4,8 +4,8 @@ import {AppProject} from "../../models/project";
 import {MatMenu, MatMenuItem, MatMenuTrigger} from "@angular/material/menu";
 import {TranslatePipe} from "@ngx-translate/core";
 import {MatIconButton} from "@angular/material/button";
-import {AppOrganization} from '../../../organization/models/organization';
 import {ActivatedRoute, Router} from '@angular/router';
+import {MatTooltip} from "@angular/material/tooltip";
 
 @Component({
   selector: 'app-actions',
@@ -15,7 +15,8 @@ import {ActivatedRoute, Router} from '@angular/router';
     MatMenuTrigger,
     MatIconButton,
     MatMenuItem,
-    TranslatePipe
+    TranslatePipe,
+    MatTooltip
   ]
 })
 export class ActionsComponent {

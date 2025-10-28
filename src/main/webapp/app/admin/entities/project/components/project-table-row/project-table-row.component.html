@@ -1,6 +1,6 @@
 @if (!gridView()) {
   <mat-card class="rb-table-row" [class]="
-    (updated$() ? 'bg-primary/5! ' : '') +
+    (updated$() ? 'bg-primary/5! dark:bg-primary-dark/5! ' : '') +
     (expanded$() ? 'mb-2' : '')
   ">
     <div class="rb-table-main-row">
@@ -10,7 +10,7 @@
              [class.shrink-0]="!!tableElement.width">
           @switch (tableElement.name) {
             @case ('projectName') {
-              <a [routerLink]='["/admin", "organizations", entity$().organization.name, "projects", entity$().projectName]' class="font-bold text-primary underline">
+              <a [routerLink]='["/admin", "organizations", entity$().organization.name, "projects", entity$().projectName]' class="font-bold text-primary dark:text-primary-dark underline">
                 <span class=''>{{ entity$().projectName }}</span>
               </a>
               @if (!configFields$() || configFields$()['description'] === undefined || configFields$()['description']) {
@@ -67,7 +67,7 @@
 } @else {
   <mat-card appearance="outlined"
             class="cursor-pointer flex items-start justify-start h-full"
-            [class]="updated$() ? 'bg-primary/5! ' : ''"
+            [class]="updated$() ? 'bg-primary/5! dark:bg-primary-dark/5! ' : ''"
             [routerLink]='["/admin", "organizations", entity$().organization.name, "projects", entity$()._name]'>
     <mat-card-content class="p-0! w-full">
       <div class="rounded-t-[4px] px-4 py-2 flex gap-2 items-center justify-between bg-neutral-100 dark:bg-neutral-600">

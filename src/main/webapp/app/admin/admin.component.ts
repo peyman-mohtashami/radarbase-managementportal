@@ -3,7 +3,7 @@ import {RouterOutlet} from '@angular/router';
 
 @Component({
   selector: 'rb-admin',
-  templateUrl: './admin.component.html',
+  template: '<router-outlet />',
   imports: [
     RouterOutlet,
   ]

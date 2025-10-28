@@ -15,9 +15,9 @@
       </div>
 
       <div class='w-full md:w-1/2 flex justify-end items-center gap-2'>
-        <rb-tag [class]="entity$().level === 'TRACE'? 'bg-primary text-white' : 'bg-gray-200 dark:bg-gray-500'" (click)="updateAction(entity$(), 'TRACE')">{{ 'ADMIN.log.level.TRACE' | translate }}</rb-tag>
+        <rb-tag [class]="entity$().level === 'TRACE'? 'bg-primary dark:bg-primary-dark text-white' : 'bg-gray-200 dark:bg-gray-500'" (click)="updateAction(entity$(), 'TRACE')">{{ 'ADMIN.log.level.TRACE' | translate }}</rb-tag>
         <rb-tag [class]="entity$().level === 'DEBUG'? 'bg-teal-500 text-white' : 'bg-gray-200 dark:bg-gray-500'" (click)="updateAction(entity$(), 'DEBUG')">{{ 'ADMIN.log.level.DEBUG' | translate }}</rb-tag>
-        <rb-tag [class]="entity$().level === 'INFO'? 'bg-primary text-white' : 'bg-gray-200 dark:bg-gray-500'" (click)="updateAction(entity$(), 'INFO')">{{ 'ADMIN.log.level.INFO' | translate }}</rb-tag>
+        <rb-tag [class]="entity$().level === 'INFO'? 'bg-primary dark:bg-primary-dark text-white' : 'bg-gray-200 dark:bg-gray-500'" (click)="updateAction(entity$(), 'INFO')">{{ 'ADMIN.log.level.INFO' | translate }}</rb-tag>
         <rb-tag [class]="entity$().level === 'WARN'? 'bg-orange-400 text-white' : 'bg-gray-200 dark:bg-gray-500'" (click)="updateAction(entity$(), 'WARN')">{{ 'ADMIN.log.level.WARN' | translate }}</rb-tag>
         <rb-tag [class]="entity$().level === 'ERROR'? 'bg-red-400 text-white' : 'bg-gray-200 dark:bg-gray-500'" (click)="updateAction(entity$(), 'ERROR')">{{ 'ADMIN.log.level.ERROR' | translate }}</rb-tag>
       </div>

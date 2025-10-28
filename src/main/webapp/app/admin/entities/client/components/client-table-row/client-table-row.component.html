@@ -1,5 +1,5 @@
 <mat-card class="rb-table-row" [class]="
-    (updated$() ? 'bg-primary/5! ' : '') +
+    (updated$() ? 'bg-primary/5! dark:bg-primary/10! ' : '') +
     (expanded$() ? 'mb-2' : '')
   ">
   <div class="rb-table-main-row">
@@ -9,7 +9,7 @@
            [class.shrink-0]="!!tableElement.width">
         @switch (tableElement.name) {
           @case ('clientId') {
-            <a class="font-bold text-primary underline" [routerLink]='[entity$().clientId]'>
+            <a class="font-bold text-primary dark:text-primary-dark underline" [routerLink]='[entity$().clientId]'>
               <span>{{ entity$().clientId || '-' }}</span>
             </a>
           }
@@ -17,13 +17,13 @@
             @if (entity$()._dynamic_registration) {
               <rb-tag class="bg-primary text-white">Dynamic</rb-tag>
             } @else {
-              <rb-tag class="bg-gray-200 text-primary">Manual</rb-tag>
+              <rb-tag class="bg-gray-200 dark:bg-gray-300 text-primary dark:text-primary-dark">Manual</rb-tag>
             }
           }
           @case ('resourceIds') {
             <div class="flex flex-wrap gap-1 py-1">
               @for (tag of entity$().resourceIds; track tag) {
-                <rb-tag class="bg-primary/10 text-primary">{{ tag }}</rb-tag>
+                <rb-tag class="bg-primary/10 dark:bg-primary-dark/10 text-primary dark:text-primary-dark">{{ tag }}</rb-tag>
               } @empty {
                 -
               }
@@ -32,7 +32,7 @@
           @case ('authorizedGrantTypes') {
             <div class="flex flex-wrap gap-1 py-1">
               @for (tag of entity$().authorizedGrantTypes; track tag) {
-                <rb-tag class="bg-secondary/10 text-primary">{{ tag }}</rb-tag>
+                <rb-tag class="bg-secondary/10 dark:bg-secondary-dark/10 text-primary dark:text-primary-dark">{{ tag }}</rb-tag>
               } @empty {
                 -
               }

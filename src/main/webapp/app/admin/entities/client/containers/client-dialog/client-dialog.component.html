@@ -71,7 +71,7 @@
             }
           </mat-error>
         }
-        <mat-hint>{{ 'ADMIN.client.scope.hint' | translate }}</mat-hint>
+        <mat-hint class="text-xs leading-3">{{ 'ADMIN.client.scope.hint' | translate }}</mat-hint>
       </mat-form-field>
 
       <label for="resourceIds" class="text-sm">{{ 'ADMIN.client.resourceIds.label' | translate }} *</label>
@@ -92,7 +92,7 @@
       </mat-form-field>
 
       <label for="_authorizedGrantTypes" class="text-sm">{{ 'ADMIN.client.authorizedGrantTypes.label' | translate }}</label>
-      <fieldset formGroupName='_authorizedGrantTypes'>
+      <fieldset class="" formGroupName='_authorizedGrantTypes'>
         <div>
           <mat-checkbox formControlName='refresh_token' color="primary">
             {{ 'ADMIN.client.authorizedGrantTypes.refreshToken' | translate }}

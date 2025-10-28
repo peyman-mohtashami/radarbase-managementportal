@@ -2,8 +2,8 @@
   @for (navGroupItem of navGroupItems; track navGroupItem) {
     <div class="m-2">
       <ng-container *rbPermission="navGroupItem.permission">
-        <mat-expansion-panel class="bg-white/10!" [class.mat-elevation-z0]="true" [expanded]="!navGroupItem.close">
-          <mat-expansion-panel-header class="py-2! bg-transparent! h-auto!" [class]="isMenuOpen() ? 'px-4!': 'px-2!'">
+        <mat-expansion-panel class="hover:bg-black/20! bg-white/10!" [class.mat-elevation-z0]="true" [expanded]="!navGroupItem.close">
+          <mat-expansion-panel-header class="py-2! bg-transparent! h-auto! text-on-tertiary" [class]="isMenuOpen() ? 'px-4!': 'px-2!'">
             <div class="flex gap-2 items-center w-full!" [class]="!isMenuOpen() ? 'md:justify-start' : ''">
               <span class="material-symbols-outlined"
                     [matTooltip]="!isMenuOpen() ? (('SHARED.nav.' + navGroupItem.header?.name) | translate) : ''"
@@ -15,11 +15,11 @@
               </div>
             </div>
           </mat-expansion-panel-header>
-          <mat-nav-list>
+          <mat-nav-list class="p-0!">
             @for (nav of navGroupItem.navList; track nav) {
               <div class="border-t border-on-tertiary/50 w-full" *rbPermission='nav.permission'>
                 @if (!nav.external) {
-                  <mat-list-item class="h-auto!"
+                  <mat-list-item class="px-0! py-2! rounded-sm! transition-all! hover:text-primary! dark:hover:text-primary! h-auto!"
                                  [routerLink]='nav.link'
                                  rbRouterLinkExactActive="routerLinkActive" [targetUrl]="nav.link">
                     <span class="text-white! flex items-center gap-2"
@@ -35,7 +35,7 @@
                   </mat-list-item>
 
                 } @else {
-                  <mat-list-item>
+                  <mat-list-item class="px-0! py-2! rounded-sm! transition-all! hover:text-primary! dark:hover:text-primary! h-auto!">
                     <a class="text-white! flex items-center gap-2" [href]="nav.link"
                        [class]="isMenuOpen() ? 'px-4! pl-8!' : 'md:justify-center px-2!'">
                       <span class="material-symbols-outlined"

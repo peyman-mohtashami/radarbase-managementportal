@@ -9,7 +9,7 @@
            [class.shrink-0]="!!tableElement.width">
         @switch (tableElement.name) {
           @case ('sourceName') {
-            <p class='font-bold text-primary'>{{ entity$().sourceName || '-' }}</p>
+            <p class='font-bold text-primary dark:text-primary-dark'>{{ entity$().sourceName || '-' }}</p>
             <p class='' [matTooltip]="entity$().sourceId">{{ entity$().sourceId | truncate:13 }}</p>
           }
 

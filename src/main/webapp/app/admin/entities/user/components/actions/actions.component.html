@@ -1,12 +1,12 @@
 @if (isExpanded$()) {
   <div class="flex items-center">
     <button class="tiny"
-            mat-icon-button color="primary"
+            mat-icon-button color="primary" [matTooltip]="'ADMIN.user.edit' | translate"
             (click)='onAction(DialogMode.EDIT)'>
       <span class="material-symbols-outlined text-xl!">edit</span>
     </button>
     <button class="tiny"
-            mat-icon-button color="warn"
+            mat-icon-button color="warn" [matTooltip]="'ADMIN.user.delete' | translate"
             (click)='onAction(DialogMode.DELETE)'>
       <span class="material-symbols-outlined text-xl!">delete</span>
     </button>
@@ -17,12 +17,12 @@
           (click)="$event.stopPropagation();">
     <span class="font-bold! material-symbols-outlined text-xl!">more_vert</span>
   </button>
-  <mat-menu #menu="matMenu" class="*:p-0! text-base bg-white shadow-lg">
-    <button class="hover:text-primary! hover:bg-transparent! transition-all"
+  <mat-menu #menu="matMenu" class="*:p-0! text-base shadow-lg">
+    <button class="hover:text-primary! hover:dark:text-primary-dark! hover:bg-transparent! transition-all"
             mat-menu-item
             (click)='onAction(DialogMode.EDIT)'>
                 <span class="flex items-center gap-2">
-                  <span class="text-xl! text-primary material-symbols-outlined font-bold!">edit</span>
+                  <span class="text-xl! text-primary dark:text-primary-dark material-symbols-outlined font-bold!">edit</span>
                   <span>{{ 'ADMIN.organization.edit' | translate }}</span>
                 </span>
     </button>

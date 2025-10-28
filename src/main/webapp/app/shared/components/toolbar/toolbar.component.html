@@ -31,9 +31,9 @@
                     xPosition="before"
                     class="text-base w-64">
             @for (language of locale.languages; track language.code) {
-              <button class="hover:text-primary! hover:bg-transparent! transition-all"
+              <button class="hover:text-primary! dark:hover:text-primary-dark! hover:bg-transparent! transition-all"
                       mat-menu-item
-                      [class.text-primary!]="locale?.currentLanguage?.locale === language.locale"
+                      [class]="locale?.currentLanguage?.locale === language.locale ? 'text-primary! dark:text-primary-dark!' : ''"
                       (click)="switchLanguage(language)">
                 <span>{{ language.label }}</span>
               </button>
@@ -52,10 +52,10 @@
         <mat-menu #userMenu="matMenu"
                   xPosition="before"
                   class="text-base w-64 *:p-0!">
-          <div class="bg-primary/40 dark:bg-neutral-500 dark:text-white p-4">
+          <div class="bg-primary/40 dark:bg-primary-dark/40 dark:text-white p-4">
             <span>{{ user.firstName || user.login }}</span>
           </div>
-          <button class="hover:text-primary! hover:bg-transparent! transition-all"
+          <button class="hover:text-primary! dark:hover:text-primary-dark! hover:bg-transparent! transition-all"
                   mat-menu-item
                   [routerLink]="['/admin','profile']">
               <span class="flex items-center gap-4">
@@ -63,7 +63,7 @@
                 <span>{{ 'Profile' | translate }}</span>
               </span>
           </button>
-          <button class="hover:text-primary! hover:bg-transparent! transition-all"
+          <button class="hover:text-primary! dark:hover:text-primary-dark! hover:bg-transparent! transition-all"
                   mat-menu-item
                   [routerLink]="['/admin','change-password']">
               <span class="flex items-center gap-4">
@@ -71,7 +71,7 @@
                 <span>{{ 'Reset Password' | translate }}</span>
               </span>
           </button>
-          <button class="hover:text-primary! hover:bg-transparent! transition-all"
+          <button class="hover:text-primary! dark:hover:text-primary-dark! hover:bg-transparent! transition-all"
                   mat-menu-item
                   (click)="logout()">
               <span class="flex items-center gap-4">

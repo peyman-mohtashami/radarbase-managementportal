@@ -5,6 +5,7 @@ import {MatMenu, MatMenuItem, MatMenuTrigger} from '@angular/material/menu';
 import {TranslatePipe} from '@ngx-translate/core';
 import {ActivatedRoute, Router} from '@angular/router';
 import {AppClient} from '../../models/client';
+import {MatTooltip} from "@angular/material/tooltip";
 
 @Component({
   selector: 'app-actions',
@@ -14,6 +15,7 @@ import {AppClient} from '../../models/client';
     MatMenuItem,
     TranslatePipe,
     MatMenuTrigger,
+    MatTooltip,
   ],
   templateUrl: './actions.component.html',
 })

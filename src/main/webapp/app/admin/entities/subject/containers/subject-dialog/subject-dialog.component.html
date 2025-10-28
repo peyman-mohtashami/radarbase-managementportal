@@ -48,13 +48,13 @@
       @if (dialogData.mode !== DialogMode.ADD) {
         <label for="id" class="text-sm">{{ 'ADMIN.subject.id.label' | translate }}</label>
         <mat-form-field subscriptSizing="fixed"
-                        appearance="outline">
+                        appearance="fill">
           <input matInput formControlName='id' id="id-search" autocomplete="off" data-lpignore="true"/>
         </mat-form-field>
 
         <label for="login" class="text-sm">{{ 'ADMIN.subject.login.label' | translate }}</label>
         <mat-form-field subscriptSizing="fixed"
-                        appearance="outline">
+                        appearance="fill">
           <input matInput formControlName='login' required/>
         </mat-form-field>
       }

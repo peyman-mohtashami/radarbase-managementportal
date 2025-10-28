@@ -1,5 +1,5 @@
 @if (sourceType$(); as _sourceType) {
-    <rb-tag class="bg-primary/10 text-primary"
+    <rb-tag class="bg-primary/10 text-primary dark:bg-primary-dark/10 dark:text-primary-dark"
             [link$]='["/admin/source-types", _sourceType.producer, _sourceType.model, _sourceType.catalogVersion]'>
     {{ _sourceType.producer }}_{{_sourceType.model}}_{{_sourceType.catalogVersion}}
   </rb-tag>

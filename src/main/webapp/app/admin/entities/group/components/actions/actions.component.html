@@ -1,12 +1,12 @@
 @if (isExpanded$()) {
   <div class="flex items-center">
-    <button class="tiny" [disabled]="true"
+    <button class="tiny" [disabled]="true" [matTooltip]="'ADMIN.group.edit' | translate"
             mat-icon-button color="primary"
             (click)='onAction(DialogMode.EDIT)'>
       <span class="material-symbols-outlined text-xl!">edit</span>
     </button>
     <button class="tiny"
-            mat-icon-button color="warn"
+            mat-icon-button color="warn" [matTooltip]="'ADMIN.group.delete' | translate"
             (click)='onAction(DialogMode.DELETE)'>
       <span class="material-symbols-outlined text-xl!">delete</span>
     </button>

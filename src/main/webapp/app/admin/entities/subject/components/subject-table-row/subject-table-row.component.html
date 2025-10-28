@@ -25,7 +25,7 @@
           }
           @case ('externalId') {
             <p>
-              <span class="text-gray-500">External ID: </span>
+              <span class="text-gray-500 dark:text-gray-300">External ID: </span>
               <span class="font-bold">
               @if (entity$().externalId) {
                 @if (entity$().externalLink) {
@@ -39,11 +39,11 @@
             </span>
             </p>
             @if (!configFields$() || configFields$()['personName'] === undefined || configFields$()['personName']) {
-            <p><span class="text-gray-500">Name: </span><span
+            <p><span class="text-gray-500 dark:text-gray-300">Name: </span><span
               class="font-bold">{{ entity$().personName ?? '-' }}</span></p>
             }
             @if (!configFields$() || configFields$()['dateOfBirth'] === undefined || configFields$()['dateOfBirth']) {
-              <p><span class="text-gray-500">Date of birth: </span> <span class="font-bold"><rb-local-date
+              <p><span class="text-gray-500 dark:text-gray-300">Date of birth: </span> <span class="font-bold"><rb-local-date
               [date]="entity$().dateOfBirth" [format]="'longDate'"/></span></p>
             }
           }
@@ -58,7 +58,7 @@
           }
           @case ('sources') {
             @for (source of entity$().sources; track source.id) {
-              <rb-tag class="bg-primary/10 text-primary">{{source.sourceName}}</rb-tag>
+              <rb-tag class="bg-primary/10 dark:bg-primary-dark/10 text-primary dark:text-primary-dark">{{source.sourceName}}</rb-tag>
             }
 <!--            <div class="grid grid-cols-[auto_auto_1fr] gap-2 items-center">-->
 <!--              @for (source of entity$().sources; track source.id) {-->

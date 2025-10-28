@@ -1,6 +1,6 @@
 @if (!gridView()) {
   <mat-card class="rb-table-row" [class]="
-    (updated$() ? 'bg-primary/5! ' : '') +
+    (updated$() ? 'bg-primary/5! dark:bg-primary-dark/5! ' : '') +
     (expanded$() ? 'mb-2' : '')
   ">
     <div class="rb-table-main-row">
@@ -58,14 +58,14 @@
 } @else {
   <mat-card appearance="outlined"
             class="cursor-pointer flex items-start justify-start h-full"
-            [class]="updated$() ? 'bg-primary/5! ' : ''"
+            [class]="updated$() ? 'bg-primary/5! dark:bg-primary-dark/5! ' : ''"
             [routerLink]='[entity$().name]'>
     <mat-card-content class="p-0! w-full">
       <div class="p-4 flex items-center justify-between gap-2 w-full">
         <div class="flex items-center gap-2">
           <span
             class="p-2 w-10! h-10! rounded-full bg-primary dark:bg-primary-dark material-symbols-outlined font-bold text-white">corporate_fare</span>
-          <span class='text-base font-bold text-primary'>{{ entity$().name }}</span>
+          <span class='text-base font-bold text-primary dark:text-primary-dark'>{{ entity$().name }}</span>
         </div>
         <app-organization-actions [entity$]="entity$()" [isExpanded$]="false"/>
       </div>

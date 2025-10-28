@@ -1,4 +1,4 @@
-<div class='sticky top-0 z-40 flex flex-wrap justify-between gap-2 p-4 w-full mat-app-background dark:bg-background-dark'>
+<div class='sticky top-0 z-40 flex flex-wrap justify-between gap-2 p-4 w-full bg-app-background dark:bg-app-background-dark'>
   @if (showTitle$()) {
 <!--    <h2 class='flex items-center gap-2 m-0 text-lg font-bold p-4 h-10! rounded-full bg-organization-color dark:bg-neutral-600 text-white'>-->
 <!--      <span class="material-symbols-outlined">{{ ENTITIES[entityName()].icon }}</span>-->
@@ -14,11 +14,11 @@
 <!--    </h2>-->
 
     <h2 class='flex items-center gap-2 m-0 text-lg font-bold '>
-      <span class="p-2 w-10! h-10! rounded-full bg-primary dark:bg-primary-dark  font-bold text-on-primary relative">
+      <span class="p-2 w-10! h-10! rounded-full bg-primary dark:bg-primary-dark font-bold text-on-primary relative">
         <span class="material-symbols-outlined absolute left-1 top-1 opacity-50">{{ ENTITIES[entityName$()].icon }}</span>
         <span class="material-symbols-outlined absolute left-2 top-2">{{ ENTITIES[entityName$()].icon }}</span>
       </span>
-      <span class="text-primary">{{ 'ADMIN.' + entityName$() + '.title.plural' | translate }}</span>
+      <span class="text-primary dark:text-primary-dark">{{ 'ADMIN.' + entityName$() + '.title.plural' | translate }}</span>
     </h2>
 
 <!--      <h2 class='flex items-center gap-2 m-0 text-lg font-bold '>-->

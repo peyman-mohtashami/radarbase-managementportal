@@ -11,7 +11,7 @@ import {RouterLink} from "@angular/router";
 export class TagComponent {
     @HostBinding('class')
     get hostClasses(): string {
-        return `inline-block ${this.class}`.trim();
+        return `rounded-sm inline-block ${this.class}`.trim();
     }
 
     @Input() class = '';

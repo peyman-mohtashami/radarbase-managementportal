@@ -1,26 +1,26 @@
 @if (isExpanded$()) {
-    <button class="tiny"
-            mat-icon-button color="primary" [matTooltip]="'Edit'"
+    <button class="tiny" [matTooltip]="'ADMIN.subject.edit' | translate"
+            mat-icon-button color="primary"
             (click)='onAction(DialogMode.EDIT)'>
       <span class="material-symbols-outlined text-xl!">edit</span>
     </button>
     <button class="tiny"
-            mat-icon-button color="warn" [matTooltip]="'Delete'"
+            mat-icon-button color="warn" [matTooltip]="'ADMIN.subject.delete' | translate"
             (click)='onAction(DialogMode.DELETE)'>
       <span class="material-symbols-outlined text-xl!">delete</span>
     </button>
     <button class="tiny" mat-icon-button color="primary" [disabled]="entity$().status === 'DISCONTINUED'"
-            [matTooltip]="'Discontinue'" (click)='onAction(DialogMode.DISCONTINUE)'>
+            [matTooltip]="'ADMIN.subject.discontinued' | translate" (click)='onAction(DialogMode.DISCONTINUE)'>
       <span class="text-xl! material-symbols-outlined font-bold"
             [class]="entity$().status === 'DISCONTINUED' ? 'text-gray-300': 'text-yellow-500'">stop_circle</span>
     </button>
 
     <button class="tiny" mat-icon-button color="primary"
-            [matTooltip]="'Pair Source'" (click)='onAction(DialogMode.PAIR_SOURCE)'>
+            [matTooltip]="'ADMIN.subject.pairSource' | translate" (click)='onAction(DialogMode.PAIR_SOURCE)'>
       <span class="text-xl! material-symbols-outlined font-bold">link</span>
     </button>
     <button class="tiny" mat-icon-button color="primary"
-            [matTooltip]="'Pair App'" (click)='onAction(DialogMode.PAIR_APP)'>
+            [matTooltip]="'ADMIN.subject.pairApp' | translate" (click)='onAction(DialogMode.PAIR_APP)'>
       <span class="text-xl! material-symbols-outlined font-bold">qr_code</span>
     </button>
 } @else {
@@ -30,11 +30,11 @@
     <span class="font-bold! material-symbols-outlined text-xl!">more_vert</span>
   </button>
   <mat-menu #menu="matMenu" class="*:p-0! text-base bg-white shadow-lg">
-    <button class="hover:text-primary! hover:bg-transparent! transition-all"
+    <button class="hover:text-primary! dark:hover:text-primary-dark! hover:bg-transparent! transition-all"
             mat-menu-item
             (click)='onAction(DialogMode.EDIT)'>
               <span class="flex items-center gap-2">
-                <span class="text-xl! text-primary material-symbols-outlined font-bold!">edit</span>
+                <span class="text-xl! text-primary dark:text-primary-dark material-symbols-outlined font-bold!">edit</span>
                 <span>{{ 'ADMIN.subject.edit' | translate }}</span>
               </span>
     </button>
@@ -58,7 +58,7 @@
             mat-menu-item
             (click)='onAction(DialogMode.PAIR_SOURCE)'>
       <span class="flex items-center gap-2">
-                  <span class="text-xl! text-primary material-symbols-outlined font-bold!">link</span>
+                  <span class="text-xl! text-primary dark:text-primary-dark material-symbols-outlined font-bold!">link</span>
                   <span>{{ 'ADMIN.subject.pairSource.buttonLabel' | translate }}</span>
                 </span>
     </button>
@@ -66,7 +66,7 @@
             mat-menu-item
             (click)='onAction(DialogMode.DISCONTINUE)'>
       <span class="flex items-center gap-2">
-                  <span class="text-xl! text-primary material-symbols-outlined font-bold!">qr_code</span>
+                  <span class="text-xl! text-primary dark:text-primary-dark material-symbols-outlined font-bold!">qr_code</span>
                   <span>{{ 'ADMIN.subject.pairApp.buttonLabel' | translate }}</span>
                 </span>
     </button>
