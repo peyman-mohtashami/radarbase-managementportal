@@ -36,6 +36,14 @@ export class GlobalErrorHandler implements ErrorHandler {
       appError = {
         message: m, //this.extractServerErrorMessage(error),
       };
+      if ([401, 400, 403, 500].includes((error as HttpErrorResponse).status)) {
+        this.snackBar.openFromComponent(ErrorSnackbarComponent, {
+          data: appError,
+          horizontalPosition: 'end',
+          verticalPosition: 'bottom',
+          panelClass: ['rb-error-snackbar'],
+        });
+      }
       console.log('Class: GlobalErrorHandler, Function: handleError, Line 21 ', 'Server Error');
       this.store.dispatch(appServerErrorOccurred({error: appError}));
     }

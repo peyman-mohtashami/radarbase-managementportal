@@ -32,17 +32,13 @@ export class RbPermissionDirective implements OnDestroy {
     private authService: AuthService
   ) {
     this._thenTemplateRef = templateRef;
-    this.authService
-      .getUserFromStore()
-      .pipe(takeUntil(this._destroy$))
-      .subscribe({
-        next: (user) => {
-          // console.log(user);
-          this._user = user;
-          this.checkPermission();
-          this._updateView();
-        },
-      });
+    this.authService.getUserFromStore().pipe(takeUntil(this._destroy$)).subscribe({
+      next: (user) => {
+        this._user = user;
+        this.checkPermission();
+        this._updateView();
+      },
+    });
   }
 
   ngOnDestroy(): void {
@@ -77,10 +73,10 @@ export class RbPermissionDirective implements OnDestroy {
   }
 
   private checkPermission() {
-    if (!this._user) {
-      this._hasPermission = undefined;
-      return;
-    }
+    // if (!this._user) {
+    //   this._hasPermission = undefined;
+    //   return;
+    // }
 
     if (!this._roles) {
       this._hasPermission = true;
@@ -108,7 +104,12 @@ export class RbPermissionDirective implements OnDestroy {
   }
 
   private _updateView() {
-      console.log('Class: RbPermissionDirective, Function: _updateView, Line 104 this._hasPermission' , this._hasPermission);
+      // console.log('Class: RbPermissionDirective, Function: _updateView, Line 104 this._hasPermission' , this._hasPermission);
+    if (this._hasPermission === undefined && this._user === undefined) {
+      this._viewContainer.clear();
+      return;
+    }
+
     if (this._hasPermission === undefined) {
       return;
     }

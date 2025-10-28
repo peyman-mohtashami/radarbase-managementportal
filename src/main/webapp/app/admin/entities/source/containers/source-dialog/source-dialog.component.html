@@ -16,18 +16,16 @@
         <label for="id" class="text-sm">{{ 'ADMIN.source.id.label' | translate }}</label>
         <mat-form-field class='w-full'
                         subscriptSizing="fixed"
-                        appearance="outline">
+                        appearance="fill">
           <input matInput formControlName='id'
                  placeholder=''
                  required/>
         </mat-form-field>
-      }
 
-      @if (dialogData.mode !== DialogMode.ADD) {
         <label for="sourceId" class="text-sm">{{ 'ADMIN.source.sourceId.label' | translate }}</label>
         <mat-form-field class='w-full'
                         subscriptSizing="fixed"
-                        appearance="outline">
+                        appearance="fill">
           <input matInput formControlName='sourceId'
                  placeholder=''
                  required/>

@@ -72,12 +72,12 @@
   }
 </div>
 
-<div class="flex items-center p-4 text-sm font-bold">
+<div class="flex items-center px-4 text-sm font-bold">
   @if (entityService.total === 0) {
-    <span>{{ 'ADMIN.subject.noItemFound' | translate }}</span>
+    <span class="py-4">{{ 'ADMIN.subject.noItemFound' | translate }}</span>
   } @else {
     @if (!visibleEntities$()?.length) {
-      <span>{{ 'No item found with this filter' | translate }}</span>
+      <span class="py-4">{{ 'No item found with this filter' | translate }}</span>
     }
   }
 </div>

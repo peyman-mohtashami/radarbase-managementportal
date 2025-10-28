@@ -83,7 +83,9 @@
           </div>
         </div>
       } @else {
-        {{'ADMIN.permission.noUserFound' | translate}}
+        @if (form.dirty) {
+          {{'ADMIN.permission.noUserFound' | translate}}
+        }
       }
     </div>
   }

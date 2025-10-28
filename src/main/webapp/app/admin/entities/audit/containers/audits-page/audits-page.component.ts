@@ -18,6 +18,7 @@ import {
   DataTableFilterComponent,
   FilterEvent
 } from '../../../../components/data-table-filter/data-table-filter.component';
+import {DEFAULT_PAGE_SIZE, MIN_ENTITIES_FOR_PAGINATION, PAGE_SIZE_OPTIONS} from "../../../../consts/entities";
 
 @Component({
   selector: 'rb-entities-page',
@@ -34,10 +35,8 @@ import {
   ]
 })
 export class AuditsPageComponent implements OnInit, OnDestroy {
-  protected readonly DEFAULT_PAGE_SIZE = 20;
-  protected readonly PAGE_SIZE_OPTIONS = [5, 10, 20, 50, 100];
-  protected readonly MIN_ENTITIES_FOR_FILTERS = 0;
-  protected readonly MIN_ENTITIES_FOR_PAGINATION = 0;
+  protected readonly PAGE_SIZE_OPTIONS = PAGE_SIZE_OPTIONS;
+  protected readonly MIN_ENTITIES_FOR_PAGINATION = MIN_ENTITIES_FOR_PAGINATION;
   protected readonly ENTITY_NAME = ENTITY_NAME;
   protected readonly ROLES = ROLES;
 
@@ -53,7 +52,7 @@ export class AuditsPageComponent implements OnInit, OnDestroy {
 
   page$ = signal<PageEvent>({
     pageIndex: this.activatedRoute.snapshot.queryParams['pageIndex'] ?? 0,
-    pageSize: this.activatedRoute.snapshot.queryParams['pageSize'] ?? this.DEFAULT_PAGE_SIZE,
+    pageSize: this.activatedRoute.snapshot.queryParams['pageSize'] ?? DEFAULT_PAGE_SIZE,
     length: 0,
   });
   sort$ = signal<RbSort>({
@@ -226,4 +225,5 @@ export class AuditsPageComponent implements OnInit, OnDestroy {
   onFilterEnabledChanged($event: boolean) {
     this.filterEnabled = $event;
   }
+
 }

@@ -100,7 +100,10 @@ export const adminRoutes: Routes = [
       },
       {
         path: ROUTES.REVISIONS,
-        loadChildren: () => import('./entities/revision/revision.routes').then((m) => m.revisionRoutes),
+        loadChildren: () => import('./entities/revision/revision.routes').then((m) => {
+          console.log('Class55555: , Function: , Line 104 ' , );
+          return m.revisionRoutes
+        }),
         canActivate: [roleGuard],
         data: { allowedRoles: [RADAR_ROLES.SYS_ADMIN] },
       },

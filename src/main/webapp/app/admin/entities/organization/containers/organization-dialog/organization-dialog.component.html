@@ -13,7 +13,7 @@
     <form [formGroup]='form' novalidate>
       @if (dialogData.mode !== DialogMode.ADD) {
         <label for="id" class="text-sm">{{ 'ADMIN.organization.id.label' | translate }}</label>
-        <mat-form-field appearance='outline'>
+        <mat-form-field appearance='fill'>
           <input matInput formControlName='id'/>
         </mat-form-field>
       }

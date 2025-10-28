@@ -23,7 +23,7 @@
         <label for="id" class="text-sm">{{ 'ADMIN.project.id.label' | translate }}</label>
         <mat-form-field class='small-input w-full my-4'
                         subscriptSizing="fixed"
-                        appearance='outline'>
+                        appearance='fill'>
           <input matInput formControlName='id'/>
         </mat-form-field>
       }
@@ -31,7 +31,7 @@
       <label for="projectName" class="text-sm">{{ 'ADMIN.project.projectName.label' | translate }} *</label>
       <mat-form-field class='small-input w-full'
                       subscriptSizing="fixed"
-                      appearance='outline'>
+                      [appearance]='dialogData.entity ? "fill": "outline"'>
         <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>
         <input matInput formControlName='projectName' required/>
         @if (form.controls.projectName?.errors; as errors) {

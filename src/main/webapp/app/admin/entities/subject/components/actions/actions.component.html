@@ -10,17 +10,17 @@
       <span class="material-symbols-outlined text-xl!">delete</span>
     </button>
     <button class="tiny" mat-icon-button color="primary" [disabled]="entity$().status === 'DISCONTINUED'"
-            [matTooltip]="'ADMIN.subject.discontinued' | translate" (click)='onAction(DialogMode.DISCONTINUE)'>
+            [matTooltip]="'ADMIN.subject.discontinue.buttonLabel' | translate" (click)='onAction(DialogMode.DISCONTINUE)'>
       <span class="text-xl! material-symbols-outlined font-bold"
             [class]="entity$().status === 'DISCONTINUED' ? 'text-gray-300': 'text-yellow-500'">stop_circle</span>
     </button>
 
     <button class="tiny" mat-icon-button color="primary"
-            [matTooltip]="'ADMIN.subject.pairSource' | translate" (click)='onAction(DialogMode.PAIR_SOURCE)'>
+            [matTooltip]="'ADMIN.subject.pairSource.buttonLabel' | translate" (click)='onAction(DialogMode.PAIR_SOURCE)'>
       <span class="text-xl! material-symbols-outlined font-bold">link</span>
     </button>
     <button class="tiny" mat-icon-button color="primary"
-            [matTooltip]="'ADMIN.subject.pairApp' | translate" (click)='onAction(DialogMode.PAIR_APP)'>
+            [matTooltip]="'ADMIN.subject.pairApp.buttonLabel' | translate" (click)='onAction(DialogMode.PAIR_APP)'>
       <span class="text-xl! material-symbols-outlined font-bold">qr_code</span>
     </button>
 } @else {

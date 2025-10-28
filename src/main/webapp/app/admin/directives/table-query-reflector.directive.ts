@@ -2,6 +2,7 @@ import {Directive, EventEmitter, inject, input, Input, OnInit, Output} from '@an
 import {Router, ActivatedRoute, Params} from '@angular/router';
 import {DialogMode} from "../enums/dialog";
 import {PageEvent} from "@angular/material/paginator";
+import {DEFAULT_PAGE_SIZE} from "../consts/entities";
 
 export type RbSortOrder = 'asc' | 'desc' | '';
 
@@ -48,7 +49,7 @@ export class TableQueryReflectorDirective implements OnInit {
     })
   }
 
-  defaultPageSize = input<number>(20);
+  defaultPageSize = input<number>(DEFAULT_PAGE_SIZE);
   defaultSort= input({sortField: 'id', sortOrder: 'desc'});
 
   @Output() activeQueryParams: EventEmitter<RbPageSortEvent> = new EventEmitter<RbPageSortEvent>();

@@ -68,12 +68,12 @@
   }
 </div>
 
-<div class="flex items-center p-4 text-sm font-bold">
+<div class="flex items-center px-4 text-sm font-bold">
   @if (entities$().length === 0) {
-    <span>{{ 'ADMIN.group.noItemFound' | translate }}</span>
+    <span class="py-4">{{ 'ADMIN.group.noItemFound' | translate }}</span>
   } @else {
     @if (processedEntities$().length === 0) {
-      <span>{{ 'No item found with this filter' | translate }}</span>
+      <span class="py-4">{{ 'No item found with this filter' | translate }}</span>
     }
   }
 </div>

@@ -1,5 +1,5 @@
 @if (filters$()?.length) {
-  <div class='mb-2 rounded-sm px-0 mt-0'>
+  <div class='rounded-sm'>
     @if (form) {
       <form [formGroup]="form" novalidate autocomplete="off" class='w-full flex gap-1 justify-between'>
         <div
@@ -228,6 +228,7 @@
   </div>
 }
 
+@if (filterEnabled) {
 <div class='mb-4 text-sm! text-white! items-center px-0 flex gap-2'>
   @for (filter of filters$(); track filter.name) {
     @if (filter.type === FilterType.RANGE_PICKER && filter.names) {
@@ -298,7 +299,7 @@
     </button>
   }
 </div>
-
+}
 
 <!--=================================-->
 <!--<div class='flex items-center text-sm! text-white! mb-2 gap-2 px-0' aria-label="Filter selection">-->

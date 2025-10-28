@@ -13,7 +13,7 @@
 
       <label for="clientId" class="text-sm">{{ 'ADMIN.client.clientId.label' | translate }} *</label>
       <mat-form-field subscriptSizing="fixed"
-                      appearance='outline'>
+                      [appearance]='dialogData.entity ? "fill": "outline"'>
         <input matInput formControlName='clientId' required />
         @if (form.controls.clientId?.errors; as errors) {
           <mat-error>
@@ -33,7 +33,7 @@
       <mat-slide-toggle formControlName='enableEmptySecret' color="primary">
         {{ 'ADMIN.client.enableEmptySecret.label' | translate }}
       </mat-slide-toggle>
-      <p class="rb-hint">{{ 'ADMIN.client.enableEmptySecret.hint' | translate }}</p>
+      <p class="mb-4 text-sm">{{ 'ADMIN.client.enableEmptySecret.hint' | translate }}</p>
 
       @if (!form.controls["enableEmptySecret"].value) {
         <label for="clientId" class="text-sm">{{ 'ADMIN.client.clientSecret.label' | translate }} *</label>
@@ -75,7 +75,7 @@
       </mat-form-field>
 
       <label for="resourceIds" class="text-sm">{{ 'ADMIN.client.resourceIds.label' | translate }} *</label>
-      <mat-form-field subscriptSizing="fixed"
+      <mat-form-field class="mb-4" subscriptSizing="fixed"
                       appearance='outline'>
         <input matInput formControlName='resourceIds' required/>
         @if (form.controls.resourceIds?.errors; as errors) {
@@ -92,7 +92,7 @@
       </mat-form-field>
 
       <label for="_authorizedGrantTypes" class="text-sm">{{ 'ADMIN.client.authorizedGrantTypes.label' | translate }}</label>
-      <fieldset class="" formGroupName='_authorizedGrantTypes'>
+      <fieldset formGroupName='_authorizedGrantTypes'>
         <div>
           <mat-checkbox formControlName='refresh_token' color="primary">
             {{ 'ADMIN.client.authorizedGrantTypes.refreshToken' | translate }}
@@ -123,28 +123,28 @@
 <!--          {{ValidatorError.requiredValidator | translate: {value: 'ADMIN.client.formAuthorizedGrantTypes.label' | translate} }}-->
 <!--        </mat-error>-->
 
-      <div>
+      <div class="mb-4">
         <mat-slide-toggle formControlName='dynamic_registration' color="primary">
           {{ 'ADMIN.client.dynamic_registration.label' | translate }}
         </mat-slide-toggle>
       </div>
 
       <label for="registeredRedirectUri" class="text-sm">{{ 'ADMIN.client.registeredRedirectUri.label' | translate }}</label>
-      <mat-form-field subscriptSizing="fixed"
+      <mat-form-field subscriptSizing="fixed" class="mb-4"
                       appearance='outline'>
         <input matInput formControlName='registeredRedirectUri' />
         <mat-hint>{{ 'ADMIN.client.registeredRedirectUri.hint' | translate }}</mat-hint>
       </mat-form-field>
 
       <label for="autoApproveScopes" class="text-sm">{{ 'ADMIN.client.autoApproveScopes.label' | translate }}</label>
-      <mat-form-field subscriptSizing="fixed"
+      <mat-form-field subscriptSizing="fixed" class="mb-4"
                       appearance='outline'>
         <textarea rows="3" matInput formControlName='autoApproveScopes'></textarea>
         <mat-hint>{{ 'ADMIN.client.autoApproveScopes.hint' | translate }}</mat-hint>
       </mat-form-field>
 
       <label for="accessTokenValiditySeconds" class="text-sm">{{ 'ADMIN.client.accessTokenValiditySeconds.label' | translate }} *</label>
-      <mat-form-field subscriptSizing="fixed"
+      <mat-form-field subscriptSizing="fixed" class="mb-4"
                       appearance='outline'>
         <input matInput
                formControlName='accessTokenValiditySeconds'
@@ -156,7 +156,7 @@
             }
           </mat-error>
         }
-        <span matSuffix class="mx-4 text-neutral-500!">
+        <span matSuffix class="mx-4 text-neutral-500! dark:text-neutral-400">
           {{form.controls.accessTokenValiditySeconds.value | dhms}}
         </span>
         <mat-hint>{{ 'ADMIN.client.accessTokenValiditySeconds.hint' | translate }}</mat-hint>
@@ -175,7 +175,7 @@
             }
           </mat-error>
         }
-        <span matSuffix  class="mx-4 text-neutral-500!">
+        <span matSuffix class="mx-4 text-neutral-500! dark:text-neutral-400">
           {{form.controls.refreshTokenValiditySeconds.value | dhms}}
         </span>
         <mat-hint>{{ 'ADMIN.client.refreshTokenValiditySeconds.hint' | translate }}</mat-hint>

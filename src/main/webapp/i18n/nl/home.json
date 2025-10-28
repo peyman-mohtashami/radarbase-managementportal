@@ -1,9 +1,0 @@
-{
-    "home": {
-        "title": "Welkom bij het RADAR-beheerportaal",
-        "subtitle": "Beheer hier uw patiëntbewakingsonderzoeken!",
-        "logged": {
-            "message": "U bent aangemeld als gebruiker \"{{username}}\"."
-        }
-    }
-}
