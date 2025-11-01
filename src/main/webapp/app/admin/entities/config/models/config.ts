@@ -5,12 +5,26 @@
 // export type AppConfig =  RadarConfig & AppBaseModel & {changed?: boolean;} & Record<string, string | number | boolean | undefined>;
 
 
+// export interface RadarConfigBundle {
+//   clientId: string;
+//   scope: string;
+//   config: RadarConfig[];
+//   defaults?: RadarConfig[];
+// }
+
 export interface RadarConfigBundle {
   clientId: string;
   scope: string;
   config: RadarConfig[];
   defaults?: RadarConfig[];
 }
+
+// export interface RadarConfig {
+//   name: string;
+//   value: string;
+//   default?: string;
+//   scope?: string;
+// }
 
 export interface RadarConfig extends Record<string, any> {
   name: string;

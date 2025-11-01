@@ -1,5 +1,5 @@
 import { Injectable } from '@angular/core';
-import { HttpClient } from '@angular/common/http';
+import {HttpClient, HttpHeaders} from '@angular/common/http';
 import { Observable, of } from "rxjs";
 import { catchError, map, tap } from 'rxjs/operators';
 
@@ -17,7 +17,9 @@ export class ConfigService {
 
   init(): Observable<ConfigState> {
       // const url = 'http://localhost/appconfig/api/global/config/ManagementPortalapp';
-      // return this.http.get<string>(url).pipe(
+      // const token = localStorage.getItem('access_token');
+      // const headers = new HttpHeaders().set('Authorization', `Bearer ${token}`);
+      // return this.http.get<string>(url, {headers}).pipe(
       //       map((config) => this.validateConfig(JSON.parse(config))),
       //       catchError(() => of(DEFAULT_CONFIG)),
       //       tap((config) => {

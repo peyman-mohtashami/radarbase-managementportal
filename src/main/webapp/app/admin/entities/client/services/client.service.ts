@@ -14,6 +14,7 @@ export class ClientService {
   toAppModel(entity: RadarClient): AppClient {
     return {
       ...entity,
+      // id: entity.clientId,
       _name: entity.clientId,
       _authorizedGrantTypes: entity.authorizedGrantTypes?.reduce((a: Record<string, boolean>, c: string) => {
         a[c] = true;

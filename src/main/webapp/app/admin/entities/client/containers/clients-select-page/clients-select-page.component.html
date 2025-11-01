@@ -1,19 +1,39 @@
-<!--<h1>Global App Config</h1>-->
+<div class='sticky top-0 z-40 flex flex-wrap justify-between gap-2 p-4 w-full bg-app-background dark:bg-app-background-dark'>
+  <h2 class='flex items-center gap-2 m-0 text-lg font-bold '>
+<!--    <span class="p-2 w-10! h-10! rounded-full bg-primary dark:bg-primary-dark font-bold text-on-primary relative">-->
+<!--      <span class="material-symbols-outlined absolute left-1 top-1 opacity-50">{{ ENTITIES[ENTITY_NAME.config].icon }}</span>-->
+<!--      <span class="material-symbols-outlined absolute left-2 top-2">{{ ENTITIES[entityName$()].icon }}</span>-->
+<!--    </span>-->
+    <span class="text-primary dark:text-primary-dark">
+      Global App Config
+<!--      {{ 'ADMIN.' + entityName$() + '.title.plural' | translate }} -->
+    </span>
+  </h2>
+
+<!--  <h1 class="p-4">Global App Config</h1>-->
+</div>
 <div class='p-0'>
   @if (form) {
     <form [formGroup]='form' novalidate class="flex items-center gap-4 p-4 pb-0">
-<!--      <label for="client" class="text-sm">{{ 'ADMIN.client.title.singular' | translate }} *</label>-->
-      <mat-form-field class='w-1/2! small-input'
-                      appearance='outline'>
-<!--        <mat-label>{{ 'ADMIN.client.title.singular' | translate }}</mat-label>-->
-        <mat-select formControlName='client' placeholder="Select an OAuth Client">
-          @for (entity of entities; track entity.clientId) {
-            <mat-option [value]="entity.clientId">{{ entity.clientId }}</mat-option>
-          <!--        <mat-option [value]="'ONGOING'">{{ 'ADMIN.project.projectStatus.ONGOING' | translate }}</mat-option>-->
-          <!--        <mat-option [value]="'ENDED'">{{ 'ADMIN.project.projectStatus.ENDED' | translate }}</mat-option>-->
-          }
-        </mat-select>
-      </mat-form-field>
+      <div class="w-1/4!">
+        <p>
+          <label for="client" class="text-sm">Select an OAuth Client</label>
+        </p>
+        <mat-form-field class='w-full! small-input'
+                        appearance='outline'>
+          <!--        <mat-label>{{ 'ADMIN.client.title.singular' | translate }}</mat-label>-->
+          <mat-select formControlName='client'>
+            @for (entity of entities; track entity.clientId) {
+              <mat-option [value]="entity.clientId">{{ entity.clientId }}</mat-option>
+              <!--        <mat-option [value]="'ONGOING'">{{ 'ADMIN.project.projectStatus.ONGOING' | translate }}</mat-option>-->
+                  <!--        <mat-option [value]="'ENDED'">{{ 'ADMIN.project.projectStatus.ENDED' | translate }}</mat-option>-->
+            }
+          </mat-select>
+        </mat-form-field>
+      </div>
+
+<!--      </div>-->
+
 <!--      @if (form.get('client')?.value === 'pRMT') {-->
 <!--      <mat-form-field class='small-input'-->
 <!--                      appearance='outline'-->

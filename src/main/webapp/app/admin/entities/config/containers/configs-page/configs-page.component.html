@@ -114,8 +114,8 @@
      rbTableQueryReflector
      [page]="page$()"
      [sort]="sort$()"
-     [defaultSort]="{sortField: 'id', sortOrder: 'desc'}"
      (activeQueryParams)="handleActiveQueryChange($event)">
+<!--     [defaultSort]="{sortField: 'id', sortOrder: 'desc'}"-->
 
   @if (visibleEntities$().length) {
     <div class="rb-table-header mat-app-background">
@@ -162,12 +162,12 @@
   }
 </div>
 
-<div class="flex items-center p-4 text-sm font-bold">
+<div class="flex items-center px-4 text-sm font-bold">
   @if (entities$().length === 0) {
-    <span>{{ 'ADMIN.config.noItemFound' | translate }}</span>
+    <span class="py-4">{{ 'ADMIN.config.noItemFound' | translate }}</span>
   } @else {
     @if (processedEntities$().length === 0) {
-      <span>{{ 'No item found with this filter' | translate }}</span>
+      <span class="py-4">{{ 'No item found with this filter' | translate }}</span>
     }
   }
 </div>

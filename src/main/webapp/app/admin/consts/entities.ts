@@ -1,7 +1,7 @@
 import { ENTITY_NAME } from "../enums/entities";
 
 export const ENTITIES: Record<ENTITY_NAME, {name: ENTITY_NAME, icon: string; route: string;}> = {
-  [ENTITY_NAME.appConfig]: {name: ENTITY_NAME.appConfig, icon: "app_settings_alt", route: "/admin/global-configs/apps"},
+  [ENTITY_NAME.appConfig]: {name: ENTITY_NAME.appConfig, icon: "app_settings_alt", route: "/admin/global-config"},
   [ENTITY_NAME.audit]: {name: ENTITY_NAME.audit, icon: "policy", route: "/admin/audits"},
   [ENTITY_NAME.authorizer]: {name: ENTITY_NAME.authorizer, icon: "person_outline", route: ""},
   [ENTITY_NAME.client]: {name: ENTITY_NAME.client, icon: "important_devices", route: "/admin/clients"},//important_devices //devices_other

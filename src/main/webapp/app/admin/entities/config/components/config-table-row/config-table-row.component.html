@@ -10,31 +10,123 @@
            [class.shrink-0]="!!tableElement.width">
         @switch (tableElement.name) {
           @case ('value') {
-<!--            @if (projectId()) {-->
-              <div>
-                <!--              {{entity | json}}-->
+<!--              <div>-->
+<!--            {{entity$() | json}}-->
+            @if (entity$().default !== entity$().value) {
                 <div class="font-bold">{{ entity$().value }}</div>
-                <!--              <div class="font-bold text-gray-400" *ngIf="entity['default']"><span class="uppercase font-bold text-neutral-400">Default</span> {{ entity["default"] || '-' }} (Default - {{ entity["scope"] || '-' }})</div>-->
-                @if (entity$().default) {
-                  <div class="font-bold text-gray-400">
-                    <span class="uppercase text-xs font-bold text-neutral-400">[Default]</span> {{ entity$().default || '-' }}
-                  </div>
+            } @else {
+
+            }
+
+            @if (!!entity$().default) {
+              <div class="font-bold text-gray-400 flex items-center gap-1">
+                {{entity$().default}}
+<!--                {{entity$().scope}} - {{entity$().default}}-->
+                @if (entity$().scope?.includes('global')) {
+<!--                  <rb-tag class="bg-primary/30 text-primary">GLOBAL</rb-tag>-->
+                  <span class="cursor-pointer material-symbols-outlined text-xl!" [matTooltip]="'Global Default'">public</span>
                 } @else {
-                  <div class="font-bold text-neutral-600">No default value</div>
+                  @if (entity$().scope?.includes('project')) {
+<!--                    <rb-tag class="bg-primary/30 text-primary">PROJECT</rb-tag>-->
+                    <span class="cursor-pointer material-symbols-outlined text-xl!" [matTooltip]="'Project Default'">folder</span>
+                  }
                 }
-                <!--              <div class="font-bold text-gray-400">Default ({{ entity["scope"] || '-' }}):</div>-->
+
+<!--                @switch (entity$().scope) {-->
+<!--                  @case ('global') {-->
+<!--                    <span class="material-symbols-outlined text-xl!">public</span>-->
+<!--                  }-->
+<!--                  @case ('organization') {-->
+<!--                    <span class="material-symbols-outlined text-xl!">corporate</span>-->
+<!--                  }-->
+<!--                  @case ('project') {-->
+<!--                    <span class="material-symbols-outlined text-xl!">folder</span>-->
+<!--                  }-->
+<!--                  @default {-->
+<!--                    <span class="material-symbols-outlined text-xl!">circle</span>-->
+<!--                  }-->
+<!--                }-->
+<!--                                    <span class="uppercase text-xs font-bold text-neutral-400">[Default]</span> -->
+<!--                {{ entity$().default || '-' }}-->
               </div>
-<!--            } @else {-->
-<!--              <span>{{ entity$().value }}</span>-->
-<!--            }-->
+            }
+<!--          }      @if (entity$().default) {-->
+<!--                  <div class="font-bold text-gray-400 flex items-center gap-1">-->
+<!--                    @switch (entity$().scope) {-->
+<!--                      @case ('global') {-->
+<!--                        <span class="material-symbols-outlined text-xl!">public</span>-->
+<!--                      }-->
+<!--                      @case ('organization') {-->
+<!--                        <span class="material-symbols-outlined text-xl!">corporate</span>-->
+<!--                      }-->
+<!--                      @case ('project') {-->
+<!--                        <span class="material-symbols-outlined text-xl!">folder</span>-->
+<!--                      }-->
+<!--                      @default {-->
+<!--                        <span class="material-symbols-outlined text-xl!">circle</span>-->
+<!--                      }-->
+<!--                    }-->
+<!--&lt;!&ndash;                    <span class="uppercase text-xs font-bold text-neutral-400">[Default]</span> &ndash;&gt;-->
+<!--                    {{ entity$().default || '-' }}-->
+<!--                  </div>-->
+<!--                } @else {-->
+<!--                  <div class="font-bold text-gray-400">Default value is not set.</div>-->
+<!--                }-->
+<!--              </div>-->
           }
+<!--          @case ('default') {-->
+<!--            &lt;!&ndash;              <div>&ndash;&gt;-->
+<!--&lt;!&ndash;            <div class="font-bold">{{ entity$().value }}</div>&ndash;&gt;-->
+<!--            @if (entity$().default) {-->
+<!--              <div class="font-bold text-gray-400 flex items-center gap-1">-->
+<!--                @switch (entity$().scope) {-->
+<!--                  @case ('global') {-->
+<!--                    <span class="material-symbols-outlined text-xl!">public</span>-->
+<!--                  }-->
+<!--                  @case ('organization') {-->
+<!--                    <span class="material-symbols-outlined text-xl!">corporate</span>-->
+<!--                  }-->
+<!--                  @case ('project') {-->
+<!--                    <span class="material-symbols-outlined text-xl!">folder</span>-->
+<!--                  }-->
+<!--                  @default {-->
+<!--                    <span class="material-symbols-outlined text-xl!">circle</span>-->
+<!--                  }-->
+<!--                }-->
+<!--                &lt;!&ndash;                    <span class="uppercase text-xs font-bold text-neutral-400">[Default]</span> &ndash;&gt;-->
+<!--                {{ entity$().default || '-' }}-->
+<!--              </div>-->
+<!--            } @else {-->
+<!--              <div class="font-bold text-gray-400">Default value is not set.</div>-->
+<!--            }-->
+<!--&lt;!&ndash;            @if (entity$().default) {&ndash;&gt;-->
+<!--&lt;!&ndash;              <div class="font-bold text-gray-400">&ndash;&gt;-->
+<!--&lt;!&ndash;                <span class="uppercase text-xs font-bold text-neutral-400">[Default]</span> {{ entity$().default || '-' }}&ndash;&gt;-->
+<!--&lt;!&ndash;              </div>&ndash;&gt;-->
+<!--&lt;!&ndash;            } @else {&ndash;&gt;-->
+<!--&lt;!&ndash;              <div class="font-bold text-neutral-600">Default is not set</div>&ndash;&gt;-->
+<!--&lt;!&ndash;            }&ndash;&gt;-->
+<!--&lt;!&ndash;            &lt;!&ndash;              </div>&ndash;&gt;&ndash;&gt;-->
+<!--          }-->
           @case ('actions') {
             <button mat-icon-button class="tiny {{extensionClass$()}}!" (click)="onExpansionClick($event)">
                 <span class="material-symbols-outlined text-xl!">
                   {{ expanded$() ? 'expand_less' : 'expand_more' }}
                 </span>
             </button>
-            <app-actions [entity$]="entity$()" [isExpanded$]="true"/>
+            <div class="flex items-center">
+              <button class="tiny"
+                      mat-icon-button color="primary"
+                      (click)='onAction(DialogMode.EDIT)'>
+                <span class="material-symbols-outlined text-xl!">edit</span>
+              </button>
+              <button class="tiny"
+                      mat-icon-button color="warn" [disabled]="entity$().default === entity$().value"
+                      (click)='onAction(DialogMode.DELETE)'>
+                <span class="material-symbols-outlined text-xl!">delete</span>
+              </button>
+            </div>
+<!--            <app-actions [entity$]="entity$()" [isExpanded$]="true"/>-->
           }
           @default {
             {{ entity$()[tableElement.name] || '-' }}

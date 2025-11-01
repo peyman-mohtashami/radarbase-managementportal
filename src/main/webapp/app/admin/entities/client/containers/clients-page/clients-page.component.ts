@@ -85,7 +85,7 @@ export class ClientsPageComponent implements OnInit, OnDestroy {
       pageSize: pageSize ?? DEFAULT_PAGE_SIZE,
       length: 0,
     });
-    this.sort$ = signal({sortField: sortField ?? 'id', sortOrder: sortOrder ?? 'desc'});
+    this.sort$ = signal({sortField: sortField ?? 'clientId', sortOrder: sortOrder ?? 'asc'});
     this.filter$ = signal<FilterEvent>(
       this.tableFilters.reduce((map: { [key: string]: string | undefined }, filterItem) => {
         map[filterItem.name] = this.activatedRoute.snapshot.queryParams[filterItem.name];

@@ -22,8 +22,8 @@
      rbTableQueryReflector
      [page]="page$()"
      [sort]="sort$()"
-     [defaultSort]="{sortField: 'id', sortOrder: 'desc'}"
      (activeQueryParams)="handleActiveQueryChange($event)">
+<!--     [defaultSort]="{sortField: 'id', sortOrder: 'desc'}"-->
 
   @if (entities$().length) {
     <div class="rb-table-header mat-app-background">

@@ -1,18 +1,18 @@
 // import { AppBaseModel } from './base.model';
 
-export interface RadarConfigBundle {
-  clientId: string;
-  scope: string;
-  config: RadarConfig[];
-  defaults?: RadarConfig[];
-}
-
-export interface RadarConfig {
-  name: string;
-  value: string;
-  default?: string;
-  scope?: string;
-}
+// export interface RadarConfigBundle {
+//   clientId: string;
+//   scope: string;
+//   config: RadarConfig[];
+//   defaults?: RadarConfig[];
+// }
+//
+// export interface RadarConfig {
+//   name: string;
+//   value: string;
+//   default?: string;
+//   scope?: string;
+// }
 // export interface RadarConfigDTO
 //   extends Record<string, string | number | boolean | undefined> {
 //   name: string;

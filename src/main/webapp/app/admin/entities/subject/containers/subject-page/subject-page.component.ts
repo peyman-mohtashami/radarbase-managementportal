@@ -51,7 +51,7 @@ export class SubjectPageComponent implements OnInit, OnDestroy {
     { path: 'download', label: 'Download' },
     { path: 'data', label: 'Data' },
     { path: 'compliance', label: 'Compliance' },
-    { path: 'app-configs', label: 'App Configs' },
+    { path: 'app-config', label: 'App Configs' },
     { path: 'details', label: 'Details' },
   ];
 

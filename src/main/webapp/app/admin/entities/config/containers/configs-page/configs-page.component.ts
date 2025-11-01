@@ -37,6 +37,7 @@ import {ConfigDialogService} from "../../services/config-dialog.service";
 import {AppClient} from "../../../client/models/client";
 import {JsonPipe} from "@angular/common";
 import {AppProject} from '../../../project/models/project';
+import {AppSubject} from "../../../subject/models/subject";
 // import {ConfigPublishComponent} from "../../components/config-publish/config-publish.component";
 
 @Component({
@@ -90,7 +91,8 @@ export class ConfigsPageComponent implements OnInit, OnDestroy {
   visibleEntities$ = signal<AppConfig[]>([]);
 
   currentClient: AppClient = this.activatedRoute.parent?.parent?.snapshot?.data['entity'];
-  currentProject: AppProject = this.activatedRoute.parent?.parent?.parent?.parent?.parent?.snapshot?.data['entity'];
+  currentProject: AppProject | undefined = undefined; //this.activatedRoute.parent?.parent?.parent?.parent?.parent?.snapshot?.data['entity'];
+  currentSubject: AppSubject | undefined = undefined; //this.activatedRoute.parent?.parent?.parent?.parent?.parent?.snapshot?.data['entity'];
 
   page$: WritableSignal<PageEvent>;
   sort$: WritableSignal<RbSort>;
@@ -106,12 +108,13 @@ export class ConfigsPageComponent implements OnInit, OnDestroy {
 
   constructor() {
     const { pageSize, pageIndex, sortField, sortOrder } = this.activatedRoute.snapshot.queryParams;
+    console.log('Class: ConfigsPageComponent, Function: constructor, Line 111 ' , );
     this.page$ = signal({
       pageIndex: pageIndex ?? 0,
       pageSize: pageSize ?? this.DEFAULT_PAGE_SIZE,
       length: 0,
     });
-    this.sort$ = signal({sortField: sortField ?? 'name', sortOrder: sortOrder ?? 'desc'});
+    this.sort$ = signal({sortField: sortField ?? 'name', sortOrder: sortOrder ?? 'asc'});
     this.filter$ = signal<FilterEvent>(
       this.tableFilters.reduce((map: { [key: string]: string | undefined }, filterItem) => {
         map[filterItem.name] = this.activatedRoute.snapshot.queryParams[filterItem.name];
@@ -125,6 +128,13 @@ export class ConfigsPageComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
+    this.currentProject = this.activatedRoute.parent?.parent?.parent?.parent?.parent?.snapshot.data['entity'];
+    // this.currentSubject: AppSubject | undefined = undefined;
+    if (this.activatedRoute.parent?.parent?.parent?.parent?.parent?.parent?.snapshot.routeConfig?.path === 'subjects') {
+      this.currentSubject = this.activatedRoute.parent?.parent?.parent?.parent?.parent?.snapshot.data['entity'];
+      this.currentProject = this.activatedRoute.parent?.parent?.parent?.parent?.parent?.parent?.parent?.snapshot.data['entity'];
+    }
+
     this.activatedRoute.data.subscribe(data => {
       this.entities$.set(data['entities']);
       this.processedEntities$.set(data['entities']);
@@ -303,7 +313,7 @@ export class ConfigsPageComponent implements OnInit, OnDestroy {
   }
 
   private refreshEntities() {
-    this.entityService.getAll(this.currentClient.clientId, this.currentProject.projectName).subscribe({
+    this.entityService.getAll(this.currentClient.clientId, this.currentProject?.projectName).subscribe({
       next: (entities) => {
         this.entities$.set(entities);
         this.applyFilter();
@@ -338,7 +348,7 @@ export class ConfigsPageComponent implements OnInit, OnDestroy {
   }
 
   onPublishDialogAction(mode: "discard" | "publish") {
-    return this.dialogService.openPublishDialog(mode, this.entities$());
+    return this.dialogService.openPublishDialog(mode, this.entities$(), this.currentClient?.clientId, this.currentProject?.projectName, this.currentSubject?.login);
   }
 
   removeFragmentUrl() {

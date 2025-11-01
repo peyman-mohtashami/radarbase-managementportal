@@ -6,6 +6,9 @@ import {TranslatePipe} from "@ngx-translate/core";
 import {MatFormField} from "@angular/material/input";
 import {MatLabel, MatSelect} from "@angular/material/select";
 import {MatOption} from "@angular/material/core";
+import {EntitiesPageHeaderComponent} from "../../../../components/entities-page-header/entities-page-header.component";
+import {ENTITY_NAME} from "../../../../enums/entities";
+import {ENTITIES} from "../../../../consts/entities";
 
 @Component({
   selector: 'rb-clients-select',
@@ -15,7 +18,7 @@ import {MatOption} from "@angular/material/core";
     MatFormField,
     TranslatePipe,
     MatSelect,
-    MatOption, MatLabel, RouterOutlet,
+    MatOption, MatLabel, RouterOutlet, EntitiesPageHeaderComponent,
   ]
 })
 export class ClientsSelectPageComponent implements OnInit, OnDestroy {
@@ -48,4 +51,7 @@ export class ClientsSelectPageComponent implements OnInit, OnDestroy {
 
   ngOnDestroy() {
   }
+
+  protected readonly ENTITY_NAME = ENTITY_NAME;
+  protected readonly ENTITIES = ENTITIES;
 }

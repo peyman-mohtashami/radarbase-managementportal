@@ -68,7 +68,7 @@ export class ManagementPortalAuthService extends AuthService {
     return this.http.post<TokenData>(url, payload, options).pipe(
       tap((token) => {
         // if (!environment.cookies) {
-        //   StorageService.setAuthTokenData(token);
+        StorageService.setAuthTokenData(token);
         // }
       }),
       shareReplay(),

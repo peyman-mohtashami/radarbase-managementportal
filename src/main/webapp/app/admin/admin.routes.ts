@@ -11,7 +11,7 @@ export enum ROUTES {
   // SUBJECTS = 'subjects',
   USERS = 'users',
   CLIENTS = 'clients',
-  // APP_CONFIGS = 'global-configs',
+  APP_CONFIGS = 'global-config',
   // QUESTIONNAIRES = 'questionnaires',
   // PROTOCOLS = 'protocols',
   LOGS = 'logs',
@@ -62,13 +62,14 @@ export const adminRoutes: Routes = [
         path: ROUTES.CLIENTS,
         loadChildren: () => import('./entities/client/client.routes').then((m) => m.clientRoutes),
       },
-      // // {
-      // //   path: ROUTES.APP_CONFIGS,
-      // //   loadChildren: () =>
-      // //     import('./entities/client/client.routes').then((m) => m.clientRoutes),
-      // //   canActivate: [roleGuard],
-      // //   data: { allowedRoles: [RADAR_ROLES.SYS_ADMIN], appConfig: true },
-      // // },
+      {
+        path: ROUTES.APP_CONFIGS,
+        loadChildren: () =>
+          import('./entities/client/app-config.routes').then((m) => m.appConfigRoutes),
+          // import('./entities/client/client.routes').then((m) => m.clientRoutes),
+        canActivate: [roleGuard],
+        data: { allowedRoles: [RADAR_ROLES.SYS_ADMIN], appConfig: true },
+      },
       // // {
       // //   path: ROUTES.QUESTIONNAIRES,
       // //   loadChildren: () =>

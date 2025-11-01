@@ -13,8 +13,9 @@ export const TableElements: TableElement[] = [
   // {name: "value", width: "w-40", tableClass: "hidden md:block", extensionClass: "block md:hidden", sortable: true},
   // {name: "type", width: "w-64", tableClass: "hidden md:block", extensionClass: "block md:hidden", sortable: true},
   // {name: "extra", tableClass: "hidden xl:block", extensionClass: "block xl:hidden"},
-  {name: "name", width: "w-80", tableClass:"block", extensionClass: "hidden", sortable: true},
+  {name: "name", width: "w-64", tableClass:"block", extensionClass: "hidden", sortable: true},
   {name: "value", tableClass:"hidden md:block", extensionClass: "block md:hidden", sortable: false},
+  // {name: "default", width: "w-80", tableClass:"hidden md:block", extensionClass: "block md:hidden", sortable: false},
   {name: "actions", width: "w-20", tableClass: "flex", extensionClass: "hidden"},
 ];
 
