@@ -13,7 +13,7 @@ export enum ROUTES {
   CLIENTS = 'clients',
   APP_CONFIGS = 'global-config',
   // QUESTIONNAIRES = 'questionnaires',
-  // PROTOCOLS = 'protocols',
+  PROTOCOLS = 'protocols',
   LOGS = 'logs',
   REVISIONS = 'revisions',
   AUDITS = 'audits',
@@ -81,18 +81,14 @@ export const adminRoutes: Routes = [
       // //   canActivate: [roleGuard],
       // //   data: { allowedRoles: [RADAR_ROLES.SYS_ADMIN] },
       // // },
-      // // {
-      // //   path: ROUTES.PROTOCOLS,
-      // //   loadChildren: () =>
-      // //     import('./entities/protocol/protocols.route').then((m) => m.protocolsRoutes),
-      // //   // loadChildren: () =>
-      // //   //   import('./entities/protocol/protocol.module').then(
-      // //   //     (m) => m.ProtocolModule
-      // //   //   ),
-      // //   canActivate: [roleGuard],
-      // //   data: { allowedRoles: [RADAR_ROLES.SYS_ADMIN] },
-      // // },
-      // //
+      {
+        path: ROUTES.PROTOCOLS,
+        loadChildren: () =>
+          import('./entities/protocol/protocols.route').then((m) => m.protocolsRoutes),
+        canActivate: [roleGuard],
+        data: { allowedRoles: [RADAR_ROLES.SYS_ADMIN] },
+      },
+
       {
         path: ROUTES.LOGS,
         loadChildren: () => import('./entities/log/log.routes').then((m) => m.logRoutes),
