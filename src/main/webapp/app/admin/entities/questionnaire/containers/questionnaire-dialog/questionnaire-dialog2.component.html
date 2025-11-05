@@ -1,0 +1,135 @@
+<!--<rb-dialog-title [mode$]='dialogData.mode'-->
+<!--                 [name$]="ENTITY_NAME.protocol"-->
+<!--                 (closeClicked)='close()'/>-->
+
+<!--<mat-dialog-content>-->
+<!--  @if (dialogData.mode === DialogMode.VIEW || dialogData.mode === DialogMode.DELETE) {-->
+<!--    <rb-dialog-body-description [mode$]="dialogData.mode"-->
+<!--                                [label$]="'Organization'"-->
+<!--                                [entityName$]="dialogData.entity.name"/>-->
+<!--  }-->
+
+<!--  @if (dialogData.mode === DialogMode.ADD || dialogData.mode === DialogMode.EDIT) {-->
+<!--    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="p-4">-->
+<!--      <mat-form-field class="w-full">-->
+<!--        <mat-label>Form Name</mat-label>-->
+<!--        <input matInput formControlName="name" />-->
+<!--      </mat-form-field>-->
+
+<!--      <div class="mt-4">-->
+<!--        <h3>Questions</h3>-->
+
+<!--        <button mat-raised-button type="button" color="primary" (click)="addQuestion()">-->
+<!--          <mat-icon>add</mat-icon> Add Question-->
+<!--        </button>-->
+
+<!--        <div formArrayName="questions">-->
+<!--          <div-->
+<!--              cdkDropList-->
+<!--              [cdkDropListData]="questions.controls"-->
+<!--              (cdkDropListDropped)="drop($event)"-->
+<!--              class="mt-4 flex flex-col gap-3"-->
+<!--          >-->
+<!--            @for (control of questions.controls; let i = $index; track control) {-->
+<!--            <div [formGroupName]="i"-->
+<!--                cdkDrag-->
+<!--                class="p-3 border rounded shadow-sm bg-white flex flex-col gap-2"-->
+<!--            >-->
+<!--              <div class="flex justify-between items-center">-->
+<!--                <strong>Question {{ i + 1 }}</strong>-->
+<!--                <button mat-icon-button type="button" color="warn" (click)="removeQuestion(i)">-->
+<!--                  <mat-icon>delete</mat-icon>-->
+<!--                </button>-->
+<!--              </div>-->
+
+<!--              <mat-form-field class="w-full">-->
+<!--                <mat-label>Name</mat-label>-->
+<!--                <input matInput formControlName="name" />-->
+<!--              </mat-form-field>-->
+
+<!--              <mat-form-field class="w-full">-->
+<!--                <mat-label>Label</mat-label>-->
+<!--                <input matInput formControlName="label" />-->
+<!--              </mat-form-field>-->
+
+<!--              <mat-form-field class="w-full">-->
+<!--                <mat-label>Question Type</mat-label>-->
+<!--                <mat-select formControlName="questionType">-->
+<!--                  @for (type of questionTypes; track type) {-->
+<!--                  <mat-option [value]="type">-->
+<!--                    {{ type }}-->
+<!--                  </mat-option>-->
+<!--                  }-->
+<!--                </mat-select>-->
+<!--              </mat-form-field>-->
+<!--            </div>-->
+<!--            }-->
+<!--          </div>-->
+<!--        </div>-->
+<!--      </div>-->
+
+<!--      <button mat-raised-button color="accent" type="submit" class="mt-4">-->
+<!--        Submit-->
+<!--      </button>-->
+<!--    </form>-->
+<!--&lt;!&ndash;    <form [formGroup]='form' novalidate>&ndash;&gt;-->
+
+<!--&lt;!&ndash;      <div class="flex justify-between items-start gap-4">&ndash;&gt;-->
+<!--&lt;!&ndash;        <div class="w-1/2">&ndash;&gt;-->
+<!--&lt;!&ndash;          <label for="name" class="text-sm">{{ 'ADMIN.questionnaire.name.label' | translate }} *</label>&ndash;&gt;-->
+<!--&lt;!&ndash;          <mat-form-field class='small-input w-1/2' [appearance]='dialogData.language !== "en" ? "fill": "outline"'>&ndash;&gt;-->
+<!--&lt;!&ndash;            <input matInput formControlName='name' required/>&ndash;&gt;-->
+<!--&lt;!&ndash;          </mat-form-field>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;        <div class="w-1/2">&ndash;&gt;-->
+<!--&lt;!&ndash;          <label for="language" class="text-sm">Language *</label>&ndash;&gt;-->
+<!--&lt;!&ndash;          <mat-form-field class='small-input w-1/2' [appearance]='dialogData.language === "en" ? "fill": "outline"'&ndash;&gt;-->
+<!--&lt;!&ndash;                          appearance='outline'>&ndash;&gt;-->
+<!--&lt;!&ndash;            <input matInput formControlName='language' required/>&ndash;&gt;-->
+<!--&lt;!&ndash;            &lt;!&ndash;          <mat-select formControlName='language' required>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;            &lt;!&ndash;            <mat-option *ngFor="let language of LANGUAGES" [value]="language.code">{{language.name}}</mat-option>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;            &lt;!&ndash;          </mat-select>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;            <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>&ndash;&gt;-->
+<!--&lt;!&ndash;          </mat-form-field>&ndash;&gt;-->
+<!--&lt;!&ndash;        </div>&ndash;&gt;-->
+
+<!--&lt;!&ndash;        &lt;!&ndash;      <div class="flex justify-between items-center gap-4">&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;        <div class="flex-grow">&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;          <label for="name" class="text-sm">Language *</label>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;          <mat-form-field class='small-input'&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;                          subscriptSizing="fixed"&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;                          appearance='outline'&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;                          [floatLabel]='floatLabel ? "always" : "auto"'>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;            <mat-hint align="start">{{ValidatorHint.normalTextValidator}}</mat-hint>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;            <mat-select formControlName='language' required>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;              @for (language of LANGUAGES; track language.code) {&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;                <mat-option [value]="language.code">{{language.name}}</mat-option>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;              }&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;            </mat-select>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;          </mat-form-field>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;        </div>&ndash;&gt;&ndash;&gt;-->
+
+<!--&lt;!&ndash;        &lt;!&ndash;        <mat-slide-toggle class='mt-4' formControlName='isDefault'>Default</mat-slide-toggle>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;        &lt;!&ndash;      </div>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;      </div>&ndash;&gt;-->
+<!--&lt;!&ndash;      &lt;!&ndash;      <rb-question />&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;      &lt;!&ndash;      {{dialogData.entity | json}}&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;      &lt;!&ndash;      <br>&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;      &lt;!&ndash;      &#45;&#45;{{dialogData.language | json}}&ndash;&gt;&ndash;&gt;-->
+<!--&lt;!&ndash;      <rb-question [entity]="dialogData.entity" [language]="dialogData.language" formControlName="questions"&ndash;&gt;-->
+<!--&lt;!&ndash;                   [disabled]="true"/>&ndash;&gt;-->
+<!--&lt;!&ndash;    </form>&ndash;&gt;-->
+<!--  }-->
+<!--</mat-dialog-content>-->
+
+<!--@if (error$()) {-->
+<!--  <div-->
+<!--      class="p-4 w-full text-center text-base rounded-sm break-words bg-red-100 text-red-600 dark:bg-red-800 dark:text-red-200">-->
+<!--    {{ error$()?.error.errorCode | translate }}-->
+<!--  </div>-->
+<!--}-->
+
+<!--<rb-dialog-actions [mode$]='dialogData.mode'-->
+<!--                   [form$]='form'-->
+<!--                   (actionTriggered)='onAction($event)'/>-->

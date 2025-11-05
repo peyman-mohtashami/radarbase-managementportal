@@ -1,6 +1,6 @@
 import {
   AfterViewInit,
-  Component,
+  Component, effect,
   EventEmitter,
   inject,
   OnInit,
@@ -11,7 +11,6 @@ import {
   AbstractControl,
   FormControl,
   FormGroup,
-  FormsModule,
   ReactiveFormsModule
 } from "@angular/forms";
 import {MAT_DIALOG_DATA, MatDialogContent, MatDialogRef} from '@angular/material/dialog';
@@ -21,7 +20,7 @@ import {MatError, MatFormField, MatHint, MatInput} from "@angular/material/input
 import {MatDivider} from "@angular/material/divider";
 import {MatAnchor} from "@angular/material/button";
 import {HttpErrorResponse} from "@angular/common/http";
-import {debounceTime} from "rxjs/operators";
+import {debounceTime, isEmpty} from "rxjs/operators";
 import {DialogMode} from "../../../../enums/dialog";
 import {AppProtocol} from "../../models/protocol";
 import {ProtocolConfigService} from "../../services/protocol-config.service";
@@ -35,6 +34,7 @@ import {Validator, ValidatorError, ValidatorHint} from "../../../../../shared/ut
 import {MatSlideToggle} from "@angular/material/slide-toggle";
 import {MatSelect} from "@angular/material/select";
 import {MatOption} from "@angular/material/core";
+import {toSignal} from "@angular/core/rxjs-interop";
 
 @Component({
   selector: 'rb-protocol-dialog',
@@ -58,8 +58,6 @@ import {MatOption} from "@angular/material/core";
     MatSelect,
     MatOption,
     MatSlideToggle,
-    // FormGroupDirective,
-    FormsModule
   ]
 })
 export class ProtocolDialogComponent implements OnInit, AfterViewInit {
@@ -88,75 +86,66 @@ export class ProtocolDialogComponent implements OnInit, AfterViewInit {
 
   formFields = this.configService.getFormFields();
 
-  form?: FormGroup;
-  // form = new FormGroup({
-  //   id: new FormControl<number | string>({value: "", disabled: true}, {nonNullable: true}),
-  //   name: new FormControl<string>("", {validators: [Validator.requiredValidator, Validator.stringIdValidator], nonNullable: true}),
-  //   // defaultLanguage: new FormControl({value: this.entity?.languages[0].code || "", disabled: true}, {
-  //   //   nonNullable: true
-  //   // }),
-  //   // defaultLanguage: new FormControl({value: "en", disabled: true}, {
-  //   //   nonNullable: true
-  //   // }),
-  //   // customStartText: new FormGroup({
-  //   //   enabled: new FormControl(false, {nonNullable: true}),
-  //   //   startText: new FormControl("", {nonNullable: true}),
-  //   // }),
-  //   startText: new FormGroup({
-  //     en: new FormControl<string>("", {nonNullable: true}),
-  //   }),
-  //   showInCalendar: new FormControl(false, {nonNullable: true}),
-  //   isDemo: new FormControl(false, {nonNullable: true}),
-  //   order: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-  //   questionnaire: new FormGroup({
-  //     name: new FormControl<string | undefined>(undefined, {nonNullable: true}),
-  //     repository: new FormControl<string | undefined>(undefined, {nonNullable: true}),
-  //     avsc: new FormControl<string | undefined>(undefined, {nonNullable: true}),
-  //   }),
-  //   endText: new FormGroup({
-  //     en: new FormControl("", {nonNullable: true}),
-  //   }),
-  //   warn: new FormGroup({
-  //     en: new FormControl("", {nonNullable: true}),
-  //   }),
-  //   estimatedCompletionTime: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-  //   protocol: new FormGroup({
-  //     repeatProtocol: new FormGroup({
-  //       unit: new FormControl("", {nonNullable: true}),
-  //       amount: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-  //     }),
-  //     repeatQuestionnaire: new FormGroup({
-  //       unit: new FormControl("", {nonNullable: true}),
-  //       unitsFromZero: new FormControl<number[] | undefined>(undefined, {
-  //         nonNullable: true
-  //       }),
-  //     }),
-  //     reminders: new FormGroup({
-  //       unit: new FormControl("", {nonNullable: true}),
-  //       amount: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-  //       repeat: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-  //     }),
-  //     clinicalProtocol: new FormGroup({
-  //       requiresInClinicCompletion: new FormControl(false, {nonNullable: true}),
-  //       repeatAfterClinicVisit: new FormGroup({
-  //         unit: new FormControl("", {nonNullable: true}),
-  //         unitsFromZero: new FormControl<number[] | undefined>(undefined, {nonNullable: true}),
-  //       }),
-  //     }),
-  //     notification: new FormGroup({
-  //       title: new FormGroup({
-  //         en: new FormControl("", {nonNullable: true}),
-  //       }),
-  //       text: new FormGroup({
-  //         en: new FormControl("", {nonNullable: true}),
-  //       })
-  //     }),
-  //     completionWindow: new FormGroup({
-  //       unit: new FormControl<string>("", {nonNullable: true}),
-  //       amount: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-  //     }),
-  //   }),
-  // })
+  form = new FormGroup({
+    id: new FormControl<number | string>({value: "", disabled: true}, {nonNullable: true}),
+    name: new FormControl<string>({value: '', disabled: this.dialogData.language !== 'en'}, {validators: [Validator.requiredValidator, Validator.stringIdValidator], nonNullable: true}),
+    language: new FormControl<string>({value: '', disabled: this.dialogData.language === 'en'}, {nonNullable: true}),
+    startText: new FormGroup({
+      translation: new FormControl<string>("", {nonNullable: true}),
+    }),
+    showInCalendar: new FormControl(false, {nonNullable: true}),
+    showIntroduction: new FormControl(false, {nonNullable: true}),
+    isDemo: new FormControl(false, {nonNullable: true}),
+    order: new FormControl<number | undefined>(undefined, {nonNullable: true}),
+    questionnaire: new FormGroup({
+      name: new FormControl<string | undefined>(undefined, {nonNullable: true}),
+      repository: new FormControl<string | undefined>(undefined, {nonNullable: true}),
+      avsc: new FormControl<string | undefined>(undefined, {nonNullable: true}),
+    }),
+    endText: new FormGroup({
+      translation: new FormControl("", {nonNullable: true}),
+    }),
+    warn: new FormGroup({
+      translation: new FormControl("", {nonNullable: true}),
+    }),
+    estimatedCompletionTime: new FormControl<number | undefined>(undefined, {nonNullable: true}),
+    protocol: new FormGroup({
+      repeatProtocol: new FormGroup({
+        unit: new FormControl("", {nonNullable: true}),
+        amount: new FormControl<number | undefined>(undefined, {nonNullable: true}),
+      }),
+      repeatQuestionnaire: new FormGroup({
+        unit: new FormControl("", {nonNullable: true}),
+        unitsFromZero: new FormControl<number[] | undefined>(undefined, {
+          nonNullable: true
+        }),
+      }),
+      reminders: new FormGroup({
+        unit: new FormControl("", {nonNullable: true}),
+        amount: new FormControl<number | undefined>(undefined, {nonNullable: true}),
+        repeat: new FormControl<number | undefined>(undefined, {nonNullable: true}),
+      }),
+      clinicalProtocol: new FormGroup({
+        requiresInClinicCompletion: new FormControl(false, {nonNullable: true}),
+        repeatAfterClinicVisit: new FormGroup({
+          unit: new FormControl("", {nonNullable: true}),
+          unitsFromZero: new FormControl<number[] | undefined>(undefined, {nonNullable: true}),
+        }),
+      }),
+      notification: new FormGroup({
+        title: new FormGroup({
+          translation: new FormControl("", {nonNullable: true}),
+        }),
+        text: new FormGroup({
+          translation: new FormControl("", {nonNullable: true}),
+        })
+      }),
+      completionWindow: new FormGroup({
+        unit: new FormControl<string>("", {nonNullable: true}),
+        amount: new FormControl<number | undefined>(undefined, {nonNullable: true}),
+      }),
+    }),
+  })
 
 
   loading$ = signal(false);
@@ -166,97 +155,41 @@ export class ProtocolDialogComponent implements OnInit, AfterViewInit {
   dialogActionEvent = new EventEmitter<{ action: DialogMode, entity?: AppProtocol }>();
 
   // private formValueChanges?: Signal<any>; // use definite assignment assertion
+  private readonly formValueChanges = toSignal(
+    this.form.valueChanges.pipe(debounceTime(300)),
+    {initialValue: this.form.getRawValue()}
+  );
 
 
-
-  // constructor() {
-  //   effect(() => {
-  //     if (this.formValueChanges?.()) {
-  //       this.error$.set(null);
-  //     }
-  //   });
-  // }
+  constructor() {
+    effect(() => {
+      if (this.formValueChanges?.()) {
+        this.error$.set(null);
+      }
+    });
+  }
 
   ngOnInit() {
-    this.form = new FormGroup({
-      id: new FormControl<number | string>({value: "", disabled: true}, {nonNullable: true}),
-      name: new FormControl<string>("", {validators: [Validator.requiredValidator, Validator.stringIdValidator], nonNullable: true}),
-      // defaultLanguage: new FormControl({value: this.entity?.languages[0].code || "", disabled: true}, {
-      //   nonNullable: true
-      // }),
-      // defaultLanguage: new FormControl({value: "en", disabled: true}, {
-      //   nonNullable: true
-      // }),
-      // customStartText: new FormGroup({
-      //   enabled: new FormControl(false, {nonNullable: true}),
-      //   startText: new FormControl("", {nonNullable: true}),
-      // }),
-      startText: new FormGroup({
-        [this.dialogData.language]: new FormControl<string>("", {nonNullable: true}),
-      }),
-      showInCalendar: new FormControl(false, {nonNullable: true}),
-      isDemo: new FormControl(false, {nonNullable: true}),
-      order: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-      questionnaire: new FormGroup({
-        name: new FormControl<string | undefined>(undefined, {nonNullable: true}),
-        repository: new FormControl<string | undefined>(undefined, {nonNullable: true}),
-        avsc: new FormControl<string | undefined>(undefined, {nonNullable: true}),
-      }),
-      endText: new FormGroup({
-        [this.dialogData.language]: new FormControl("", {nonNullable: true}),
-      }),
-      warn: new FormGroup({
-        [this.dialogData.language]: new FormControl("", {nonNullable: true}),
-      }),
-      estimatedCompletionTime: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-      protocol: new FormGroup({
-        repeatProtocol: new FormGroup({
-          unit: new FormControl("", {nonNullable: true}),
-          amount: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-        }),
-        repeatQuestionnaire: new FormGroup({
-          unit: new FormControl("", {nonNullable: true}),
-          unitsFromZero: new FormControl<number[] | undefined>(undefined, {
-            nonNullable: true
-          }),
-        }),
-        reminders: new FormGroup({
-          unit: new FormControl("", {nonNullable: true}),
-          amount: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-          repeat: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-        }),
-        clinicalProtocol: new FormGroup({
-          requiresInClinicCompletion: new FormControl(false, {nonNullable: true}),
-          repeatAfterClinicVisit: new FormGroup({
-            unit: new FormControl("", {nonNullable: true}),
-            unitsFromZero: new FormControl<number[] | undefined>(undefined, {nonNullable: true}),
-          }),
-        }),
-        notification: new FormGroup({
-          title: new FormGroup({
-            [this.dialogData.language]: new FormControl("", {nonNullable: true}),
-          }),
-          text: new FormGroup({
-            [this.dialogData.language]: new FormControl("", {nonNullable: true}),
-          })
-        }),
-        completionWindow: new FormGroup({
-          unit: new FormControl<string>("", {nonNullable: true}),
-          amount: new FormControl<number | undefined>(undefined, {nonNullable: true}),
-        }),
-      }),
-    });
-
-    this.form!.valueChanges.pipe(debounceTime(300)).subscribe(() => {
-      this.error$.set(null);
-    })
-    // this.formValueChanges = toSignal(
-    //   this.form!.valueChanges.pipe(debounceTime(300)),
-    //   {initialValue: this.form?.getRawValue()}
-    // );
-
-    this.form!.controls['name'].addValidators(this.duplicateValidator);
-    this.form!.patchValue(this.dialogData.entity);
+    this.form.controls.name.addValidators(this.duplicateValidator);
+    const updatedEntity = {
+      ...this.dialogData.entity,
+    };
+    console.log('Class: ProtocolDialogComponent, Function: ngOnInit, Line 181 updatedEntity' , updatedEntity);
+    if (this.dialogData.entity) {
+      updatedEntity.startText['translation'] = this.dialogData.entity.startText?.[this.dialogData.language];
+      updatedEntity.endText['translation'] = this.dialogData.entity.endText?.[this.dialogData.language];
+      updatedEntity.warn['translation'] = this.dialogData.entity.warn?.[this.dialogData.language];
+      if (updatedEntity.protocol.notification) {
+        if (updatedEntity.protocol.notification.title) {
+          updatedEntity.protocol.notification.title['translation'] = updatedEntity.protocol.notification.title[this.dialogData.language];
+        }
+        if (updatedEntity.protocol.notification.text) {
+          updatedEntity.protocol.notification.text['translation'] = updatedEntity.protocol.notification.text[this.dialogData.language];
+        }
+      }
+    }
+    updatedEntity['language'] = this.dialogData.language === 'new' ? '' : this.dialogData.language ?? 'en';
+    this.form.patchValue(updatedEntity);
   }
 
   ngAfterViewInit() {
@@ -284,54 +217,30 @@ export class ProtocolDialogComponent implements OnInit, AfterViewInit {
 
   private handleSaveAction(): void {
     const value = this.form?.getRawValue();
-    const updatedEntity: AppProtocol = {
-      ...this.dialogData.entity,
-      id: value.id,
-      name: value.name,
-      // showIntroduction: value.s,
-      showInCalendar: value.showInCalendar,
-      isDemo: value.isDemo,
-      order: value.order,
-      questionnaire: {
-        repository: value.questionnaire.repository,
-        name: value.questionnaire.name,
-        avsc: value.questionnaire.avsc,
-      },
-      startText: {...this.dialogData.entity.startText, [this.dialogData.language]: value.startText.en},
-      endText: {...this.dialogData.entity.endText, [this.dialogData.language]: value.endText.en},
-      warn: {...this.dialogData.entity.warn, [this.dialogData.language]: value.warn.en},
-      estimatedCompletionTime: value.estimatedCompletionTime,
+    const updatedValue = {
+      ...value,
+      startText: {...this.dialogData.entity?.startText, [value?.language]: value.startText.translation},
+      endText: {...this.dialogData.entity?.endText, [value?.language]: value.endText.translation},
+      warn: {...this.dialogData.entity?.warn, [value?.language]: value.warn.translation},
       protocol: {
-        repeatProtocol: value.protocol.repeatProtocol,
-        repeatQuestionnaire: value.protocol.repeatQuestionnaire,
-        reminders: {
-          ...value.protocol.reminders,
-          // title: {
-          //   ...this.dialogData.entity.protocol.reminders?.title,
-          //   [this.dialogData.language]: value.protocol.reminders.title.en
-          // },
-          // text: {
-          //   ...this.dialogData.entity.protocol.reminders?.text,
-          //   [this.dialogData.language]: value.protocol.reminders.text.en
-          // }
-        },
-        clinicalProtocol: value.protocol.clinicalProtocol,
+        ...value?.protocol,
         notification: {
           title: {
-            ...this.dialogData.entity.protocol.notification?.title,
-            [this.dialogData.language]: value.protocol.notification.title.en
+            ...this.dialogData.entity?.protocol.notification?.title,
+            [value?.language]: value.protocol.notification.title.translation
           },
           text: {
-            ...this.dialogData.entity.protocol.notification?.text,
-            [this.dialogData.language]: value.protocol.notification.text.en
+            ...this.dialogData.entity?.protocol.notification?.text,
+            [value?.language]: value.protocol.notification.text.translation
           }
         },
-        completionWindow: value.protocol.completionWindow,
       }
     };
+    console.log('Class: ProtocolDialogComponent, Function: handleSaveAction, Line 242 updatedValue' , updatedValue);
+    console.log('Class: ProtocolDialogComponent, Function: handleSaveAction, Line 243 { ...this.dialogData.entity, ...updatedValue }' , { ...this.dialogData.entity, ...updatedValue });
     this.dialogActionEvent.emit({
       action: this.dialogData.mode,
-      entity: updatedEntity, //{ ...this.dialogData.entity, ...value },
+      entity: { ...this.dialogData.entity, ...updatedValue },
     });
   }
 
@@ -366,7 +275,7 @@ export class ProtocolDialogComponent implements OnInit, AfterViewInit {
   };
 
 
-  // LANGUAGES = LANGUAGES;
+
   //
   // questionTypes = [
   //   { name: 'radio', label: 'Radio' },

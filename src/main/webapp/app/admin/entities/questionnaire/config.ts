@@ -4,13 +4,11 @@
 // export const PROPERTIES: TableElement[] = [
 //   { name: 'id', width: 'w-16', tableClass: "hidden sm:block", extensionClass: "block sm:hidden", sortable: true },
 //   { name: 'name', tableClass: "block", extensionClass: "hidden", sortable: true },
-//   { name: 'questionnaire', width: "w-64", tableClass: "hidden md:block", extensionClass: "block md:hidden", sortable: true },
-//   { name: 'repeatProtocol', width:"w-64", tableClass: "hidden xl:block", extensionClass: "block xl:hidden" },
-//   { name: 'completionWindow', tableClass: "hidden", extensionClass: "block" },
 //   { name: 'createdBy', tableClass: "hidden", extensionClass: "block" },
 //   { name: 'modifiedBy', tableClass: "hidden", extensionClass: "block" },
-//   { name: 'createdAt', tableClass: "hidden", extensionClass: "block" },
-//   { name: 'modifiedAt', tableClass: "hidden", extensionClass: "block" },
+//   { name: 'createdDate', tableClass: "hidden", extensionClass: "block" },
+//   { name: 'modifiedDate', tableClass: "hidden", extensionClass: "block" },
+//   { name: 'questionCount', width: "w-32", tableClass: "hidden lg:block", extensionClass: "block lg:hidden", sortable: true},
 //   // { name: 'translations', tableClass: "hidden", extensionClass: "block"}
 //   {name: "actions", width: "w-20", tableClass: "flex", extensionClass: "hidden"},
 // ];
@@ -48,8 +46,8 @@
 //
 // export const filters: FilterItem[] = [
 //   {
-//     name: 'search:name, description',
-//     label: 'Search ..',
+//     name: 'name',
+//     label: 'ADMIN.questionnaire.name.tableLabel',
 //     type: FormFieldType.INPUT,
 //   },
 // ];

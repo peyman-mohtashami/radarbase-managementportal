@@ -137,6 +137,10 @@
   mat-hint {
     @apply text-xs leading-3
   }
+
+  .suffix .mat-mdc-form-field-infix {
+    display: flex;
+  }
   //#endregion
 }
 

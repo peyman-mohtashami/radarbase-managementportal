@@ -12,7 +12,7 @@ export enum ROUTES {
   USERS = 'users',
   CLIENTS = 'clients',
   APP_CONFIGS = 'global-config',
-  // QUESTIONNAIRES = 'questionnaires',
+  QUESTIONNAIRES = 'questionnaires',
   PROTOCOLS = 'protocols',
   LOGS = 'logs',
   REVISIONS = 'revisions',
@@ -70,17 +70,13 @@ export const adminRoutes: Routes = [
         canActivate: [roleGuard],
         data: { allowedRoles: [RADAR_ROLES.SYS_ADMIN], appConfig: true },
       },
-      // // {
-      // //   path: ROUTES.QUESTIONNAIRES,
-      // //   loadChildren: () =>
-      // //     import('./entities/questionnaire/questionnaires.route').then((m) => m.questionnaireRoutes),
-      // //   // loadChildren: () =>
-      // //   //   import('./entities/questionnaire/questionnaire.module').then(
-      // //   //     (m) => m.QuestionnaireModule
-      // //   //   ),
-      // //   canActivate: [roleGuard],
-      // //   data: { allowedRoles: [RADAR_ROLES.SYS_ADMIN] },
-      // // },
+      {
+        path: ROUTES.QUESTIONNAIRES,
+        loadChildren: () =>
+          import('./entities/questionnaire/questionnaires.route').then((m) => m.questionnaireRoutes),
+        canActivate: [roleGuard],
+        data: { allowedRoles: [RADAR_ROLES.SYS_ADMIN] },
+      },
       {
         path: ROUTES.PROTOCOLS,
         loadChildren: () =>

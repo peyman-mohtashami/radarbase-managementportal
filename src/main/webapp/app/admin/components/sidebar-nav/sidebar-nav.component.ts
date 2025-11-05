@@ -111,6 +111,10 @@ export class SidebarNavComponent implements OnInit {
           link: ENTITIES.protocol.route,
         },
         {
+          name: ENTITY_NAME.questionnaire,
+          link: ENTITIES.questionnaire.route,
+        },
+        {
           name: ENTITY_NAME.audit,
           link: ENTITIES.audit.route,
           permission: [{role: ROLES.SYS_ADMIN}],

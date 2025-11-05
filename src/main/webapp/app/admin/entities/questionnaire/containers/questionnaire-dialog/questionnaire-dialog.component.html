@@ -1,0 +1,73 @@
+<rb-dialog-title [mode$]='dialogData.mode'
+                 [name$]="ENTITY_NAME.protocol"
+                 (closeClicked)='close()'/>
+
+<mat-dialog-content>
+  @if (dialogData.mode === DialogMode.VIEW || dialogData.mode === DialogMode.DELETE) {
+    <rb-dialog-body-description [mode$]="dialogData.mode"
+                                [label$]="'Organization'"
+                                [entityName$]="dialogData.entity.name"/>
+  }
+
+  @if (dialogData.mode === DialogMode.ADD || dialogData.mode === DialogMode.EDIT) {
+    <form [formGroup]='form' novalidate>
+
+      <div class="flex justify-between items-start gap-4">
+        <div class="w-1/2">
+          <label for="name" class="text-sm">{{ 'ADMIN.questionnaire.name.label' | translate }} *</label>
+          <mat-form-field class='small-input w-1/2' [appearance]='dialogData.language !== "en" ? "fill": "outline"'>
+            <input matInput formControlName='name' required/>
+          </mat-form-field>
+        </div>
+
+        <div class="w-1/2">
+          <label for="language" class="text-sm">Language *</label>
+          <mat-form-field class='small-input w-1/2' [appearance]='dialogData.language === "en" ? "fill": "outline"'
+                          appearance='outline'>
+            <input matInput formControlName='language' required/>
+            <!--          <mat-select formControlName='language' required>-->
+            <!--            <mat-option *ngFor="let language of LANGUAGES" [value]="language.code">{{language.name}}</mat-option>-->
+            <!--          </mat-select>-->
+            <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>
+          </mat-form-field>
+        </div>
+
+        <!--      <div class="flex justify-between items-center gap-4">-->
+        <!--        <div class="flex-grow">-->
+        <!--          <label for="name" class="text-sm">Language *</label>-->
+        <!--          <mat-form-field class='small-input'-->
+        <!--                          subscriptSizing="fixed"-->
+        <!--                          appearance='outline'-->
+        <!--                          [floatLabel]='floatLabel ? "always" : "auto"'>-->
+        <!--            <mat-hint align="start">{{ValidatorHint.normalTextValidator}}</mat-hint>-->
+        <!--            <mat-select formControlName='language' required>-->
+        <!--              @for (language of LANGUAGES; track language.code) {-->
+        <!--                <mat-option [value]="language.code">{{language.name}}</mat-option>-->
+        <!--              }-->
+        <!--            </mat-select>-->
+        <!--          </mat-form-field>-->
+        <!--        </div>-->
+
+        <!--        <mat-slide-toggle class='mt-4' formControlName='isDefault'>Default</mat-slide-toggle>-->
+        <!--      </div>-->
+      </div>
+      <!--      <rb-question />-->
+      <!--      {{dialogData.entity | json}}-->
+      <!--      <br>-->
+      <!--      --{{dialogData.language | json}}-->
+      <rb-question [entity]="dialogData.entity" [language]="dialogData.language" formControlName="questions"
+                   [disabled]="true"/>
+    </form>
+  }
+</mat-dialog-content>
+
+@if (error$()) {
+  <div
+      class="p-4 w-full text-center text-base rounded-sm break-words bg-red-100 text-red-600 dark:bg-red-800 dark:text-red-200">
+    {{ error$()?.error.errorCode | translate }}
+  </div>
+}
+
+<rb-dialog-actions [mode$]='dialogData.mode'
+                   [form$]='form'
+                   (actionTriggered)='onAction($event)'/>
