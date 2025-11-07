@@ -68,8 +68,23 @@
     @apply flex gap-4 items-center py-2 px-4 border-t border-t-neutral-300 dark:border-neutral-500;
   }
 
+  //.rb-table-extension-row {
+  //  @apply px-4 mt-0.5 overflow-hidden transition-[height] duration-500 border-t border-t-neutral-300 dark:border-neutral-500 w-full max-w-[calc(100vw-56px)];
+  //}
   .rb-table-extension-row {
-    @apply px-4 mt-0.5 overflow-hidden transition-[height] duration-500 border-t border-t-neutral-300 dark:border-neutral-500 w-full max-w-[calc(100vw-56px)];
+    @apply px-4 mt-0.5 border-t border-t-neutral-300 dark:border-neutral-500 w-full max-w-[calc(100vw-56px)] grid;
+  }
+
+  .rb-table-extension-row > * {
+    overflow: hidden;
+  }
+
+  .expand-in-anim {
+    animation: expand-in 0.3s ease-out forwards;
+  }
+
+  .expand-out-anim {
+    animation: expand-in 0.3s ease-out reverse;
   }
 
   .grid-container {
@@ -144,6 +159,15 @@
   //#endregion
 }
 
+@keyframes expand-in {
+  from {
+    grid-template-rows: 0fr;
+  }
+  to {
+    grid-template-rows: 1fr;
+  }
+}
+
 //mat-expansion-panel {
 //  /*@apply text-neutral-300! bg-black/10! hover:bg-black/20! my-1!;*/
 //  @apply hover:bg-black/20!;
@@ -200,4 +224,6 @@
 //.border-highlight .mdc-text-field--outlined {
 //  @apply border-indigo-500 ring-2 ring-indigo-200;
 //}
-
+.input-select .mat-form-field-infix {
+  display: inherit;
+}

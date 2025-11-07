@@ -16,7 +16,7 @@
       "tertiary": "#4F6E00",
       "on-tertiary": "#ffffff"
     },
-    "light": {
+    "_light": {
       "primary": "#004F6E",
       "on-primary": "#ffffff",
       "accent": "#22A2C9",
@@ -24,12 +24,20 @@
       "tertiary": "#004F6E",
       "on-tertiary": "#ffffff"
     },
-    "_light": {
+    "____light": {
       "primary": "#22A2C9",
       "on-primary": "#ffffff",
       "accent": "#004F6E",
       "on-accent": "#ffffff",
       "tertiary": "#4F6E00",
+      "on-tertiary": "#ffffff"
+    },
+    "light": {
+      "primary": "#2200ff",
+      "on-primary": "#ffffff",
+      "accent": "#004F00",
+      "on-accent": "#ffffff",
+      "tertiary": "#0F6E00",
       "on-tertiary": "#ffffff"
     },
     "_dark": {

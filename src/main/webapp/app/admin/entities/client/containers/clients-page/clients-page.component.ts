@@ -6,7 +6,7 @@ import {MatPaginator, PageEvent} from "@angular/material/paginator";
 import {Subject} from "rxjs";
 import {SelectionModel} from "@angular/cdk/collections";
 import {MatCheckbox} from "@angular/material/checkbox";
-import {TABLE_ANIMATION} from '../../../../animation';
+// import {TABLE_ANIMATION} from '../../../../animation';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {RbSort, TableQueryReflectorDirective} from '../../../../directives/table-query-reflector.directive';
 import {TableElement} from '../../../../models/table.model';
@@ -32,7 +32,7 @@ import {
 @Component({
   selector: 'rb-clients-page',
   templateUrl: './clients-page.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     EntitiesPageHeaderComponent,
     DataTableFilterComponent,

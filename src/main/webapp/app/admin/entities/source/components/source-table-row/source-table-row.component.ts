@@ -2,7 +2,7 @@ import {Component, effect, input, signal} from "@angular/core";
 import {DetailType} from "../../../../enums/detail-type";
 import {ROLES} from "../../../../enums/entities";
 import {DialogMode} from "../../../../enums/dialog";
-import {TABLE_ANIMATION} from "../../../../animation";
+// import {TABLE_ANIMATION} from "../../../../animation";
 import {MatCard} from "@angular/material/card";
 import {SourceAssignedComponent} from "../source-assigned/source-assigned.component";
 import {SourceProjectComponent} from "../source-project/source-project.component";
@@ -19,7 +19,7 @@ import {MatTooltip} from '@angular/material/tooltip';
 @Component({
   selector: 'rb-source-table-row',
   templateUrl: './source-table-row.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     MatCard,
     SourceAssignedComponent,

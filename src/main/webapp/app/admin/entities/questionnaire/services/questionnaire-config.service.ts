@@ -31,7 +31,7 @@ export class QuestionnaireConfigService {
 
   private readonly config$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => c.entities[ENTITY_NAME.questionnaire]?.['fields'])
+      map((c: ConfigState) => c.entities?.[ENTITY_NAME.questionnaire]?.['fields'])
     ), { initialValue: {} });
 
   getFormFields(): Record<string, boolean> {

@@ -6,7 +6,7 @@ import {MatIconButton} from "@angular/material/button";
 import {DetailType} from "../../../../enums/detail-type";
 import {AppOrganization} from "../../models/organization";
 import {DialogMode} from "../../../../enums/dialog";
-import {TABLE_ANIMATION} from "../../../../animation";
+// import {TABLE_ANIMATION} from "../../../../animation";
 import {OrganizationProjectsComponent} from "../organization-projects/organization-projects.component";
 import {OrganizationDetailsComponent} from "../organization-details/organization-details.component";
 import {ActionsComponent} from "../actions/actions.component";
@@ -17,7 +17,7 @@ import {ROLES} from '../../../../enums/entities';
 @Component({
   selector: 'rb-organization-table-row',
   templateUrl: './organization-table-row.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     MatCard,
     RouterLink,

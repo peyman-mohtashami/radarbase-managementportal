@@ -2,7 +2,7 @@ import {Component, effect, input, signal} from "@angular/core";
 import {DetailType} from "../../../../enums/detail-type";
 import {ROLES} from "../../../../enums/entities";
 import {DialogMode} from "../../../../enums/dialog";
-import {TABLE_ANIMATION} from "../../../../animation";
+// import {TABLE_ANIMATION} from "../../../../animation";
 import {AppProject} from "../../models/project";
 import {MatCard, MatCardContent} from "@angular/material/card";
 import {RouterLink} from "@angular/router";
@@ -19,7 +19,7 @@ import {UpdateTrigger} from '../../services/project-dialog.service';
 @Component({
   selector: 'rb-project-table-row',
   templateUrl: './project-table-row.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     MatCard,
     RouterLink,

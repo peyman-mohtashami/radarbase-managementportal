@@ -24,7 +24,8 @@
           <label class="text-sm">Value</label>
           <mat-form-field class='small-input' appearance='outline'>
             <mat-select formControlName='condition_value'>
-              @if (condition?.get('condition_field')?.value; as name) {
+<!--              @if (condition?.get('condition_field')?.value; as name) {-->
+              @if (condition?.get('condition_field')?.value.id; as name) {
                 @for (option of questionsOptions[name]; track option) {
                   <mat-option [value]="option.code">{{ option.label }}</mat-option>
                 }

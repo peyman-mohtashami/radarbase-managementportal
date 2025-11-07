@@ -4,7 +4,7 @@ import {takeUntil} from "rxjs/operators";
 import {MatPaginator, PageEvent} from "@angular/material/paginator";
 import {Observable, Subject} from "rxjs";
 import {SelectionModel} from "@angular/cdk/collections";
-import {TABLE_ANIMATION} from '../../../../animation';
+// import {TABLE_ANIMATION} from '../../../../animation';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {RbSort, TableQueryReflectorDirective} from '../../../../directives/table-query-reflector.directive';
 import {TableElement} from '../../../../models/table.model';
@@ -34,7 +34,7 @@ import {
 @Component({
   selector: 'rb-sources-page',
   templateUrl: './sources-page.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     DataTableFilterComponent,
     EntitiesPageHeaderComponent,

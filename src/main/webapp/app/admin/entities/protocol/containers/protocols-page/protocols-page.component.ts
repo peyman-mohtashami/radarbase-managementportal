@@ -6,7 +6,7 @@ import {MatPaginator, PageEvent} from "@angular/material/paginator";
 import {Subject} from "rxjs";
 import {SelectionModel} from "@angular/cdk/collections";
 import {MatCheckbox} from "@angular/material/checkbox";
-import {TABLE_ANIMATION} from '../../../../animation';
+// import {TABLE_ANIMATION} from '../../../../animation';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {RbSort, TableQueryReflectorDirective} from '../../../../directives/table-query-reflector.directive';
 import {TableElement} from '../../../../models/table.model';
@@ -27,12 +27,12 @@ import {ProtocolService} from "../../services/protocol.service";
 import {ProtocolConfigService} from "../../services/protocol-config.service";
 import {ProtocolDialogService} from "../../services/protocol-dialog.service";
 import {AppProtocol} from "../../models/protocol";
-import {ProtocolTableRowComponent} from "../../components/protocol-table-row/protocol-table-row.component";
+import {ProtocolTableRowComponent} from "../../components/protocol-table-row-2/protocol-table-row.component";
 
 @Component({
   selector: 'rb-protocols-page',
   templateUrl: './protocols-page.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     EntitiesPageHeaderComponent,
     DataTableFilterComponent,

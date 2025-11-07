@@ -7,7 +7,7 @@ import {MatIconButton} from "@angular/material/button";
 import {DetailType} from "../../../../enums/detail-type";
 import {ROLES} from "../../../../enums/entities";
 import {DialogMode} from "../../../../enums/dialog";
-import {TABLE_ANIMATION} from "../../../../animation";
+// import {TABLE_ANIMATION} from "../../../../animation";
 import {RbPermissionDirective} from "../../../../../core/auth/directives/ng-permission.directive";
 import {MatMenu, MatMenuItem, MatMenuTrigger} from "@angular/material/menu";
 import {TranslatePipe} from "@ngx-translate/core";
@@ -22,7 +22,7 @@ import {ActionsComponent} from "../actions/actions.component";
 @Component({
   selector: 'rb-questionnaire-table-row',
   templateUrl: './questionnaire-table-row.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     MatCard,
     MatIconButton,

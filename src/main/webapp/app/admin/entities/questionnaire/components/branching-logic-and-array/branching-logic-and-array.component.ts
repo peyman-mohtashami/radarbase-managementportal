@@ -22,6 +22,7 @@ import {MatOption} from "@angular/material/core";
 import {MatIcon} from "@angular/material/icon";
 import {MatButton} from "@angular/material/button";
 import {AppQuestionnaire, RadarQuestion} from "../../models/questionnaire";
+import {JsonPipe} from "@angular/common";
 
 @Component({
   selector: 'rb-branching-logic-and-array',
@@ -46,7 +47,8 @@ import {AppQuestionnaire, RadarQuestion} from "../../models/questionnaire";
     MatSelect,
     MatOption,
     MatIcon,
-    MatButton
+    MatButton,
+    JsonPipe
   ]
 })
 export class BranchingLogicAndArrayComponent

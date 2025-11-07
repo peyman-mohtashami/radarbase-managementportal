@@ -11,7 +11,7 @@ import { ConfigService } from '../../services/config.service';
 import {Observable, of, Subject} from 'rxjs';
 import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
 import {ENTITY_NAME, ROLES} from "../../../../enums/entities";
-import {TABLE_ANIMATION} from "../../../../animation";
+// import {TABLE_ANIMATION} from "../../../../animation";
 import {AppConfig} from "../../models/config";
 import {FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
 // import {ConfigPublishComponent} from "../../components/config-publish/config-publish.component";
@@ -43,7 +43,7 @@ import {AppSubject} from "../../../subject/models/subject";
 @Component({
   selector: 'rb-configs-page',
   templateUrl: './configs-page.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     // MatFormField,
     // MatLabel,

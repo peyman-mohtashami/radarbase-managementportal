@@ -6,7 +6,7 @@ import {ActivatedRoute, Router} from '@angular/router';
 import {Observable, of} from 'rxjs';
 import {AppProtocol} from "../models/protocol";
 import {ProtocolService} from "./protocol.service";
-import {ProtocolDialogComponent} from "../containers/protocol-dialog/protocol-dialog.component";
+import {ProtocolDialogComponent} from "../containers/protocol-all-langs-dialog/protocol-dialog.component";
 
 export interface UpdateTrigger {
   mode: DialogMode;
@@ -85,7 +85,7 @@ export class ProtocolDialogService {
         return this.dialog.open(ProtocolDialogComponent, {
           data: {mode, entity, entities, language},
           panelClass: 'tailwind-slide-panel',
-          width: '50%',
+          width: '80%',
           height: '100vh',
           position: {right: '0'},
           hasBackdrop: true,

@@ -85,7 +85,7 @@ export class QuestionnaireDialogService {
         return this.dialog.open(QuestionnaireDialogComponent, {
           data: {mode, entity, entities, language},
           panelClass: 'tailwind-slide-panel',
-          width: '50%',
+          width: '80%',
           height: '100vh',
           position: {right: '0'},
           hasBackdrop: true,

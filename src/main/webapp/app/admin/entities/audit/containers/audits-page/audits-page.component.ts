@@ -4,7 +4,7 @@ import {TranslatePipe} from "@ngx-translate/core";
 import {MatPaginator, PageEvent} from "@angular/material/paginator";
 import {Observable, Subject} from "rxjs";
 import {SelectionModel} from "@angular/cdk/collections";
-import { TABLE_ANIMATION } from '../../../../animation';
+// import { TABLE_ANIMATION } from '../../../../animation';
 import {LoaderComponent} from '../../../../../shared/components/loader/loader.component';
 import {RbSort, TableQueryReflectorDirective} from '../../../../directives/table-query-reflector.directive';
 import {TableElement} from '../../../../models/table.model';
@@ -23,7 +23,7 @@ import {DEFAULT_PAGE_SIZE, MIN_ENTITIES_FOR_PAGINATION, PAGE_SIZE_OPTIONS} from 
 @Component({
   selector: 'rb-entities-page',
   templateUrl: './audits-page.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     EntitiesPageHeaderComponent,
     DataTableFilterComponent,

@@ -790,5 +790,70 @@ export const mockProtocols = [
         }
       }
     }
-  }
+  },
+  {
+    "name": "Seizure Reporting On Demand",
+    "type": "on_demand",
+    "showIntroduction": false,
+    "showInCalendar": true,
+    "isDemo": false,
+    "order": 0,
+    "questionnaire": {
+      "repository": "https://raw.githubusercontent.com/RADAR-base/RADAR-REDCap-aRMT-Definitions/master/questionnaires/",
+      "name": "seizure_reporting_on_demand",
+      "avsc": "notification"
+    },
+    "startText": {
+      "en": "",
+      "it": "",
+      "nl": "",
+      "da": "",
+      "de": "",
+      "es": ""
+    },
+    "endText": {
+      "en": "",
+      "it": "",
+      "nl": "",
+      "da": "",
+      "de": "",
+      "es": ""
+    },
+    "warn": {
+      "en": "",
+      "it": "",
+      "nl": "",
+      "da": "",
+      "de": "",
+      "es": ""
+    },
+    "estimatedCompletionTime": 1,
+    "protocol": {
+      "repeatProtocol": {
+        "unit": "year",
+        "amount": 9999
+      },
+      "repeatQuestionnaire": {
+        "unit": "min",
+        "unitsFromZero": [480]
+      },
+      "reminders": {
+        "unit": "day",
+        "amount": 0,
+        "repeat": 0
+      },
+      "completionWindow": {
+        "unit": "min",
+        "amount": 960
+      },
+      "notification": {
+        "title": {
+          "en": "Seizure Diary"
+        },
+        "text": {
+          "en": "Have you experienced any seizures today? Please tap + in the app to add."
+        }
+      }
+    }
+  },
 ]

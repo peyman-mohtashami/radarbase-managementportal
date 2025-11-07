@@ -9,11 +9,11 @@ export const DEFAULT_CONFIG: ConfigState = {
   },
   "theme": {
     "light": {
-      "primary": "#ff0000",
+      "primary": "#04523f",
       "on-primary": "#ffffff",
-      "accent": "#00ff00",
+      "accent": "#f87340",
       "on-accent": "#ffffff",
-      "tertiary": "#0000ff",
+      "tertiary": "#563ac5",
       "on-tertiary": "#ffffff"
     },
     "dark": {

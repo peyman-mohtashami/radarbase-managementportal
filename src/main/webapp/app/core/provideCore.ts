@@ -10,13 +10,32 @@ import {UiEffects} from "./store/ui.effects";
 import {provideConfig} from "./config/provideConfig";
 import {provideError} from "./error/provideError";
 import {provideLocale} from "./locale/provideLocale";
+import {map} from "rxjs/operators";
+import {provideTranslateService, TranslateLoader} from "@ngx-translate/core";
+import {localeService} from "./locale/services/locale.service";
+import {RuntimeConfigTranslateLoader} from "./locale/runtime-config-translate.loader";
 
-function configInitializerFn(configService: ConfigService, themeService: ThemeService) {
+
+function configInitializerFn(configService: ConfigService, themeService: ThemeService, localeService: localeService) {
   return async () => {
     await firstValueFrom(configService.init());
     await firstValueFrom(themeService.init());
+    return localeService.init().pipe(map(() => true));
   };
 }
+
+// function configInitializerFn(configService: ConfigService, themeService: ThemeService, localeService: localeService) {
+//   return async () => {
+//     await firstValueFrom(configService.init());
+//     await firstValueFrom(themeService.init());
+//     return localeService.init().pipe(map(() => true));
+//   };
+// }
+
+
+// const localeInitializerFn = (localeService: localeService) => {
+//   return () => localeService.init().pipe(map(() => true));
+// };
 
 export function provideCore() {
   return makeEnvironmentProviders([
@@ -26,11 +45,17 @@ export function provideCore() {
     provideConfig(),
     provideError(),
     provideLocale(),
+    provideTranslateService({
+      lang: 'en',
+      fallbackLang: 'en'
+    }),
+    { provide: TranslateLoader, useClass: RuntimeConfigTranslateLoader },
 
     provideAppInitializer(() => {
       const initializerFn = configInitializerFn(
         inject(ConfigService),
-        inject(ThemeService)
+        inject(ThemeService),
+        inject(localeService)
       );
       return initializerFn();
     }),

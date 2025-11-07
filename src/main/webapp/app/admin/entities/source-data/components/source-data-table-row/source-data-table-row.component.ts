@@ -1,7 +1,7 @@
 import {Component, effect, Input, input, signal} from "@angular/core";
 import {DetailType} from "../../../../enums/detail-type";
 import {DialogMode} from "../../../../enums/dialog";
-import {TABLE_ANIMATION} from "../../../../animation";
+// import {TABLE_ANIMATION} from "../../../../animation";
 import {AppSourceData} from "../../models/source-data";
 import {MatCard} from "@angular/material/card";
 import {RouterLink} from "@angular/router";
@@ -16,7 +16,7 @@ import {UpdateTrigger} from '../../services/source-data-dialog.service';
 @Component({
   selector: 'rb-source-data-table-row',
   templateUrl: './source-data-table-row.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     MatCard,
     RouterLink,

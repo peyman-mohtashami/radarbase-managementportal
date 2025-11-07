@@ -1,8 +1,11 @@
 // import { minutes2WDHM, WDHM2minutes } from "../services/protocol.service";
 
+import {RadarOption} from "../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component";
+
 export interface RadarProtocol extends Record<string, any> {
   // id: number | string;
   name: string;
+  type?: string;
   showIntroduction?: boolean;
   showInCalendar?: boolean;
   isDemo?: boolean;
@@ -62,7 +65,7 @@ export interface AppProtocol extends RadarProtocol {
   id?: number | string;
   _name: string;
   _search?: string;
-  _languages?: string[];
+  _languages?: RadarOption[];
 }
 
 

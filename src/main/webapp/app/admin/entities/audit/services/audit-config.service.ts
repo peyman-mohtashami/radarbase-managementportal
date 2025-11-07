@@ -33,7 +33,7 @@ export class AuditConfigService {
   config$ = toSignal(
     this.store.select(instanceConfig).pipe(
       map((c: ConfigState) => {
-        return c.entities[ENTITY_NAME.audit]?.['fields']
+        return c.entities?.[ENTITY_NAME.audit]?.['fields']
       })
     ), { initialValue: {} });
 

@@ -1,7 +1,7 @@
 import {Component, input, signal} from "@angular/core";
 import {DetailType} from "../../../../enums/detail-type";
 import {DialogMode} from "../../../../enums/dialog";
-import {TABLE_ANIMATION} from "../../../../animation";
+// import {TABLE_ANIMATION} from "../../../../animation";
 import {AppRevision} from "../../models/revision";
 import {MatCard} from "@angular/material/card";
 import {ModificationComponent} from "../modifications/modification.component";
@@ -12,7 +12,7 @@ import {TableElement} from '../../../../models/table.model';
 @Component({
   selector: 'rb-revision-table-row',
   templateUrl: './revision-table-row.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     MatCard,
     ModificationComponent,

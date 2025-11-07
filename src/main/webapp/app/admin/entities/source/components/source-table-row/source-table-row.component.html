@@ -46,11 +46,13 @@
     }
   </div>
 
-  <div class="rb-table-extension-row" [@detailExpand]="expanded$() ? 'expanded' : 'collapsed'">
+  @if (expanded$()) {
+    <div class="rb-table-extension-row" animate.enter="expand-in-anim" animate.leave="expand-out-anim">
     <rb-source-details class="py-4"
                              [entity$]='entity$()'
                              [type$]="DetailType.TABLE"
                              [tableFields$]="tableFields$()"/>
   </div>
+  }
 </mat-card>
 

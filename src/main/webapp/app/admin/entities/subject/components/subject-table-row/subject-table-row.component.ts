@@ -2,7 +2,7 @@ import {Component, effect, input, signal} from "@angular/core";
 import {DetailType} from "../../../../enums/detail-type";
 import {ROLES} from "../../../../enums/entities";
 import {DialogMode} from "../../../../enums/dialog";
-import {TABLE_ANIMATION} from "../../../../animation";
+// import {TABLE_ANIMATION} from "../../../../animation";
 import {AppSubject} from "../../models/subject";
 import {MatCheckbox} from "@angular/material/checkbox";
 import {MatCard} from "@angular/material/card";
@@ -25,7 +25,7 @@ import {TagComponent} from '../../../../../shared/components/tag/tag.component';
 @Component({
   selector: 'rb-subject-table-row',
   templateUrl: './subject-table-row.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     MatCheckbox,
     MatCard,

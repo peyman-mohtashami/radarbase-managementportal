@@ -23,6 +23,9 @@
       </div>
     }
   </div>
-  <div class="rb-table-extension-row" [@detailExpand]="expanded$() ? 'expanded' : 'collapsed'">
+
+  @if (expanded$()) {
+    <div class="rb-table-extension-row" animate.enter="expand-in-anim" animate.leave="expand-out-anim">
   </div>
+  }
 </mat-card>

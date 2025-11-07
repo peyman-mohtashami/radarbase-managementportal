@@ -6,7 +6,7 @@ import {
   inject,
   OnInit,
   Output,
-  signal
+  signal, untracked
 } from '@angular/core';
 import {
   AbstractControl,
@@ -29,7 +29,7 @@ import {toSignal} from "@angular/core/rxjs-interop";
 import {debounceTime} from "rxjs/operators";
 import {DialogMode} from "../../../../enums/dialog";
 import {QuestionnaireConfigService} from "../../services/questionnaire-config.service";
-import {AppQuestionnaire, RadarQuestion} from "../../models/questionnaire";
+import {AppQuestionnaire, ISO_LANGUAGES, RadarQuestion} from "../../models/questionnaire";
 import {
   DialogBodyDescriptionComponent
 } from "../../../../components/dialog/dialog-body-description/dialog-body-description.component";
@@ -37,6 +37,12 @@ import {DialogTitleComponent} from "../../../../components/dialog/dialog-title/d
 import {DialogActionsComponent} from "../../../../components/dialog/dialog-actions/dialog-actions.component";
 import {QuestionComponent} from "../../components/question/question.component";
 import {JsonPipe} from "@angular/common";
+import {
+  MatSelectAutocompleteComponent
+} from "../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component";
+import {RadarOption} from "../../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component";
+import {MatSelect} from "@angular/material/select";
+import {MatOption} from "@angular/material/core";
 // import {QuestionComponent} from "../../components/question/question.component";
 
 export interface RadarCondition {
@@ -64,6 +70,9 @@ export interface RadarCondition {
     MatHint,
     QuestionComponent,
     JsonPipe,
+    MatSelectAutocompleteComponent,
+    MatSelect,
+    MatOption,
   ]
 })
 export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
@@ -93,17 +102,9 @@ export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
   formFields = this.configService.getFormFields();
 
   form = new FormGroup({
-      // id: new FormControl<string | number>({ value: "", disabled: true }),
-      // name: new FormControl("", [Validator.requiredValidator, Validator.stringIdValidator]),
     name: new FormControl<string>({value: '', disabled: this.dialogData.language !== 'en'}, {validators: [Validator.requiredValidator, Validator.stringIdValidator], nonNullable: true}),
-
-    language: new FormControl<string>({value: '', disabled: this.dialogData.language === 'en'}, {nonNullable: true}),
-      // isDefault: new FormControl(false),
-      //defaultLanguage: new FormControl(""),
-      // _language: new FormControl(""),
-      // language: new FormControl("en"),
-      // questions: this.fb.array([]),
-      questions: new FormControl<RadarQuestion[]>([])
+    language: new FormControl<string | undefined>({value: undefined, disabled: this.dialogData.language === 'en'}, {nonNullable: true}),
+    questions: new FormControl<RadarQuestion[]>([])
   })
 
 
@@ -131,10 +132,14 @@ export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
     // const updatedEntity = {
     //   ...this.dialogData.entity,
     // };
+    const lang = ISO_LANGUAGES.find(l => l.id === this.dialogData.language);
+    const defaultLang = ISO_LANGUAGES.find(l => l.id === 'en');
     this.form.patchValue({
       name: this.dialogData.entity?.name || '',
       language: this.dialogData.language === 'new' ? '' : this.dialogData.language ?? 'en',
-      questions: this.dialogData.entity?.translations?.[this.dialogData.language] || [],
+      // language: this.dialogData.language === 'new' ? undefined : lang ?? defaultLang ?? {id: 'en', _name: 'English'},
+      // questions: this.dialogData.entity?.translations?.[this.dialogData.language] || [],
+      questions: this.dialogData.language === 'new' ? this.dialogData.entity?.translations['en'] : this.dialogData.entity?.translations?.[this.dialogData.language],
     });
   }
 
@@ -199,6 +204,7 @@ export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
       ? { duplicate: true }
       : null;
   };
+  protected readonly ISO_LANGUAGES = ISO_LANGUAGES;
 }
 
 export function moveItemInFormArray(

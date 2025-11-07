@@ -5,6 +5,10 @@ import {Observable, of} from "rxjs";
 import { map } from "rxjs/operators";
 import {AppProtocol, RadarProtocol} from "../models/protocol";
 import {mockProtocols} from "../mock/protocols-2";
+import {ISO_LANGUAGES, ISO_LANGUAGES_MAP} from "../../questionnaire/models/questionnaire";
+import {RadarOption} from "../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component";
+
+export const DEFAULT_LANGUAGE = ISO_LANGUAGES_MAP['en'];
 
 @Injectable({providedIn: 'root'})
 export class ProtocolService {
@@ -59,14 +63,13 @@ export class ProtocolService {
     );
   }
 
-  private extractLanguages(entity: RadarProtocol): string[] {
-    return Object.keys(entity.startText).reduce((acc: string[], key) => {
-      if (entity.startText[key]) {
-        acc.push(key);
+  private extractLanguages(entity: RadarProtocol): RadarOption[] {
+    return Object.keys(entity.startText).reduce((acc: RadarOption[], key) => {
+      if (key !== DEFAULT_LANGUAGE.id && entity.startText[key]) {
+        acc.push(ISO_LANGUAGES_MAP[key]);
       }
       return acc;
-    }, []);
-    // return [];
+    }, [DEFAULT_LANGUAGE]);
   }
 }
 

@@ -1,7 +1,7 @@
 import {Component, input, signal} from "@angular/core";
 import {DetailType} from "../../../../enums/detail-type";
 import {DialogMode} from "../../../../enums/dialog";
-import {TABLE_ANIMATION} from "../../../../animation";
+// import {TABLE_ANIMATION} from "../../../../animation";
 import {AppAudit} from "../../models/audit";
 import {MatCard} from "@angular/material/card";
 import {JsonPipe} from "@angular/common";
@@ -13,7 +13,7 @@ import {TableElement} from '../../../../models/table.model';
 @Component({
   selector: 'rb-audit-table-row',
   templateUrl: './audit-table-row.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     MatCard,
     LocalDateComponent,

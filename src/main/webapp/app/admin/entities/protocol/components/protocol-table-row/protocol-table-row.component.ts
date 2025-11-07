@@ -6,7 +6,7 @@ import {MatIconButton} from "@angular/material/button";
 import {DetailType} from "../../../../enums/detail-type";
 import {ROLES} from "../../../../enums/entities";
 import {DialogMode} from "../../../../enums/dialog";
-import {TABLE_ANIMATION} from "../../../../animation";
+// import {TABLE_ANIMATION} from "../../../../animation";
 import {MatMenu, MatMenuItem, MatMenuTrigger} from "@angular/material/menu";
 import {TranslatePipe} from "@ngx-translate/core";
 import {AppProtocol} from "../../models/protocol";
@@ -23,7 +23,7 @@ import {ActivatedRoute, Router} from "@angular/router";
 @Component({
   selector: 'rb-protocol-table-row',
   templateUrl: './protocol-table-row.component.html',
-  animations: TABLE_ANIMATION,
+  // animations: TABLE_ANIMATION,
   imports: [
     MatCard,
     MatIconButton,
