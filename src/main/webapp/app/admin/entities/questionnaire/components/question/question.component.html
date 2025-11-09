@@ -1,470 +1,348 @@
 <div>
   <div class="text-base">
-    <div class="mb-4 flex justify-between items-center">
-      <span class="font-bold">Questions</span>
-      <button type='button'
-              mat-stroked-button
-              color='primary'
-              (click)="addQuestion()">
-        <mat-icon>add</mat-icon>
-        <span class="font-bold">Add Question</span>
-      </button>
-    </div>
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex justify-between items-center">
+        <span class="font-bold">Questions</span>
+        <button type='button'
+                mat-stroked-button
+                color='primary'
+                (click)="addQuestion()">
+          <mat-icon>add</mat-icon>
+          <span class="font-bold">Add Question</span>
+        </button>
+      </div>
+      <span class="justify-self-start self-center font-bold">Question Settings</span>
+<!--      <mat-button-toggle-group class="w-full">-->
+<!--        <mat-button-toggle value="1">-->
+<!--          Question Settings-->
+<!--        </mat-button-toggle>-->
+<!--        <mat-button-toggle value="2">-->
+<!--          Preview-->
+<!--        </mat-button-toggle>-->
+<!--      </mat-button-toggle-group>-->
 
-    <div cdkDropList class="" (cdkDropListDropped)="drop($event)">
-      @for (question of form.controls; let i = $index; track question) {
-        <mat-expansion-panel class="mb-3" cdkDrag [formGroup]="question">
-          <mat-expansion-panel-header>
-            <mat-panel-title>
-              <div class="flex justify-between items-center w-full">
-                <div class="w-8 flex">
-                  <span class="material-symbols-outlined">swap_vertical_circle</span>
-                </div>
-                <span class="w-16">#{{ i }}</span>
-                <span class="grow">{{ question.controls.field_name?.value }}</span>
-                <span class="w-72">{{ question.controls.field_type?.value }}</span>
-                <div class="w-8 flex">
-                  <button class="material-symbols-outlined text-red-500" (click)="removeQuestion(i)">do_not_disturb_on
-                  </button>
-                </div>
+      <div>
+        <div cdkDropList class="" (cdkDropListDropped)="drop($event)">
+          @for (question of form.controls; let i = $index; track question) {
+            <div cdkDrag class="flex justify-between items-center w-full p-1 border border-gray-200 rounded-lg mb-2"
+                 (click)="selectQuestion(question, i)" [class]="selectedQuestion() === question ? 'bg-primary/10' : ''">
+              <div class="w-8 flex">
+                <span class="material-symbols-outlined">swap_vertical_circle</span>
               </div>
-            </mat-panel-title>
-          </mat-expansion-panel-header>
-
-          <!--          @if (!language()) {-->
-          <!--            <div class="p-4">-->
-          <!--              <label for="field_name" class="text-sm">Field Name *</label>-->
-          <!--              <mat-form-field class='small-input w-full'-->
-          <!--                              appearance='outline'>-->
-          <!--                <input matInput formControlName='field_name' required>-->
-          <!--                @if (question.controls.field_name?.errors; as errors) {-->
-          <!--                  <mat-error>-->
-          <!--                    @if (errors?.['duplicate']) {-->
-          <!--                      {{ "Protocol name exists" }}-->
-          <!--                    }-->
-          <!--                    @if (errors?.['pattern']) {-->
-          <!--                      {{ ValidatorError.normalTextValidator }}-->
-          <!--                    }-->
-          <!--                    @if (errors?.['required']) {-->
-          <!--                      {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}-->
-          <!--                    }-->
-          <!--                  </mat-error>-->
-          <!--                }-->
-          <!--                @if (question.errors?.['pattern'] && !question.hasError('required')) {-->
-          <!--                  &lt;!&ndash;                        @if (question.get('section_header')?.errors?.['pattern'] && !question.get('section_header')?.hasError('required')) {&ndash;&gt;-->
-          <!--                  <mat-error>-->
-          <!--                    {{ ValidatorError.normalTextValidator }}-->
-          <!--                  </mat-error>-->
-          <!--                }-->
-          <!--                @if (question.hasError('required')) {-->
-          <!--                  &lt;!&ndash;                        @if (question.get('section_header')?.hasError('required')) {&ndash;&gt;-->
-          <!--                  <mat-error>-->
-          <!--                    {{ ValidatorError.requiredValidator | translate: {value: 'Section Header'} }}-->
-          <!--                  </mat-error>-->
-          <!--                }-->
-          <!--              </mat-form-field>-->
-          <!--              &lt;!&ndash;                <p>Filed Name: {{ defaultTranslation["field_name"] }}</p>&ndash;&gt;-->
-          <!--              <label class="">Field Type</label>-->
-          <!--              <mat-form-field class='small-input w-full'-->
-          <!--                              appearance='outline'-->
-          <!--                              floatLabel='always'>-->
-          <!--                &lt;!&ndash;                  <mat-label>Field Type</mat-label>&ndash;&gt;-->
-          <!--                &lt;!&ndash;                  <mat-hint align="start">{{ValidatorHint.normalTextValidator}}</mat-hint>&ndash;&gt;-->
-          <!--                <mat-select formControlName='field_type' required>-->
-          <!--                  @for (type of questionTypes; track type) {-->
-          <!--                    <mat-option [value]="type.name">{{ type.label }}</mat-option>-->
-          <!--                  }-->
-          <!--                </mat-select>-->
-          <!--                @if (question.errors?.['pattern'] && !question.hasError('required')) {-->
-          <!--                  &lt;!&ndash;                        @if (question.get('section_header')?.errors?.['pattern'] && !question.get('section_header')?.hasError('required')) {&ndash;&gt;-->
-          <!--                  <mat-error>-->
-          <!--                    {{ ValidatorError.normalTextValidator }}-->
-          <!--                  </mat-error>-->
-          <!--                }-->
-          <!--                @if (question.hasError('required')) {-->
-          <!--                  &lt;!&ndash;                        @if (question.get('section_header')?.hasError('required')) {&ndash;&gt;-->
-          <!--                  <mat-error>-->
-          <!--                    {{ ValidatorError.requiredValidator | translate: {value: 'Section Header'} }}-->
-          <!--                  </mat-error>-->
-          <!--                }-->
-          <!--              </mat-form-field>-->
-          <!--              &lt;!&ndash;                <p>Field Type: {{ defaultTranslation["field_type"] }}</p>&ndash;&gt;-->
-
-          <!--              <label class="">Field Label</label>-->
-          <!--              <mat-form-field class='small-input w-full'-->
-          <!--                              appearance='outline'-->
-          <!--                              floatLabel='always'>-->
-          <!--                &lt;!&ndash;                <mat-label>Field Label</mat-label>&ndash;&gt;-->
-          <!--                &lt;!&ndash;                  <mat-hint align="start">{{ValidatorHint.normalTextValidator}}</mat-hint>&ndash;&gt;-->
-          <!--                <textarea rows="3" matInput formControlName='field_label' required></textarea>-->
-          <!--                @if (question.errors?.['pattern'] && !question.hasError('required')) {-->
-          <!--                  &lt;!&ndash;                        @if (question.get('field_label')?.errors?.['pattern'] && !question.get('field_label')?.hasError('required')) {&ndash;&gt;-->
-          <!--                  <mat-error>-->
-          <!--                    {{ ValidatorError.normalTextValidator }}-->
-          <!--                  </mat-error>-->
-          <!--                }-->
-          <!--                @if (question.hasError('required')) {-->
-          <!--                  &lt;!&ndash;                        @if (question.get('field_label')?.hasError('required')) {&ndash;&gt;-->
-          <!--                  <mat-error>-->
-          <!--                    {{ ValidatorError.requiredValidator | translate: {value: 'Field Label'} }}-->
-          <!--                  </mat-error>-->
-          <!--                }-->
-          <!--              </mat-form-field>-->
-
-          <!--              <label class="">Section Header</label>-->
-          <!--              <mat-form-field class='small-input w-full'-->
-          <!--                              appearance='outline'-->
-          <!--                              floatLabel='always'>-->
-          <!--                &lt;!&ndash;                <mat-label>Section Header</mat-label>&ndash;&gt;-->
-          <!--                &lt;!&ndash;                  <mat-hint align="start">{{ValidatorHint.normalTextValidator}}</mat-hint>&ndash;&gt;-->
-          <!--                <textarea rows="3" matInput formControlName='section_header' required></textarea>-->
-          <!--                @if (question.errors?.['pattern'] && !question.hasError('required')) {-->
-          <!--                  &lt;!&ndash;                        @if (question.get('section_header')?.errors?.['pattern'] && !question.get('section_header')?.hasError('required')) {&ndash;&gt;-->
-          <!--                  <mat-error>-->
-          <!--                    {{ ValidatorError.normalTextValidator }}-->
-          <!--                  </mat-error>-->
-          <!--                }-->
-          <!--                @if (question.hasError('required')) {-->
-          <!--                  &lt;!&ndash;                        @if (question.get('section_header')?.hasError('required')) {&ndash;&gt;-->
-          <!--                  <mat-error>-->
-          <!--                    {{ ValidatorError.requiredValidator | translate: {value: 'Section Header'} }}-->
-          <!--                  </mat-error>-->
-          <!--                }-->
-          <!--              </mat-form-field>-->
-
-          <!--              @if (question.get('field_type')?.value; as type) {-->
-          <!--                <ng-container>-->
-          <!--                  @if (type !== 'timed' && type !== 'audio' && type !== 'text' && type !== 'datepicker' && type !== 'slider') {-->
-          <!--                    <mat-form-field-->
-          <!--                        class='small-input  w-full mt-4'-->
-          <!--                        appearance='outline'-->
-          <!--                        floatLabel='always'>-->
-          <!--                      <mat-label>Choices</mat-label>-->
-          <!--                      &lt;!&ndash;                  <mat-hint align="start">{{ValidatorHint.normalTextValidator}}</mat-hint>&ndash;&gt;-->
-          <!--                      <textarea rows="6" matInput formControlName='select_choices_or_calculations'-->
-          <!--                                required></textarea>-->
-          <!--                      &lt;!&ndash;                          @if (question.get('select_choices_or_calculations')?.errors?.['pattern'] && !question.get('select_choices_or_calculations')?.hasError('required')) {&ndash;&gt;-->
-          <!--                      @if (question.errors?.['pattern'] && !question.hasError('required')) {-->
-          <!--                        <mat-error>-->
-          <!--                          {{ ValidatorError.normalTextValidator }}-->
-          <!--                        </mat-error>-->
-          <!--                      }-->
-          <!--                      &lt;!&ndash;                          @if (question.get('select_choices_or_calculations')?.hasError('required')) {&ndash;&gt;-->
-          <!--                      @if (question.hasError('required')) {-->
-          <!--                        <mat-error>-->
-          <!--                          {{ ValidatorError.requiredValidator | translate: {value: 'Choices'} }}-->
-          <!--                        </mat-error>-->
-          <!--                      }-->
-          <!--                    </mat-form-field>-->
-          <!--                  }-->
-          <!--                </ng-container>-->
-          <!--              }-->
-          <!--              &lt;!&ndash;              }&ndash;&gt;-->
-          <!--            </div>-->
-          <!--          } @else {-->
-          @let editable = language() === 'en';
-          <div class="p-4">
-            <label for="field_name" class="text-sm">Field Name *</label>
-            <mat-form-field class='small-input w-1/2' [appearance]="editable ? 'outline' : 'fill'">
-              <input matInput formControlName='field_name' required />
-              @if (question.controls.field_name.errors; as errors) {
-                <mat-error>
-                  @if (errors?.['required']) {
-                    {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                  }
-                </mat-error>
-              }
-            </mat-form-field>
-
-            <label for="field_type" class="text-sm">Field Type *</label>
-            <mat-form-field class='small-input w-1/2' [appearance]="editable ? 'outline' : 'fill'">
-              <mat-select formControlName='field_type' >
-                @for (type of questionTypes; track type) {
-                  <mat-option [value]="type.name">{{ type.label }}</mat-option>
-                }
-              </mat-select>
-              @if (question.controls.field_type.errors; as errors) {
-                <mat-error>
-                  @if (errors?.['pattern']) {
-                    {{ ValidatorError.normalTextValidator }}
-                  }
-                  @if (errors?.['required']) {
-                    {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                  }
-                </mat-error>
-              }
-            </mat-form-field>
-
-            <label for="field_label" class="text-sm">Field Label *</label>
-            <mat-form-field class='small-input w-1/2' appearance='outline'>
-              <textarea rows="3" matInput formControlName='field_label' required></textarea>
-              @if (entity() && language() !== 'en') {
-                <mat-hint align="start">{{entity().translations['en'][i].field_label}}</mat-hint>
-              }
-              @if (question.controls.field_label.errors; as errors) {
-                <mat-error>
-                  @if (errors?.['pattern']) {
-                    {{ ValidatorError.normalTextValidator }}
-                  }
-                  @if (errors?.['required']) {
-                    {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                  }
-                </mat-error>
-              }
-            </mat-form-field>
-
-            <label for="section_header" class="text-sm">Section Header</label>
-            <mat-form-field class='small-input w-1/2' appearance='outline'>
-              <textarea rows="3" matInput formControlName='section_header'></textarea>
-              @if (entity() && language() !== 'en') {
-                <mat-hint align="start">{{entity().translations['en'][i].section_header}}</mat-hint>
-              }
-              @if (question.controls.section_header.errors; as errors) {
-                <mat-error>
-                  @if (errors?.['pattern']) {
-                    {{ ValidatorError.normalTextValidator }}
-                  }
-                  @if (errors?.['required']) {
-                    {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                  }
-                </mat-error>
-              }
-            </mat-form-field>
-
-            @if (question.controls.field_type.value; as type) {
-              @if (type !== 'timed' && type !== 'audio' && type !== 'text' && type !== 'datepicker' && type !== 'slider') {
-                <label for="select_choices_or_calculations" class="text-sm">Choices *</label>
-                <mat-form-field class='small-input w-full' appearance='outline'>
-                  <textarea rows="6" matInput formControlName='select_choices_or_calculations' required></textarea>
-                  @if (question.controls.select_choices_or_calculations.errors; as errors) {
-                    <mat-error>
-                      @if (errors?.['pattern']) {
-                        {{ ValidatorError.normalTextValidator }}
-                      }
-                      @if (errors?.['required']) {
-                        {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                      }
-                    </mat-error>
-                  }
-                </mat-form-field>
-              }
-
-              @if (type === 'timed') {
-                <fieldset [formGroup]="question.controls.field_annotation" class="p-4 rounded-sm border">
-                  <legend class="px-4">Field Annotation *</legend>
-                  <div>
-                    <label for="image" class="text-sm">Image *</label>
-                    <mat-form-field class='small-input w-1/2' appearance='outline'>
-                      <input matInput formControlName='image' required/>
-                      @if (question.controls.field_annotation.controls.image.errors; as errors) {
-                        <mat-error>
-                          @if (errors?.['pattern']) {
-                            {{ ValidatorError.normalTextValidator }}
-                          }
-                          @if (errors?.['required']) {
-                            {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                          }
-                        </mat-error>
-                      }
-                    </mat-form-field>
-                  </div>
-
-                  <div class="flex justify-between items-center gap-4">
-                    <div>
-                      <label for="unit" class="text-sm">Timer Unit *</label>
-                      <mat-form-field class='small-input w-1/6' appearance='outline'>
-                        <input matInput formControlName='unit' required/>
-                        @if (question.controls.field_annotation.controls.unit.errors; as errors) {
-                          <mat-error>
-                            @if (errors?.['pattern']) {
-                              {{ ValidatorError.normalTextValidator }}
-                            }
-                            @if (errors?.['required']) {
-                              {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                            }
-                          </mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-
-                    <ng-container formGroupName="timer">
-                      <div>
-                        <label for="start" class="text-sm">Timer Start *</label>
-                        <mat-form-field class='small-input w-1/6' appearance='outline'>
-                          <input matInput formControlName='start' required/>
-                          @if (question.controls.field_annotation.controls.timer.controls.start.errors; as errors) {
-                            <mat-error>
-                              @if (errors?.['pattern']) {
-                                {{ ValidatorError.normalTextValidator }}
-                              }
-                              @if (errors?.['required']) {
-                                {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                              }
-                            </mat-error>
-                          }
-                        </mat-form-field>
-                      </div>
-
-                      <div>
-                        <label for="end" class="text-sm">Timer End *</label>
-                        <mat-form-field class='small-input w-1/6' appearance='outline'>
-                          <input matInput formControlName='end' required/>
-                          @if (question.controls.field_annotation.controls.timer.controls.end.errors; as errors) {
-                            <mat-error>
-                              @if (errors?.['pattern']) {
-                                {{ ValidatorError.normalTextValidator }}
-                              }
-                              @if (errors?.['required']) {
-                                {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                              }
-                            </mat-error>
-                          }
-                        </mat-form-field>
-                      </div>
-                    </ng-container>
-                  </div>
-                </fieldset>
-              }
-
-              @if (type === 'slider') {
-                <fieldset formGroupName="range" class="p-4 rounded-sm border">
-                  <legend class="px-4">Range</legend>
-                  <div class="flex justify-between items-center gap-4">
-                    <div>
-                      <label for="select_choices_or_calculations" class="text-sm">Min *</label>
-                      <mat-form-field class='small-input w-1/3' appearance='outline'>
-                        <input matInput formControlName='min' required/>
-                        @if (question.controls.range.controls.min.errors; as errors) {
-                          <mat-error>
-                            @if (errors?.['pattern']) {
-                              {{ ValidatorError.normalTextValidator }}
-                            }
-                            @if (errors?.['required']) {
-                              {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                            }
-                          </mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-
-                    <div>
-                      <label for="select_choices_or_calculations" class="text-sm">Max *</label>
-                      <mat-form-field class='small-input w-1/3' appearance='outline'>
-                        <input matInput formControlName='max' required/>
-                        @if (question.controls.range.controls.max.errors; as errors) {
-                          <mat-error>
-                            @if (errors?.['pattern']) {
-                              {{ ValidatorError.normalTextValidator }}
-                            }
-                            @if (errors?.['required']) {
-                              {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                            }
-                          </mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-
-                    <div>
-                      <label for="select_choices_or_calculations" class="text-sm">Step *</label>
-                      <mat-form-field class='w-1/3' appearance='outline'>
-                        <input matInput formControlName='step' required/>
-                        @if (question.controls.range.controls.step.errors; as errors) {
-                          <mat-error>
-                            @if (errors?.['pattern']) {
-                              {{ ValidatorError.normalTextValidator }}
-                            }
-                            @if (errors?.['required']) {
-                              {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
-                            }
-                          </mat-error>
-                        }
-                      </mat-form-field>
-                    </div>
-                  </div>
-                </fieldset>
-              }
-            }
+              <span class="w-16">#{{ i + 1 }}</span>
+              <span class="grow">{{ question.controls.field_name?.value }}</span>
+              <span class="w-72">{{ question.controls.field_type?.value }}</span>
+              <div class="w-8 flex">
+                <button class="material-symbols-outlined text-red-500" (click)="removeQuestion(i)">do_not_disturb_on
+                </button>
+              </div>
+            </div>
 
             @if (i > 0) {
               <!--                <rb-branching-logic [entity]="entity()" [index]="i" formControlName="branching_logic" />-->
             }
+          }
+        </div>
+      </div>
+      @if (selectedQuestion(); as question) {
+        <div>
+<!--          <mat-button-toggle-group class="w-full">-->
+<!--            <mat-button-toggle value="1">-->
+<!--              Question Settings-->
+<!--            </mat-button-toggle>-->
+<!--            <mat-button-toggle value="2">-->
+<!--              Preview-->
+<!--            </mat-button-toggle>-->
+<!--          </mat-button-toggle-group>-->
 
-            <!--          <div>-->
-            <!--            <mat-slide-toggle *ngIf="i > 0" formControlName='has_branching_logic'-->
-            <!--                              class="mb-4" color="accent">-->
-            <!--              Branching Logic-->
-            <!--            </mat-slide-toggle>-->
-            <!--          </div>-->
-            <!--          <div *ngIf="question.get('has_branching_logic')?.value && i > 0" formGroupName="branching_logic">-->
-            <!--            <div>Show this question if:</div>-->
-            <!--            <div class="flex items-center" *ngFor="let condition of branchingLogics(question).controls; let j=index"-->
-            <!--                 [formGroupName]="j">-->
-            <!--              <rb-mat-select-autocomplete class="w-1/4" formControlName='condition_field'-->
-            <!--                                          [legend]='"Field"'-->
-            <!--                                          [options]='getPreviousQuestionsName(i)'-->
-            <!--                                          [label]='"Field"'-->
-            <!--                                          [multiple]="false">-->
-            <!--              </rb-mat-select-autocomplete>-->
-            <!--              <mat-form-field class='w-1/4'-->
-            <!--                              subscriptSizing="fixed"-->
-            <!--                              appearance='outline'-->
-            <!--                              floatLabel='always'>-->
-            <!--                <mat-label>Condition</mat-label>-->
-            <!--                <mat-select formControlName='condition_operator'>-->
-            <!--                  <mat-option [value]="'equal'">Equals</mat-option>-->
-            <!--                  <mat-option [value]="'not_equal'">Not equal</mat-option>-->
-            <!--                </mat-select>-->
-            <!--              </mat-form-field>-->
-            <!--              <mat-form-field class='w-1/4'-->
-            <!--                              subscriptSizing="fixed"-->
-            <!--                              appearance='outline'-->
-            <!--                              floatLabel='always'-->
-            <!--                              *ngIf="condition?.get('condition_field')?.value as name">-->
-            <!--                &lt;!&ndash;                    *ngIf="question.get('branching_logic')?.get('condition_field')?.value as name">&ndash;&gt;-->
-            <!--                <mat-label>Value</mat-label>-->
-            <!--                <mat-select formControlName='condition_value'>-->
-            <!--                  <mat-option *ngFor="let option of questionsOptions[name]" [value]="option.code">{{option.label}}</mat-option>-->
-            <!--                </mat-select>-->
-            <!--              </mat-form-field>-->
-            <!--              <mat-icon fontSet='material-icons-outlined' (click)="removeBranchingLogic(question, j)" color="warn">do_not_disturb_on</mat-icon>-->
-            <!--            </div>-->
-            <!--            <button type='button' mat-icon-button color='primary' (click)="addBranchingLogic(question)">&</button>-->
-            <!--          </div>-->
+          <div class="rounded-lg bg-primary/10">
+            <div class="p-4" [formGroup]="question">
+              <div class='small-input text-sm flex justify-end gap-1'>
+                @for (language of languages(); track language) {
+                  <button mat-icon-button class="tiny uppercase"
+                          (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'
+                          [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">
+                                  <span class="h-full flex items-center justify-center">
+                                    <span class="text-sm font-bold">{{ language.id }}</span>
+                                  </span>
+                  </button>
+                }
+              </div>
+
+              <label for="field_name" class="text-sm">Field Name *</label>
+              <mat-form-field class='small-input w-1/2' appearance="outline">
+                <input matInput formControlName='field_name' required/>
+                @if (question.controls.field_name.errors; as errors) {
+                  <mat-error>
+                    @if (errors?.['required']) {
+                      {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+                    }
+                  </mat-error>
+                }
+              </mat-form-field>
+
+              <label for="field_type" class="text-sm">Field Type *</label>
+              <mat-form-field class='small-input w-1/2' appearance="outline">
+                <mat-select formControlName='field_type'>
+                  @for (type of questionTypes; track type) {
+                    <mat-option [value]="type.name">{{ type.label }}</mat-option>
+                  }
+                </mat-select>
+                @if (question.controls.field_type.errors; as errors) {
+                  <mat-error>
+                    @if (errors?.['pattern']) {
+                      {{ ValidatorError.normalTextValidator }}
+                    }
+                    @if (errors?.['required']) {
+                      {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+                    }
+                  </mat-error>
+                }
+              </mat-form-field>
+
+              <div formGroupName="field_label" class="w-full">
+<!--                <div class="flex justify-between items-center gap-4">-->
+                  <label for="startText" class="text-sm">Field Label *</label>
+<!--                  <div class='small-input text-sm'>-->
+<!--                    @for (language of languages(); track language) {-->
+<!--                      <button mat-icon-button class="tiny uppercase"-->
+<!--                              (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'-->
+<!--                              [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">-->
+<!--                        <span class="h-full flex items-center justify-center">-->
+<!--                          <span class="text-sm font-bold">{{ language.id }}</span>-->
+<!--                        </span>-->
+<!--                      </button>-->
+<!--                    }-->
+<!--                  </div>-->
+<!--                </div>-->
+                @for (language of languages(); track language) {
+                  @if (language.id === selectedLanguage) {
+                    <mat-form-field class='small-input w-full' appearance='outline'>
+                      <textarea matInput rows="4" [formControlName]='language.id'></textarea>
+                    </mat-form-field>
+                  }
+                }
+              </div>
+
+              <div formGroupName="section_header" class="w-full">
+<!--                <div class="flex justify-between items-center gap-4">-->
+                  <label for="startText" class="text-sm">Section Header</label>
+<!--                  <div class='small-input text-sm'>-->
+<!--                    @for (language of languages(); track language) {-->
+<!--                      <button mat-icon-button class="tiny uppercase"-->
+<!--                              (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'-->
+<!--                              [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">-->
+<!--                  <span class="h-full flex items-center justify-center"><span-->
+<!--                      class="text-sm font-bold">{{ language.id }}</span></span>-->
+<!--                      </button>-->
+<!--                    }-->
+<!--                  </div>-->
+<!--                </div>-->
+                @for (language of languages(); track language) {
+                  @if (language.id === selectedLanguage) {
+                    <mat-form-field class='small-input w-full' appearance='outline'>
+                      <textarea matInput rows="4" [formControlName]='language.id'></textarea>
+                    </mat-form-field>
+                  }
+                }
+              </div>
+
+              @if (question.controls.field_type.value; as type) {
+                @if (type !== 'timed' && type !== 'audio' && type !== 'text' && type !== 'datepicker' && type !== 'slider') {
+                  <div cdkDropList (cdkDropListDropped)="dropChoice($event, question.controls.select_choices_or_calculations)" class="">
+                    <label for="select_choices_or_calculations" class="text-sm">Choices *</label>
+                    @for (
+                        choice of question.controls.select_choices_or_calculations.controls; let
+                        i = $index; track choice) {
+                      <div class="mb-1  overflow-hidden" cdkDrag [formGroup]="choice">
+                        <div class="flex items-start gap-1 p-2 rounded-lg bg-gray-200 border border-gray-300">
+                        <div class="w-1/4">
+                          <label for="unit" class="text-sm">Code</label>
+                          <mat-form-field class='small-input' appearance='outline' subscriptSizing="dynamic">
+                            <input matInput formControlName="code">
+                          </mat-form-field>
+                        </div>
+
+                        <div formGroupName="label" class="flex-1">
+<!--                          <div class="flex justify-between items-center gap-4">-->
+                            <label for="startText" class="text-sm">Label</label>
+<!--                            <div class='small-input text-sm'>-->
+<!--                              @for (language of languages(); track language) {-->
+<!--                                <button mat-icon-button class="tiny uppercase"-->
+<!--                                        (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'-->
+<!--                                        [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">-->
+<!--                                  <span class="h-full flex items-center justify-center">-->
+<!--                                    <span class="text-sm font-bold">{{ language.id }}</span>-->
+<!--                                  </span>-->
+<!--                                </button>-->
+<!--                              }-->
+<!--                            </div>-->
+<!--                          </div>-->
+                          @for (language of languages(); track language) {
+                            @if (language.id === selectedLanguage) {
+                              <mat-form-field class='small-input w-full' appearance='outline' subscriptSizing="dynamic">
+                                <textarea matInput rows="1" cdkTextareaAutosize [formControlName]='language.id'></textarea>
+                              </mat-form-field>
+                            }
+                          }
+                        </div>
+
+                        <div class="flex flex-col items-center justify-center">
+                        <button class="material-symbols-outlined text-red-500" (click)="removeChoice(question.controls.select_choices_or_calculations, i)">
+                          remove_circle
+                        </button>
+                        <button class="material-symbols-outlined" (click)="addChoice(question.controls.select_choices_or_calculations, undefined, i + 1)">
+                          add_circle
+                        </button>
+                        </div>
+                      </div>
+                      </div>
+                    }
+                    <button class="material-symbols-outlined" (click)="addChoice(question.controls.select_choices_or_calculations)">add_circle</button>
+                  </div>
+                }
+
+                @if (type === 'timed') {
+                  <fieldset [formGroup]="question.controls.field_annotation" class="p-4 rounded-sm border">
+                    <legend class="px-4">Field Annotation *</legend>
+                    <div>
+                      <label for="image" class="text-sm">Image *</label>
+                      <mat-form-field class='small-input w-1/2' appearance='outline'>
+                        <input matInput formControlName='image' required/>
+                        @if (question.controls.field_annotation.controls.image.errors; as errors) {
+                          <mat-error>
+                            @if (errors?.['pattern']) {
+                              {{ ValidatorError.normalTextValidator }}
+                            }
+                            @if (errors?.['required']) {
+                              {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+                            }
+                          </mat-error>
+                        }
+                      </mat-form-field>
+                    </div>
+
+                    <div class="flex justify-between items-center gap-4">
+                      <div>
+                        <label for="unit" class="text-sm">Timer Unit *</label>
+                        <mat-form-field class='small-input w-1/6' appearance='outline'>
+                          <input matInput formControlName='unit' required/>
+                          @if (question.controls.field_annotation.controls.unit.errors; as errors) {
+                            <mat-error>
+                              @if (errors?.['pattern']) {
+                                {{ ValidatorError.normalTextValidator }}
+                              }
+                              @if (errors?.['required']) {
+                                {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+                              }
+                            </mat-error>
+                          }
+                        </mat-form-field>
+                      </div>
+
+                      <ng-container formGroupName="timer">
+                        <div>
+                          <label for="start" class="text-sm">Timer Start *</label>
+                          <mat-form-field class='small-input w-1/6' appearance='outline'>
+                            <input matInput formControlName='start' required/>
+                            @if (question.controls.field_annotation.controls.timer.controls.start.errors; as errors) {
+                              <mat-error>
+                                @if (errors?.['pattern']) {
+                                  {{ ValidatorError.normalTextValidator }}
+                                }
+                                @if (errors?.['required']) {
+                                  {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+                                }
+                              </mat-error>
+                            }
+                          </mat-form-field>
+                        </div>
+
+                        <div>
+                          <label for="end" class="text-sm">Timer End *</label>
+                          <mat-form-field class='small-input w-1/6' appearance='outline'>
+                            <input matInput formControlName='end' required/>
+                            @if (question.controls.field_annotation.controls.timer.controls.end.errors; as errors) {
+                              <mat-error>
+                                @if (errors?.['pattern']) {
+                                  {{ ValidatorError.normalTextValidator }}
+                                }
+                                @if (errors?.['required']) {
+                                  {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+                                }
+                              </mat-error>
+                            }
+                          </mat-form-field>
+                        </div>
+                      </ng-container>
+                    </div>
+                  </fieldset>
+                }
+
+                @if (type === 'slider') {
+                  <fieldset formGroupName="range" class="p-4 rounded-sm border">
+                    <legend class="px-4">Range</legend>
+                    <div class="flex justify-between items-center gap-4">
+                      <div>
+                        <label for="select_choices_or_calculations" class="text-sm">Min *</label>
+                        <mat-form-field class='small-input w-1/3' appearance='outline'>
+                          <input matInput formControlName='min' required/>
+                          @if (question.controls.range.controls.min.errors; as errors) {
+                            <mat-error>
+                              @if (errors?.['pattern']) {
+                                {{ ValidatorError.normalTextValidator }}
+                              }
+                              @if (errors?.['required']) {
+                                {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+                              }
+                            </mat-error>
+                          }
+                        </mat-form-field>
+                      </div>
+
+                      <div>
+                        <label for="select_choices_or_calculations" class="text-sm">Max *</label>
+                        <mat-form-field class='small-input w-1/3' appearance='outline'>
+                          <input matInput formControlName='max' required/>
+                          @if (question.controls.range.controls.max.errors; as errors) {
+                            <mat-error>
+                              @if (errors?.['pattern']) {
+                                {{ ValidatorError.normalTextValidator }}
+                              }
+                              @if (errors?.['required']) {
+                                {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+                              }
+                            </mat-error>
+                          }
+                        </mat-form-field>
+                      </div>
+
+                      <div>
+                        <label for="select_choices_or_calculations" class="text-sm">Step *</label>
+                        <mat-form-field class='w-1/3' appearance='outline'>
+                          <input matInput formControlName='step' required/>
+                          @if (question.controls.range.controls.step.errors; as errors) {
+                            <mat-error>
+                              @if (errors?.['pattern']) {
+                                {{ ValidatorError.normalTextValidator }}
+                              }
+                              @if (errors?.['required']) {
+                                {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+                              }
+                            </mat-error>
+                          }
+                        </mat-form-field>
+                      </div>
+                    </div>
+                  </fieldset>
+                }
+              }
+            </div>
           </div>
-          <!--            } @else {-->
-          <!--              NOT DEFAULT-->
-          <!--            }-->
-
-
-          <!--          }-->
-        </mat-expansion-panel>
+        </div>
+      } @else {
+        Select a question to edit
       }
     </div>
   </div>
 </div>
-
-
-<!--<fieldset [formGroup]="form">-->
-<!--&lt;!&ndash;  <legend>{{legend}}</legend>&ndash;&gt;-->
-<!--  <mat-form-field>-->
-<!--    <input matInput-->
-<!--           placeholder="Address Line 1"-->
-<!--           formControlName="addressLine1" (blur)="onTouched()">-->
-<!--  </mat-form-field>-->
-<!--  <mat-form-field>-->
-<!--    <input matInput-->
-<!--           placeholder="Address Line 2"-->
-<!--           formControlName="addressLine2" (blur)="onTouched()">-->
-<!--  </mat-form-field>-->
-<!--  <mat-form-field>-->
-<!--    <input matInput-->
-<!--           placeholder="Zip Code"-->
-<!--           formControlName="zipCode" (blur)="onTouched()">-->
-<!--  </mat-form-field>-->
-<!--  <mat-form-field>-->
-<!--    <input matInput-->
-<!--           placeholder="City"-->
-<!--           formControlName="city" (blur)="onTouched()">-->
-<!--  </mat-form-field>-->
-<!--</fieldset>-->
-<!--</div>-->

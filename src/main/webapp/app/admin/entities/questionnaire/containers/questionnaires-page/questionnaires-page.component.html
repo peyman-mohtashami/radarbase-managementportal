@@ -59,7 +59,7 @@
   @if (entities$().length) {
     @for (entity of visibleEntities$(); track entity.id) {
       <rb-questionnaire-table-row [entity$]="entity" [tableFields$]="tableFields" [configFields$]="configFields"/>
-      <!--                                 [entityUpdateTrigger$]="dialogService.dialogUpdateEvent$()"-->
+<!--                                       [entityUpdateTrigger$]="dialogService.dialogUpdateEvent$()"-->
           <!--                                 [tableFields$]="tableFields"-->
           <!--                                 [gridView]="gridView"-->
           <!--                                 [extensionClass$]="extensionClass$()"-->

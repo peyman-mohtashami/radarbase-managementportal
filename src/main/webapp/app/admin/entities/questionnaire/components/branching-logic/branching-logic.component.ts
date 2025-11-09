@@ -13,7 +13,7 @@ import { Subscription } from 'rxjs';
 import { CdkDragDrop } from '@angular/cdk/drag-drop';
 import { RadarCondition } from '../../containers/questionnaire-dialog/questionnaire-dialog.component';
 import { RadarOption } from '../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component';
-import {AppQuestionnaire, RadarQuestion} from "../../models/questionnaire";
+import {AppQuestion, AppQuestionnaire, RadarQuestion} from "../../models/questionnaire";
 import {MatSlideToggle} from "@angular/material/slide-toggle";
 import {MatIcon} from "@angular/material/icon";
 import {MatButton} from "@angular/material/button";
@@ -83,9 +83,9 @@ export class BranchingLogicComponent
   // constructor(private fb: FormBuilder) {}
 
   ngOnInit() {
-    const questions = this.entity().translations['en'];
+    const questions = this.entity().questions;
     this.questionsOptions = questions.reduce(
-      (obj: any, item: RadarQuestion) => {
+      (obj: any, item: AppQuestion) => {
         obj[item.field_name] = item.select_choices_or_calculations;
         return obj;
       },

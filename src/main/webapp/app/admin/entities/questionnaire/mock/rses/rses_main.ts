@@ -6,7 +6,7 @@ import {RSES_NL} from "./rses_armt_nl";
 
 export const RSES = {
   name: 'rses',
-  translations: {
+  questions: {
     en: RSES_EN,
     de: RSES_DE,
     da: RSES_DA,

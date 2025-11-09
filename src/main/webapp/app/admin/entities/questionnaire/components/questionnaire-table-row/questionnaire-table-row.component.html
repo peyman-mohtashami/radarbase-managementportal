@@ -11,50 +11,54 @@
         @switch (tableElement.name) {
               @case ('name') {
                 <p class="font-bold">{{ entity$()['name'] || '-' }}</p>
-                @if ((entity$()._languages?.length ?? 0) > 1) {
-                  <div class="flex items-center flex-wrap">
-                    <span class="text-xs font-bold text-neutral-400 uppercase">Translations</span>
-                    @for (l of entity$()._languages; track l) {
-                      @if (l !== 'en') {
-                        <span>
-                      <button mat-icon-button class="tiny uppercase"
-                              (click)='$event.stopPropagation()'
-                              [class]="'en' !== l ? 'text-secondary! dark:text-secondary-dark!' : 'text-primary! dark:text-primary-dark!'"
-                              [matMenuTriggerFor]="menu">
-<!--                        <span class="text-sm font-bold">{{l.key}}</span>-->
-                        <span class="h-full flex items-center justify-center"><span class="text-sm font-bold">{{l}}</span></span>
-                      </button>
-                      <mat-menu #menu="matMenu">
-                        <button mat-menu-item (click)='onTranslationAction(DialogMode.EDIT, entity$(), l)'>
-                          <span class="flex items-center gap-2">
-                            <span class="text-xl! material-symbols-outlined font-bold! text-primary">edit</span>
-                            <span class="text-base">{{ 'ADMIN.questionnaire.edit' | translate }}</span>
-                          </span>
-                          <!--                          <span class="text-xl! material-symbols-outlined text-primary">edit</span>-->
-                          <!--                          <span class="text-lg">{{ 'ADMIN.questionnaire.edit' | translate }}</span>-->
-                        </button>
-                        <button mat-menu-item (click)='onTranslationAction(DialogMode.DELETE, entity$(), l)'>
-                          <span class="flex items-center gap-2">
-                            <span class="text-xl! text-red-500 material-symbols-outlined font-bold!">delete</span>
-                            <span class="text-base">{{ 'ADMIN.questionnaire.delete' | translate }}</span>
-                          </span>
+<!--                @if ((entity$()._languages?.length ?? 0) > 1) {-->
+                <div class="flex items-center flex-wrap gap-2">
+                  <span class="text-xs font-bold text-neutral-400 uppercase">Translations</span>
+                  @for (l of entity$()._languages; track l) {
+                    <span>
+<!--                  <div class="flex items-center flex-wrap">-->
+<!--                    <span class="text-xs font-bold text-neutral-400 uppercase">Translations</span>-->
+<!--                    @for (l of entity$()._languages; track l) {-->
+<!--                      @if (l !== 'en') {-->
+<!--                        <span>-->
+<!--                      <button mat-icon-button class="tiny uppercase"-->
+<!--                              (click)='$event.stopPropagation()'-->
+<!--                              [class]="'en' !== l ? 'text-secondary! dark:text-secondary-dark!' : 'text-primary! dark:text-primary-dark!'"-->
+<!--                              [matMenuTriggerFor]="menu">-->
+<!--&lt;!&ndash;                        <span class="text-sm font-bold">{{l.key}}</span>&ndash;&gt;-->
+                        <span class="h-full flex items-center justify-center uppercase"><span class="text-sm font-bold">{{l.id}}</span></span>
+<!--                      </button>-->
+<!--                      <mat-menu #menu="matMenu">-->
+<!--                        <button mat-menu-item (click)='onTranslationAction(DialogMode.EDIT, entity$(), l)'>-->
+<!--                          <span class="flex items-center gap-2">-->
+<!--                            <span class="text-xl! material-symbols-outlined font-bold! text-primary">edit</span>-->
+<!--                            <span class="text-base">{{ 'ADMIN.questionnaire.edit' | translate }}</span>-->
+<!--                          </span>-->
+<!--                          &lt;!&ndash;                          <span class="text-xl! material-symbols-outlined text-primary">edit</span>&ndash;&gt;-->
+<!--                          &lt;!&ndash;                          <span class="text-lg">{{ 'ADMIN.questionnaire.edit' | translate }}</span>&ndash;&gt;-->
+<!--                        </button>-->
+<!--                        <button mat-menu-item (click)='onTranslationAction(DialogMode.DELETE, entity$(), l)'>-->
+<!--                          <span class="flex items-center gap-2">-->
+<!--                            <span class="text-xl! text-red-500 material-symbols-outlined font-bold!">delete</span>-->
+<!--                            <span class="text-base">{{ 'ADMIN.questionnaire.delete' | translate }}</span>-->
+<!--                          </span>-->
 
-                          <!--                          <span class="text-xl! material-symbols-outlined text-red-500">delete</span>-->
-                          <!--                          <span class="text-sm">{{ 'ADMIN.questionnaire.delete' | translate }}</span>-->
-                        </button>
-                      </mat-menu>
+<!--                          &lt;!&ndash;                          <span class="text-xl! material-symbols-outlined text-red-500">delete</span>&ndash;&gt;-->
+<!--                          &lt;!&ndash;                          <span class="text-sm">{{ 'ADMIN.questionnaire.delete' | translate }}</span>&ndash;&gt;-->
+<!--                        </button>-->
+<!--                      </mat-menu>-->
                     </span>
-                      }
+<!--                      }-->
                     }
-                    <button mat-icon-button class="tiny" (click)='onTranslationAction(DialogMode.EDIT, entity$(), "new")'>
-                      <span class="material-symbols-outlined text-xl! text-primary">add</span>
+<!--                    <button mat-icon-button class="tiny" (click)='onTranslationAction(DialogMode.EDIT, entity$(), "new")'>-->
+<!--                      <span class="material-symbols-outlined text-xl! text-primary">add</span>-->
 
-                      <!--                    <span class="text-lg text-primary-color-500 material-symbols-outlined">add</span>-->
-                    </button>
+<!--                      &lt;!&ndash;                    <span class="text-lg text-primary-color-500 material-symbols-outlined">add</span>&ndash;&gt;-->
+<!--                    </button>-->
                   </div>
-                } @else {
-                  <span class="text-xs font-bold text-neutral-400 uppercase">No translations - Only English</span>
-                }
+<!--                } @else {-->
+<!--                  <span class="text-xs font-bold text-neutral-400 uppercase">No translations - Only English</span>-->
+<!--                }-->
                 <!--            <div class="w-96">-->
 <!--                <div class="flex items-center flex-wrap">-->
 <!--                  <span class="text-xs font-bold text-neutral-400 uppercase">Translations</span>-->
@@ -129,7 +133,7 @@
 <!--                </div>-->
               }
               @case ('questionCount') {
-                {{ entity$().translations['en']?.length || '-' }}
+                {{ entity$().questions?.length || '-' }}
               }
               @case ('actions') {
                 <button mat-icon-button

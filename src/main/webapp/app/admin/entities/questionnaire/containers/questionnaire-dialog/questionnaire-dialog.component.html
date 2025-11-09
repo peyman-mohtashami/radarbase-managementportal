@@ -10,40 +10,50 @@
   }
 
   @if (dialogData.mode === DialogMode.ADD || dialogData.mode === DialogMode.EDIT) {
-    <form [formGroup]='form' novalidate>
+    <form [formGroup]='form' novalidate class="grid grid-cols-2 gap-4">
+<!--      <div class="">-->
+<!--      <div class="flex justify-between items-start gap-4">-->
+          <div class="">
+            <label for="name" class="text-sm">{{ 'ADMIN.questionnaire.name.label' | translate }} *</label>
+            <mat-form-field class='small-input w-1/2' appearance='outline'>
+              <input matInput formControlName='name' required/>
+            </mat-form-field>
+          </div>
 
-      <div class="flex justify-between items-start gap-4">
-        <div class="w-1/2">
-          <label for="name" class="text-sm">{{ 'ADMIN.questionnaire.name.label' | translate }} *</label>
-          <mat-form-field class='small-input w-1/2' [appearance]='dialogData.language !== "en" ? "fill": "outline"'>
-            <input matInput formControlName='name' required/>
-          </mat-form-field>
-        </div>
+          <div class="">
+            <label for="language" class="text-sm">Languages *</label>
+            <rb-mat-select-autocomplete formControlName="languages" [options]="ISO_LANGUAGES" [label]="'Languages *'"
+                                        [required]="true"
+                                        [multiple]="true"
+                                        [notRemovable]="DEFAULT_LANG"
+            />
 
-        <div class="w-1/2">
-          <label for="language" class="text-sm">Language *</label>
-          <mat-form-field class='small-input w-1/2' [appearance]='dialogData.language === "en" ? "fill": "outline"'
-                          appearance='outline'>
-<!--            <mat-select formControlName='language' required>-->
-<!--              @for (language of ISO_LANGUAGES; track language.id) {-->
-<!--                 <mat-option [value]="language.id">{{language._name}}</mat-option>-->
-<!--               }-->
-<!--            </mat-select>-->
-            <input matInput formControlName='language' required/>
-<!--            <rb-mat-select-autocomplete class="small-input w-1/4" [required]="true"-->
-<!--                                        formControlName='language'-->
-<!--                                        [legend]='"Languages"'-->
-<!--                                        [options]='ISO_LANGUAGES'-->
-<!--                                        [label]='"Languages"'-->
-<!--                                        [multiple]="false"/>-->
-            <!--          <mat-select formControlName='language' required>-->
-            <!--            <mat-option *ngFor="let language of LANGUAGES" [value]="language.code">{{language.name}}</mat-option>-->
-            <!--          </mat-select>-->
-            <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>
-          </mat-form-field>
-        </div>
-      </div>
-      <rb-question [entity]="dialogData.entity" [language]="dialogData.language" formControlName="questions" />
+<!--            -->
+<!--            <mat-form-field class='small-input w-1/2' [appearance]='dialogData.language === "en" ? "fill": "outline"'-->
+<!--                            appearance='outline'>-->
+<!--              &lt;!&ndash;            <mat-select formControlName='language' required>&ndash;&gt;-->
+<!--              &lt;!&ndash;              @for (language of ISO_LANGUAGES; track language.id) {&ndash;&gt;-->
+<!--              &lt;!&ndash;                 <mat-option [value]="language.id">{{language._name}}</mat-option>&ndash;&gt;-->
+<!--              &lt;!&ndash;               }&ndash;&gt;-->
+<!--              &lt;!&ndash;            </mat-select>&ndash;&gt;-->
+<!--              <input matInput formControlName='language' required/>-->
+<!--              &lt;!&ndash;            <rb-mat-select-autocomplete class="small-input w-1/4" [required]="true"&ndash;&gt;-->
+<!--              &lt;!&ndash;                                        formControlName='language'&ndash;&gt;-->
+<!--              &lt;!&ndash;                                        [legend]='"Languages"'&ndash;&gt;-->
+<!--              &lt;!&ndash;                                        [options]='ISO_LANGUAGES'&ndash;&gt;-->
+<!--              &lt;!&ndash;                                        [label]='"Languages"'&ndash;&gt;-->
+<!--              &lt;!&ndash;                                        [multiple]="false"/>&ndash;&gt;-->
+<!--              &lt;!&ndash;          <mat-select formControlName='language' required>&ndash;&gt;-->
+<!--              &lt;!&ndash;            <mat-option *ngFor="let language of LANGUAGES" [value]="language.code">{{language.name}}</mat-option>&ndash;&gt;-->
+<!--              &lt;!&ndash;          </mat-select>&ndash;&gt;-->
+<!--              <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
+<!--            </mat-form-field>-->
+          </div>
+<!--        </div>-->
+<!--      <div></div>-->
+
+      <rb-question class="col-span-2" [entity]="dialogData.entity" [languages]="form.controls.languages.value" formControlName="questions"/>
+<!--      </div>-->
     </form>
   }
 </mat-dialog-content>

@@ -8,7 +8,7 @@ import {RadarQuestionnaire} from "../../models/questionnaire";
 
 export const PHQ8: RadarQuestionnaire = {
   name: 'phq8',
-  translations: {
+  questions: {
     en: PHQ8_ARMT_EN,
     de: PHQ8_ARMT_DE,
     da: PHQ8_ARMT_DA,

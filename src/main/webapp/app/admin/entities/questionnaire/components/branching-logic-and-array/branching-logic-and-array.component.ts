@@ -21,7 +21,7 @@ import {MatLabel, MatSelect} from "@angular/material/select";
 import {MatOption} from "@angular/material/core";
 import {MatIcon} from "@angular/material/icon";
 import {MatButton} from "@angular/material/button";
-import {AppQuestionnaire, RadarQuestion} from "../../models/questionnaire";
+import {AppQuestion, AppQuestionnaire, RadarQuestion} from "../../models/questionnaire";
 import {JsonPipe} from "@angular/common";
 
 @Component({
@@ -98,9 +98,9 @@ export class BranchingLogicAndArrayComponent
   // constructor(private fb: FormBuilder) {}
 
   ngOnInit() {
-    const questions = this.entity().translations['en'];
+    const questions = this.entity().questions;
     this.questionsOptions = questions.reduce(
-      (obj: any, item: RadarQuestion) => {
+      (obj: any, item: AppQuestion) => {
         obj[item.field_name] = item.select_choices_or_calculations;
         return obj;
       },
