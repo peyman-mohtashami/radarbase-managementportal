@@ -17,13 +17,13 @@ import {RuntimeConfigTranslateLoader} from "./locale/runtime-config-translate.lo
 
 
 function configInitializerFn(configService: ConfigService, themeService: ThemeService, localeService: localeService) {
-  console.log('Class: configInitializerFn, Function: configInitializerFn, Line 20 ' , );
+  console.log('!!!Class: configInitializerFn, Function: configInitializerFn, Line 20 ' , );
   return async () => {
-    console.log('Class: configInitializerFn, Function: , Line 22 ' , );
+    console.log('!!!Class: configInitializerFn, Function: , Line 22 ' , );
     await firstValueFrom(configService.init());
-    console.log('Class: configInitializerFn, Function: , Line 24 ' , );
+    console.log('!!!Class: configInitializerFn, Function: , Line 24 ' , );
     await firstValueFrom(themeService.init());
-    console.log('Class: configInitializerFn, Function: , Line 26 ' , );
+    console.log('!!!Class: configInitializerFn, Function: , Line 26 ' , );
     return localeService.init().pipe(map(() => true));
   };
 }
@@ -56,7 +56,7 @@ export function provideCore() {
     { provide: TranslateLoader, useClass: RuntimeConfigTranslateLoader },
 
     provideAppInitializer(() => {
-      console.log('Class: provideCore, Function: , Line 55 ' , );
+      console.log('!!!Class: provideCore, Function: , Line 55 ' , );
       const initializerFn = configInitializerFn(
         inject(ConfigService),
         inject(ThemeService),

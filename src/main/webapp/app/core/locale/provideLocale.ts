@@ -18,14 +18,14 @@ import { enGB } from 'date-fns/locale';
 import {provideTranslateService} from "@ngx-translate/core";
 import {provideTranslateHttpLoader} from "@ngx-translate/http-loader";
 
-const I18N_PREFIX = (typeof document !== 'undefined'
-  ? new URL('assets/i18n/', (document as any).baseURI).href
-  : 'assets/i18n/');
-
-const localeInitializerFn = (localeService: localeService) => {
-  console.log('Class: , Function: localeInitializerFn, Line 26 ' , );
-  return () => localeService.init().pipe(map(() => true));
-};
+// const I18N_PREFIX = (typeof document !== 'undefined'
+//   ? new URL('assets/i18n/', (document as any).baseURI).href
+//   : 'assets/i18n/');
+//
+// const localeInitializerFn = (localeService: localeService) => {
+//   console.log('Class: , Function: localeInitializerFn, Line 26 ' , );
+//   return () => localeService.init().pipe(map(() => true));
+// };
 
 export function provideLocale(): EnvironmentProviders {
   return makeEnvironmentProviders([

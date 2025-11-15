@@ -30,7 +30,6 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideBrowserGlobalErrorListeners(),
     provideZonelessChangeDetection(),
-    // provideAnimations(),
     provideHttpClient(
       // DI-based interceptors must be explicitly enabled.
       withInterceptorsFromDi(),
@@ -56,8 +55,7 @@ export const appConfig: ApplicationConfig = {
       }
     }),
     provideEffects([]),
-    provideEntityData({
-    }),
+    provideEntityData({}),
     importProvidersFrom(
       //     StoreDevtoolsModule.instrument({ maxAge: 25, logOnly: environment.production , connectInZone: true}),
       LoggerModule.forRoot({
@@ -66,8 +64,7 @@ export const appConfig: ApplicationConfig = {
         // serverLogLevel: NgxLoggerLevel.ERROR
       }),
     ),
-    provideMonacoEditor({ baseUrl: '/assets/monaco/min/vs' }),
-    // provideMonacoEditor(),
+    provideMonacoEditor({ baseUrl: '/assets/monaco/min/vs' }), //TODO only for protocol questionnaire builder
     provideCore(),
     provideRouter(routes)
   ]
