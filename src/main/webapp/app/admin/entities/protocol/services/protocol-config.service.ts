@@ -13,8 +13,8 @@ export const TableElements: TableElement[] = [
   { name: 'name', tableClass: "block", extensionClass: "hidden", sortable: true },
   { name: 'questionnaire', width: "w-64", tableClass: "hidden md:block", extensionClass: "block md:hidden", sortable: true },
   { name: 'repeatProtocol', width:"w-64", tableClass: "hidden xl:block", extensionClass: "block xl:hidden" },
-  { name: 'completionWindow', width:"w-64", tableClass: "hidden xl:block", extensionClass: "block xl:hidden" },
-  // { name: 'completionWindow', tableClass: "hidden", extensionClass: "block" },
+  // { name: 'completionWindow', width:"w-64", tableClass: "hidden xl:block", extensionClass: "block xl:hidden" },
+  { name: 'completionWindow', tableClass: "hidden", extensionClass: "block" },
   // { name: 'createdBy', tableClass: "hidden", extensionClass: "block" },
   // { name: 'modifiedBy', tableClass: "hidden", extensionClass: "block" },
   // { name: 'createdAt', tableClass: "hidden", extensionClass: "block" },
@@ -35,7 +35,7 @@ export class ProtocolConfigService {
 
   private readonly config$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => c.entities?.[ENTITY_NAME.protocol]?.['fields'])
+      map((c: ConfigState | undefined) => c?.entities?.[ENTITY_NAME.protocol]?.['fields'])
     ), { initialValue: {} });
 
   getFormFields(): Record<string, boolean> {

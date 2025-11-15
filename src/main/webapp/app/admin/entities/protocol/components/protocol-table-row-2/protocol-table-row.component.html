@@ -1,5 +1,5 @@
 <mat-card class="rb-table-row" [class]="
-    (updated$() ? 'bg-primary/5! dark:bg-primary-dark/5! ' : '') +
+    (updated$() ? 'bg-orange-200! ' : '') +
     (expanded$() ? 'mb-2' : '')
   ">
   <div class="rb-table-main-row">
@@ -9,75 +9,27 @@
            [class.shrink-0]="!!tableElement.width">
         @switch (tableElement.name) {
           @case ('name') {
-            <p class="font-bold">{{ entity$()['name'] || '-' }}</p>
-            <!--                            <div class="w-96">-->
-<!--            @if ((entity$()._languages?.length ?? 0) > 1) {-->
-              <div class="flex items-center flex-wrap gap-2">
-                <span class="text-xs font-bold text-neutral-400 uppercase">Translations</span>
-                @for (l of entity$()._languages; track l) {
-<!--                  @if (l !== 'en') {-->
-                    <span class="">
-<!--                      <button mat-icon-button class="tiny uppercase"-->
-<!--                              (click)='$event.stopPropagation()'-->
-<!--                              [class]="'en' !== l ? 'text-secondary! dark:text-secondary-dark!' : 'text-primary! dark:text-primary-dark!'"-->
-<!--                              [matMenuTriggerFor]="menu">-->
-<!--                        <span class="text-sm font-bold">{{l.key}}</span>-->
-                        <span class="h-full flex items-center justify-center uppercase"><span class="text-sm font-bold">{{ l.id }}</span></span>
-<!--                      </button>-->
-<!--                      <mat-menu #menu="matMenu">-->
-<!--                        <button mat-menu-item (click)='onTranslationAction(DialogMode.EDIT, entity$(), l)'>-->
-<!--                          <span class="flex items-center gap-2">-->
-<!--                            <span class="text-xl! material-symbols-outlined font-bold! text-primary">edit</span>-->
-<!--                            <span class="text-base">{{ 'ADMIN.questionnaire.edit' | translate }}</span>-->
-<!--                          </span>-->
-<!--                          &lt;!&ndash;                          <span class="text-xl! material-symbols-outlined text-primary">edit</span>&ndash;&gt;-->
-<!--                          &lt;!&ndash;                          <span class="text-lg">{{ 'ADMIN.questionnaire.edit' | translate }}</span>&ndash;&gt;-->
-<!--                        </button>-->
-<!--                        <button mat-menu-item (click)='onTranslationAction(DialogMode.DELETE, entity$(), l)'>-->
-<!--                          <span class="flex items-center gap-2">-->
-<!--                            <span class="text-xl! text-red-500 material-symbols-outlined font-bold!">delete</span>-->
-<!--                            <span class="text-base">{{ 'ADMIN.questionnaire.delete' | translate }}</span>-->
-<!--                          </span>-->
-
-<!--                          &lt;!&ndash;                          <span class="text-xl! material-symbols-outlined text-red-500">delete</span>&ndash;&gt;-->
-<!--                          &lt;!&ndash;                          <span class="text-sm">{{ 'ADMIN.questionnaire.delete' | translate }}</span>&ndash;&gt;-->
-<!--                        </button>-->
-<!--                      </mat-menu>-->
-                    </span>
-<!--                  }-->
-                }
-<!--                <button mat-icon-button class="tiny" (click)='onTranslationAction(DialogMode.EDIT, entity$(), "new")'>-->
-<!--                  <span class="material-symbols-outlined text-xl! text-primary">add</span>-->
-
-<!--                  &lt;!&ndash;                    <span class="text-lg text-primary-color-500 material-symbols-outlined">add</span>&ndash;&gt;-->
-<!--                </button>-->
-              </div>
-<!--            } @else {-->
-<!--              <span class="text-xs font-bold text-neutral-400 uppercase">No translations - Only English</span>-->
-<!--            }-->
+            <p class="font-bold text-primary">{{ entity$().name || '-' }}</p>
+            <div class="flex items-center flex-wrap gap-2">
+              <span class="text-xs font-bold text-neutral-400 uppercase">Translations</span>
+              @for (l of entity$().languages; track l) {
+                <span class="h-full flex items-center justify-center uppercase"><span class="text-sm font-bold">{{ l.id }}</span></span>
+              }
+            </div>
           }
           @case ('questionnaire') {
             {{ entity$().questionnaire.name }}
           }
           @case ('repeatProtocol') {
             @if (entity$().protocol.repeatProtocol; as repeatProtocol) {
-              <!--                  @if (entity$()['customProtocol']['repeatProtocol']['enabled']) {-->
               <div>
-                Every {{ repeatProtocol["amount"] }} {{ repeatProtocol["unit"] }}(s) at specific times
+                Every <span class="font-bold">{{ repeatProtocol.amount }} {{ repeatProtocol.unit }}(s)</span> at specific times
               </div>
-            } @else {
+            }
+            @if (entity$().protocol.completionWindow; as completionWindow) {
               <div>
-                Once at specific times
+                Available: <span class="font-bold">{{ completionWindow.amount }} {{ completionWindow.unit }}(s)</span>
               </div>
-              <!--                  }-->
-              @if (entity$().protocol.completionWindow; as completionWindow) {
-                <div>
-                  {{ completionWindow['amount'] }} {{ completionWindow['unit'] }}(s)
-                </div>
-              } @else {
-                No Expiration
-              }
-              <!--              <div>Expires after {{completionWindow['amount']}} {{completionWindow['unit']}}(s)</div>-->
             }
           }
           @case ('completionWindow') {
@@ -86,9 +38,6 @@
             } @else {
               -
             }
-          }
-          @case ('questionCount') {
-            <!--&lt;!&ndash;                {{ entity()["translations"]["en"]["questions"]?.length || '-' }}&ndash;&gt;-->
           }
           @case ('actions') {
             <button mat-icon-button
@@ -123,9 +72,4 @@
                            [tableFields$]="tableFields$()"/>
     </div>
   }
-  <!--    <div class="rb-table-extension-row" [@detailExpand]="expanded ? 'expanded' : 'collapsed'">-->
-  <!--      <rb-protocol-details [entity]='entity()' [type]="DetailType.TABLE" />-->
-
-  <!--      &lt;!&ndash;      <rb-organization-details [entity]="entity()" [config]="configFields" [type]="DetailType.TABLE"/>&ndash;&gt;-->
-  <!--    </div>-->
 </mat-card>

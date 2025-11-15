@@ -32,7 +32,7 @@ export class ActionsComponent {
     this.router.navigate([], {
       relativeTo: this.route,
       queryParamsHandling: 'preserve',
-      fragment: `/${mode}/protocol/${this.entity$().id}`
+      fragment: `/${mode}/protocol/${this.entity$()._name}`
     }).then()
   }
 }

@@ -28,6 +28,14 @@ import {ProtocolConfigService} from "../../services/protocol-config.service";
 import {ProtocolDialogService} from "../../services/protocol-dialog.service";
 import {AppProtocol} from "../../models/protocol";
 import {ProtocolTableRowComponent} from "../../components/protocol-table-row-2/protocol-table-row.component";
+// import {ConfigService} from "../../../config/services/config.service";
+// import {ConfigConfigService} from "../../../config/services/config-config.service";
+// import {ConfigDialogService} from "../../../config/services/config-dialog.service";
+// import {AppConfig} from "../../../config/models/config";
+// import {AppClient} from "../../../client/models/client";
+import {AppProject} from "../../../project/models/project";
+import {AppSubject} from "../../../subject/models/subject";
+import {MatButton} from "@angular/material/button";
 
 @Component({
   selector: 'rb-protocols-page',
@@ -42,12 +50,16 @@ import {ProtocolTableRowComponent} from "../../components/protocol-table-row-2/p
     MatPaginator,
     MatCheckbox,
     ProtocolTableRowComponent,
+    MatButton,
   ]
 })
 export class ProtocolsPageComponent implements OnInit, OnDestroy {
+  protected readonly DEFAULT_PAGE_SIZE = 20;
+  protected readonly PAGE_SIZE_OPTIONS = [5, 10, 20, 50, 100];
+  protected readonly MIN_ENTITIES_FOR_FILTERS = 0;
+  protected readonly MIN_ENTITIES_FOR_PAGINATION = 0;
   protected readonly ENTITY_NAME = ENTITY_NAME;
   protected readonly ROLES = ROLES;
-  protected readonly GRID_VIEW_ENABLED = true;
 
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
@@ -55,13 +67,20 @@ export class ProtocolsPageComponent implements OnInit, OnDestroy {
   private configService = inject(ProtocolConfigService);
   public dialogService = inject(ProtocolDialogService);
 
+  clientId = 'armt-protocol'
+
   tableFields = this.configService.getTableFields();
   tableFilters = this.configService.getTableFilters();
   configFields = this.configService.getFormFields();
 
+  // entities: AppConfig = this.activatedRoute.snapshot.data['entities'];
   entities$ = signal<AppProtocol[]>(this.activatedRoute.snapshot.data['entities']);
   processedEntities$ = signal<AppProtocol[]>(this.activatedRoute.snapshot.data['entities']);
   visibleEntities$ = signal<AppProtocol[]>([]);
+
+  // currentClient: AppClient = this.activatedRoute.parent?.parent?.snapshot?.data['entity'];
+  currentProject: AppProject | undefined = undefined; //this.activatedRoute.parent?.parent?.parent?.parent?.parent?.snapshot?.data['entity'];
+  currentSubject: AppSubject | undefined = undefined; //this.activatedRoute.parent?.parent?.parent?.parent?.parent?.snapshot?.data['entity'];
 
   page$: WritableSignal<PageEvent>;
   sort$: WritableSignal<RbSort>;
@@ -72,18 +91,18 @@ export class ProtocolsPageComponent implements OnInit, OnDestroy {
   filterEnabled = false;
   isFilterOpened = true;
   selection = new SelectionModel<any>(true, []);
-  gridView = true;
 
   private _destroy$: Subject<void> = new Subject<void>();
 
   constructor() {
     const { pageSize, pageIndex, sortField, sortOrder } = this.activatedRoute.snapshot.queryParams;
+    console.log('Class: ConfigsPageComponent, Function: constructor, Line 111 ' , );
     this.page$ = signal({
       pageIndex: pageIndex ?? 0,
-      pageSize: pageSize ?? DEFAULT_PAGE_SIZE,
+      pageSize: pageSize ?? this.DEFAULT_PAGE_SIZE,
       length: 0,
     });
-    this.sort$ = signal({sortField: sortField ?? 'id', sortOrder: sortOrder ?? 'desc'});
+    this.sort$ = signal({sortField: sortField ?? 'name', sortOrder: sortOrder ?? 'asc'});
     this.filter$ = signal<FilterEvent>(
       this.tableFilters.reduce((map: { [key: string]: string | undefined }, filterItem) => {
         map[filterItem.name] = this.activatedRoute.snapshot.queryParams[filterItem.name];
@@ -97,8 +116,59 @@ export class ProtocolsPageComponent implements OnInit, OnDestroy {
   }
 
   ngOnInit() {
-    this.dialogService.dialogUpdateEvent$.set(undefined);
-    this.applyFilter();
+    this.currentProject = this.activatedRoute.parent?.parent?.parent?.parent?.parent?.snapshot.data['entity'];
+    // this.currentSubject: AppSubject | undefined = undefined;
+    if (this.activatedRoute.parent?.parent?.parent?.parent?.parent?.parent?.snapshot.routeConfig?.path === 'subjects') {
+      this.currentSubject = this.activatedRoute.parent?.parent?.parent?.parent?.parent?.snapshot.data['entity'];
+      this.currentProject = this.activatedRoute.parent?.parent?.parent?.parent?.parent?.parent?.parent?.snapshot.data['entity'];
+    }
+
+    this.activatedRoute.data.subscribe(data => {
+      this.entities$.set(data['entities']);
+      this.processedEntities$.set(data['entities']);
+      this.dialogService.dialogUpdateEvent$.set(undefined);
+      this.applyFilter();
+    })
+
+    console.log('Class: ConfigsPageComponent, Function: ngOnInit, Line 126 this.entities$()' , this.entities$());
+    //=======
+    // console.log('Class: ConfigsPageComponent, Function: ngOnInit, Line 152 this.clientId, this.projectName' , this.clientId, this.projectName);
+    // this.init();
+    // this.createExport();
+    // // this.form = this.fb.group({
+    // //   category: ['general'],
+    // // });
+    // if (this.clientId === 'pRMT' || this.clientId === 'aRMT') {
+    //   this.form = new FormGroup({
+    //     category: new FormControl('general')
+    //   })
+    // }
+    // this.form?.valueChanges.subscribe((value) => {
+    //   console.log('Class: ConfigsPageComponent, Function: , Line 164 value' , value);
+    //   this.queryParams = {'pageIndex': 0, 'pageSize': 20, 'category': value.category ?? 'general'};
+    //   // const queryParams = new HttpParams()
+    //   //   // .append('pageIndex', 0).append('pageSize', 20)
+    //   //   .appendAll({'pageIndex': 0, 'pageSize': 20, 'category': value.category ?? 'general'})
+    //   this.router.navigate([], {queryParams: this.queryParams, relativeTo: this.activatedRoute}).then();
+    //   this.page = {pageIndex: 0, pageSize: 20, length: 0};
+    //   if(value){
+    //     this.entityService
+    //       .getWithQuery(this.queryParams)
+    //       .subscribe((entities) => {
+    //         // console.log("***() ent", entities)
+    //         this.entities = entities;
+    //         this.filteredAndSortedEntities = this.entities;
+    //         this.applyFilter();
+    //         this.applySort();
+    //         this.applyPage();
+    //         this.createExport();
+    //         // this.entitiesToShow = entities
+    //       });
+    //   }
+    // });
+    //=======
+    // this.dialogService.dialogUpdateEvent$.set(undefined);
+    // this.applyFilter();
     this.handleDialogUrlFragment();
   }
 
@@ -160,45 +230,78 @@ export class ProtocolsPageComponent implements OnInit, OnDestroy {
   private initializeDialogEffect() {
     effect(() => {
       const updated = this.dialogService.dialogUpdateEvent$();
+      console.log('Class: ConfigsPageComponent, Function: , Line 219 ' , updated);
       if (updated) untracked(() => this.handleDialogUpdate(updated));
     });
   }
 
-  private handleDialogUpdate(updated: { mode: DialogMode, entity?: AppProtocol }) {
-    switch (updated.mode) {
-      case DialogMode.ADD:
-        this.addEntityToView(updated?.entity);
-        break;
-      case DialogMode.EDIT:
-        this.updateEntityInView(updated?.entity);
-        break;
-      case DialogMode.DELETE:
-        this.refreshEntities();
-        break;
+  private handleDialogUpdate(updated: { mode: DialogMode | string, entity?: AppProtocol }) {
+    console.log('Class: ConfigsPageComponent, Function: handleDialogUpdate, Line 224 updated', updated);
+    const {mode, entity} = updated;
+    if (entity) {
+      switch (mode) {
+        case DialogMode.ADD:
+          this.isChanged = true;
+          this.addEntityToView(entity);
+          break;
+        case DialogMode.EDIT:
+          this.isChanged = true;
+          this.updateEntityInView(entity);
+          break;
+        case DialogMode.DELETE:
+          this.isChanged = true;
+          this.removeEntityFromView(entity);
+          break;
+      }
+    } else {
+      switch(mode) {
+        case "discarded":
+          this.isChanged = false;
+          this.refreshEntities();
+          break;
+        case "published":
+          this.isChanged = false;
+          this.refreshEntities();
+          break;
+      }
     }
     this.removeFragmentUrl();
     this.loading$.set(false);
     this.selection.clear();
   }
 
-  private addEntityToView(entity?: AppProtocol) {
-    if (entity) {
-      const entities = untracked(this.entities$);
-      this.entities$.set([entity, ...entities]);
-      this.applyFilter();
-    }
+  private addEntityToView(entity: AppProtocol) {
+    // if (entity) {
+    const entities = untracked(this.entities$);
+    // const updatedEntities = untracked(this.updatedEntities$);
+    // this.updatedEntities$.set([entity, ...updatedEntities]);
+    this.entities$.set([entity, ...entities]);
+    this.applyFilter();
+    // }
   }
 
-  private updateEntityInView(entity?: AppProtocol) {
+  private updateEntityInView(entity: AppProtocol) {
+    // if (entity) {
+    // const updatedEntities = untracked(this.updatedEntities$);
+
+    const updatedEntities = untracked(this.entities$).map(e => e.name === entity.name ? entity : e);
+    this.entities$.set(updatedEntities);
+    this.applyFilter();
+    // }
+  }
+
+  private removeEntityFromView(entity?: AppProtocol) {
     if (entity) {
-      const updatedEntities = untracked(this.entities$).map(e => e.id === entity.id ? entity : e);
+      const entities = untracked(this.entities$);
+      const updatedEntities = entities.filter(e => e.name !== entity.name);
+      // this.entities$.set([entity, ...entities]);
       this.entities$.set(updatedEntities);
       this.applyFilter();
     }
   }
 
   private refreshEntities() {
-    this.entityService.getAll().subscribe({
+    this.entityService.getAll(this.clientId, this.currentProject?.projectName).subscribe({
       next: (entities) => {
         this.entities$.set(entities);
         this.applyFilter();
@@ -215,21 +318,25 @@ export class ProtocolsPageComponent implements OnInit, OnDestroy {
   }
 
   private processUrlFragment(fragment: string) {
-    const [_, action, entityType, entityId, language] = fragment.split('/');
+    const [_, action, entityType, entityId] = fragment.split('/');
     if (entityType === 'protocol') {
-      const entity = this.visibleEntities$().find(e => e.id == entityId);
+      const entity = this.visibleEntities$().find(e => e.name == entityId);
       switch (action) {
         case 'add':
           this.dialogService.openDialog(DialogMode.ADD, undefined, this.entities$());
           break;
         case 'edit':
-          if (entity) this.dialogService.openDialog(DialogMode.EDIT, entity, this.entities$(), language);
+          if (entity) this.dialogService.openDialog(DialogMode.EDIT, entity, this.entities$());
           break;
         case 'delete':
-          if (entity) this.dialogService.openDialog(DialogMode.DELETE, entity, this.entities$(), language);
+          if (entity) this.dialogService.openDialog(DialogMode.DELETE, entity, this.entities$());
           break;
       }
     }
+  }
+
+  onPublishDialogAction(mode: "discard" | "publish") {
+    return this.dialogService.openPublishDialog(mode, this.entities$(), this.clientId, this.currentProject?.projectName, this.currentSubject?.login);
   }
 
   removeFragmentUrl() {
@@ -304,6 +411,7 @@ export class ProtocolsPageComponent implements OnInit, OnDestroy {
 
     Object.entries(this.filter$()).forEach(([key, value]) => {
       if (!value) return;
+
       filteredEntities = filteredEntities.filter((entity) =>
         entity[key]?.toString()?.toLowerCase()?.includes(value.toLowerCase())
       );
@@ -331,7 +439,138 @@ export class ProtocolsPageComponent implements OnInit, OnDestroy {
       : `${this.isAllSelected() ? 'deselect' : 'select'} all`;
   }
 
-  protected readonly MIN_ENTITIES_FOR_FILTERS = MIN_ENTITIES_FOR_FILTERS;
-  protected readonly MIN_ENTITIES_FOR_PAGINATION = MIN_ENTITIES_FOR_PAGINATION;
-  protected readonly PAGE_SIZE_OPTIONS = PAGE_SIZE_OPTIONS;
+  isChanged = false;
+
+
+  triggerUpdate($event: string) {
+    console.log('Class: ConfigsPageComponent, Function: triggerUpdate, Line 534 $event' , $event);
+    if ($event === 'discard') {
+      this.dialogService.dialogUpdateEvent$.set({mode: 'discard', entity: undefined})
+    }
+
+  }
+
+  // override add(entity: AppConfig): Observable<AppConfig> {
+  //   const e = { ...entity, id: entity.name, changed: true };
+  //   this.entities.push(e);
+  //   this.entitiesChanged();
+  //   this.updated = e['id'];
+  //   setTimeout(() => {
+  //     this.updated = undefined;
+  //   }, 1000);
+  //   // this.entitiesToShow.push(e);
+  //   this.checkIfChangeHappened(true);
+  //   return of(e);
+  // }
+  //
+  // override delete(entity: AppConfig): Observable<string | number> {
+  //   this.entities = this.entities.filter((e) => e.name !== entity.name);
+  //   this.entitiesChanged();
+  //   this.checkIfChangeHappened(true);
+  //   return of(entity.name);
+  // }
+  //
+  // override update(entity: AppConfig): Observable<AppConfig> {
+  //   console.log('Class: ConfigsPageComponent, Function: update, Line 188 entity' , entity);
+  //   const itemIndex = this.entities.findIndex(
+  //     (item) => {
+  //       console.log('Class: ConfigsPageComponent, Function: , Line 191 item' , item);
+  //       return item.id == entity.id
+  //     }
+  //   );
+  //   console.log('Class: ConfigsPageComponent, Function: update, Line 195 itemIndex' , itemIndex);
+  //   const e = { ...entity, changed: true };
+  //   this.entities[itemIndex] = e;
+  //   console.log('Class: ConfigsPageComponent, Function: update, Line 194 this.entities' , this.entities);
+  //   this.entitiesChanged();
+  //   this.updated = entity['id'];
+  //   setTimeout(() => {
+  //     this.updated = undefined;
+  //   }, 1000);
+  //   this.checkIfChangeHappened(true);
+  //   return of(e);
+  // }
+
+  // checkIfChangeHappened(value: boolean) {
+  //   this.isChanged = value;
+  // }
+
+  // override onSuccess(
+  //   mode: string,
+  //   dialogRef: MatDialogRef<DialogConfig>,
+  //   entity: AppConfig
+  // ): void {
+  //   // if (
+  //   //   this.type === TableType.GET_WITH_QUERY ||
+  //   //   this.type === TableType.GET_ALL
+  //   // ) {
+  //   //   // this.updateTrigger$.next(entity['id']?.toString() || '0');
+  //   //
+  //   //   // this.dataSource.data = this.entities;
+  //   // }
+  //   this.applyStateChangesToUrlQueryParams({ [mode]: null });
+  //   dialogRef.close();
+  //   // this.updated = entity['id'];
+  //   setTimeout(() => {
+  //     this.updated = undefined;
+  //   }, 1000);
+  // }
+
+  // triggerUpdate($event: string) {
+  //   this.entities.map((entity) => (entity.changed = false));
+  //   this.checkIfChangeHappened(false);
+  //   // this.updateTrigger$.next($event);
+  //   this.entityService
+  //     .getWithQuery(this.queryParams)
+  //     .subscribe((entities) => {
+  //       // console.log("***() ent", entities)
+  //       this.entities = entities;
+  //       this.entitiesChanged();
+  //       // this.filteredAndSortedEntities = this.entities;
+  //       // this.applyFilter();
+  //       // this.applySort();
+  //       // this.applyPage();
+  //       // this.entitiesToShow = entities
+  //     });
+  // }
+
+  // onFileSelected(e: any) {
+  //   console.log('file changed');
+  //   this.file = e.target.files[0];
+  //   this.updateEntities(this.file);
+  // }
+  //
+  // updateEntities(file?: Blob) {
+  //   console.log('upload file');
+  //   const fileReader = new FileReader();
+  //   fileReader.onload = (e) => {
+  //     console.log(fileReader.result);
+  //     if (fileReader.result) {
+  //       try {
+  //         const entities: AppConfig[] = JSON.parse(
+  //           fileReader.result as string
+  //         );
+  //         this.entities = entities.map((entity) => ({
+  //           ...entity,
+  //           changed: true,
+  //         }));
+  //         this.checkIfChangeHappened(true);
+  //         // this.dataSource.data = this.entities;
+  //       } catch (error: unknown) {
+  //         console.log(error);
+  //       }
+  //     }
+  //   };
+  //   if (file) {
+  //     fileReader.readAsText(file);
+  //   }
+  // }
+
+  // private createExport() {
+  //   const configJson = JSON.stringify(this.entities, null, 2);
+  //   const blob = new Blob([configJson], { type: 'text/json' });
+  //   const uri = URL.createObjectURL(blob);
+  //   this.downloadJsonHref = this.sanitizer.bypassSecurityTrustUrl(uri);
+  // }
+
 }

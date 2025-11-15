@@ -22,8 +22,8 @@ export class RevisionConfigService {
 
   config$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => {
-        return c.entities?.[ENTITY_NAME.revision]?.['fields']
+      map((c: ConfigState | undefined) => {
+        return c?.entities?.[ENTITY_NAME.revision]?.['fields']
       })
     ), { initialValue: {} });
 

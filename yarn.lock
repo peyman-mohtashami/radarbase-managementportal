@@ -3735,6 +3735,13 @@ __metadata:
   languageName: node
   linkType: hard
 
+"dompurify@npm:3.1.7":
+  version: 3.1.7
+  resolution: "dompurify@npm:3.1.7"
+  checksum: 0a9b811bbc94f3dba60cf6486962362b0f1a5b4ab789f5e1cbd4749b6ba1a1fad190a677a962dc8850ce28764424765fe425e9d6508e4e93ba648ef15d54bc24
+  languageName: node
+  linkType: hard
+
 "domutils@npm:^3.2.1, domutils@npm:^3.2.2":
   version: 3.2.2
   resolution: "domutils@npm:3.2.2"
@@ -5608,9 +5615,11 @@ __metadata:
     karma-coverage: ~2.2.0
     karma-jasmine: ~5.1.0
     karma-jasmine-html-reporter: ~2.1.0
+    monaco-editor: ^0.54.0
     ng-qrcode: ^20.0.0
     ngx-logger: ^5.0.12
     ngx-mat-select-search: ^8.0.2
+    ngx-monaco-editor-v2: ^20.3.0
     postcss: ^8.5.6
     rxjs: ~7.8.0
     tailwindcss: ^4.1.12
@@ -5619,6 +5628,15 @@ __metadata:
     typescript: ~5.8.2
   languageName: unknown
   linkType: soft
+
+"marked@npm:14.0.0":
+  version: 14.0.0
+  resolution: "marked@npm:14.0.0"
+  bin:
+    marked: bin/marked.js
+  checksum: 965405cde11d180e5da78cf51074b1947f1e5483ed99691d3ec990a078aa6ca9113cf19bbd44da45473d0e7eec7298255e7d860a650dd5e7aed78ca5a8e0161b
+  languageName: node
+  linkType: hard
 
 "math-intrinsics@npm:^1.1.0":
   version: 1.1.0
@@ -5877,6 +5895,16 @@ __metadata:
   languageName: node
   linkType: hard
 
+"monaco-editor@npm:^0.54.0":
+  version: 0.54.0
+  resolution: "monaco-editor@npm:0.54.0"
+  dependencies:
+    dompurify: 3.1.7
+    marked: 14.0.0
+  checksum: 27bda0afafe5bbce693be9c72531e772bf71cfce6362a8358acd28815ddb95113cc1738ddccb28359a9d9def00da4dd928c1f32514dc0d1611ba0251758c3e2a
+  languageName: node
+  linkType: hard
+
 "mrmime@npm:2.0.1":
   version: 2.0.1
   resolution: "mrmime@npm:2.0.1"
@@ -6011,6 +6039,19 @@ __metadata:
   peerDependencies:
     "@angular/material": ^16.0.0 || ^17.0.0 || ^18.0.0 || ^19.0.0 || ^20.0.0
   checksum: fc3c6cb2f12070ffaeb128022e5870feffeeff6a486772bc64c10da7841ddca9e906cad18565e12b313c865f718f3e329be8b3f721a53e845425638c69d2e070
+  languageName: node
+  linkType: hard
+
+"ngx-monaco-editor-v2@npm:^20.3.0":
+  version: 20.3.0
+  resolution: "ngx-monaco-editor-v2@npm:20.3.0"
+  dependencies:
+    tslib: ^2.1.0
+  peerDependencies:
+    "@angular/common": ^20.3.2
+    "@angular/core": ^20.3.2
+    monaco-editor: ^0.52.2
+  checksum: 1bf8666692675a38c955c86dd8c7c9d8d4606e85543bad88b09c9fb024af07f92f1076a1d8d6b0145f168a047cc715aaebf6125d75a1f32af98829d5dec2d4f6
   languageName: node
   linkType: hard
 

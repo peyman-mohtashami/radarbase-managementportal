@@ -1,4 +1,4 @@
-<rb-details [name$]="ENTITY_NAME.organization"
+<rb-details [name$]="ENTITY_NAME.protocol"
             [entity$]="entity$()"
             [tableFields$]="tableFields$()"
             [type$]="type$()"
@@ -7,26 +7,20 @@
 <ng-template #detailsTemplate let-property>
   @switch (property.name) {
     @case('repeatProtocol') {
-<!--      <ng-container *ngIf='entity["protocol"]["repeatProtocol"] as repeatProtocol'>-->
-<!--          <div *ngIf="entity['customProtocol']['repeatProtocol']['enabled']">-->
-<!--              Every {{ repeatProtocol["amount"]}} {{repeatProtocol["unit"]}}(s) at specific times-->
-<!--          </div>-->
-<!--          <div *ngIf="!entity['customProtocol']['repeatProtocol']['enabled']">-->
-<!--              Once at specific times-->
-<!--          </div>-->
-<!--          <div *ngIf='entity["protocol"]["completionWindow"] as completionWindow; else noCompletionWindow'>-->
-<!--              {{completionWindow['amount']}} {{completionWindow['unit']}}(s)-->
-<!--          </div>-->
-<!--          <ng-template #noCompletionWindow>-->
-<!--              No Expiration-->
-<!--          </ng-template>-->
-<!--          &lt;!&ndash;              <div>Expires after {{completionWindow['amount']}} {{completionWindow['unit']}}(s)</div>&ndash;&gt;-->
-<!--      </ng-container>-->
+      @if (entity$().protocol.repeatProtocol; as repeatProtocol) {
+        <div>
+          Every <span class="font-bold">{{ repeatProtocol.amount }} {{ repeatProtocol.unit }}(s)</span> at specific times
+        </div>
+      }
     }
 
-<!--        <ng-container *ngSwitchCase="'createdBy'">-->
-<!--          <rb-user-created-by [createdBy]="entity['createdBy']"></rb-user-created-by>-->
-<!--        </ng-container>-->
+    @case ('completionWindow') {
+      @if (entity$().protocol.completionWindow; as completionWindow) {
+        {{ completionWindow.amount }} {{ completionWindow.unit }}(s)
+      } @else {
+        -
+      }
+    }
 
     @default {
       {{ entity$()[property.name] || "-" }}

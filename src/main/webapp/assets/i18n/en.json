@@ -1340,7 +1340,7 @@
         "tableLabel": "Modified At",
         "label": "Modified At"
       },
-      "actions": "Actions",
+      "actions": {"tableLabel":  "Actions", "label":  "Actions"},
       "create": "Add Protocol",
       "edit": "Edit",
       "delete": "Delete",
@@ -1486,13 +1486,26 @@
         "tableLabel": "Type",
         "label": "Type"
       },
+      "discard": {
+        "title": "Discard changes",
+        "discard": "Discard",
+        "discarding": "Discarding"
+      },
+      "publish": {
+        "title": "Publish changes",
+        "publish": "Publish",
+        "publishing": "Publishing"
+      },
       "actions": {"tableLabel":  "Actions", "label":  "Actions"},
       "create": "Add Config",
       "edit": "Edit",
       "delete": "Delete",
       "deleteMessage": "You are going to delete Config",
       "deleteConfirmationMessage": "Are you sure?",
-      "noItemFound": "No Config Found"
+      "noItemFound": "No Config Found",
+      "filters": {
+        "search": "Search"
+      }
     },
     "PAGINATOR": {
       "ITEMS_PER_PAGE": "Items per page",

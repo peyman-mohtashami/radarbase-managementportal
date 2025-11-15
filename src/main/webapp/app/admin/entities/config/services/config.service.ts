@@ -18,6 +18,7 @@ export const RESERVED_CONFIG_NAMES = [
 
 @Injectable({ providedIn: 'root' })
 export class ConfigService {
+  localDevelopment = false;
 
   private http = inject(HttpClient);
 
@@ -41,46 +42,48 @@ export class ConfigService {
   }
 
   getAll(clientId: string, projectId?: string, subjectId?: string): Observable<AppConfig[]> {
-    const headers = new HttpHeaders().set('Authorization', 'Bearer ' + localStorage.getItem('access_token'));
-    const baseUrl = 'http://localhost/appconfig/api';
+    if (!this.localDevelopment) { // server side config
+      const headers = new HttpHeaders().set('Authorization', 'Bearer ' + localStorage.getItem('access_token'));
+      const baseUrl = 'http://localhost/appconfig/api';
 
-    let urlSegment = `global`;
-    if (projectId) {
-      urlSegment = `projects/${projectId}`;
-      if (subjectId) {
-        urlSegment = `${urlSegment}/users/${subjectId}`;
+      let urlSegment = `global`;
+      if (projectId) {
+        urlSegment = `projects/${projectId}`;
+        if (subjectId) {
+          urlSegment = `${urlSegment}/users/${subjectId}`;
+        }
       }
-    }
 
-    return this.http.get<RadarConfigBundle>(`${baseUrl}/${urlSegment}/config/${clientId}`, {headers}).pipe(
-      map((configBundle) =>
+      return this.http.get<RadarConfigBundle>(`${baseUrl}/${urlSegment}/config/${clientId}`, {headers}).pipe(
+        map((configBundle) =>
           this.getConfigsFromConfigBundle(configBundle).map((config) => this.toAppModel(config)),
-    ));
-
-    // let radarConfigBundle;
-    // if (subjectId && projectId) {
-    //   radarConfigBundle = getSubjectConfiguration(clientId, projectId, subjectId);
-    // } else {
-    //   if (projectId) {
-    //     radarConfigBundle = getProjectConfiguration(clientId, projectId);
-    //   } else {
-    //     radarConfigBundle = getGlobalConfiguration(clientId);
-    //   }
-    // }
-    // console.log('Class: ConfigService, Function: getAll, Line 71 radarConfigBundle' , radarConfigBundle);
-    // console.log('Class: ConfigService, Function: getAll, Line 71 radarConfigBundle.config' , radarConfigBundle.config);
-    // return (
-    //   of(radarConfigBundle).pipe(
-    //     map((configBundle) => {
-    //       return this.getConfigsFromConfigBundle(configBundle)
-    //     }),
-    //     map((configs) => {
-    //       return configs.map((config) => {
-    //         return this.toAppModel(config)
-    //       })
-    //     }),
-    //   )
-    // );
+        ));
+    } else {
+      let radarConfigBundle;
+      if (subjectId && projectId) {
+        radarConfigBundle = getSubjectConfiguration(clientId, projectId, subjectId);
+      } else {
+        if (projectId) {
+          radarConfigBundle = getProjectConfiguration(clientId, projectId);
+        } else {
+          radarConfigBundle = getGlobalConfiguration(clientId);
+        }
+      }
+      console.log('Class: ConfigService, Function: getAll, Line 71 radarConfigBundle', radarConfigBundle);
+      console.log('Class: ConfigService, Function: getAll, Line 71 radarConfigBundle.config', radarConfigBundle.config);
+      return (
+        of(radarConfigBundle).pipe(
+          map((configBundle) => {
+            return this.getConfigsFromConfigBundle(configBundle)
+          }),
+          map((configs) => {
+            return configs.map((config) => {
+              return this.toAppModel(config)
+            })
+          }),
+        )
+      );
+    }
   }
 
   // add(entity: AppConfig): Observable<AppConfig> {

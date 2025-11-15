@@ -6,44 +6,37 @@ import {
   inject,
   OnInit,
   Output,
-  signal, untracked
+  signal,
 } from '@angular/core';
 import {
   AbstractControl,
   FormArray, FormControl,
-  FormGroup, ReactiveFormsModule,
+  FormGroup, FormsModule, ReactiveFormsModule,
 } from "@angular/forms";
-import {MAT_DIALOG_DATA, MatDialogContent, MatDialogRef} from '@angular/material/dialog';
+import {MAT_DIALOG_DATA, MatDialogContent, MatDialogRef, MatDialogTitle} from '@angular/material/dialog';
 
 import {Validator, ValidatorError, ValidatorHint} from '../../../../../shared/utils/validators';
-// import {MatOption} from '@angular/material/core';
 import {TranslatePipe} from "@ngx-translate/core";
-import {MatFormField, MatHint, MatInput} from "@angular/material/input";
-// import {QuestionComponent} from "../../components/question/question.component";
-// import {MatSelect} from "@angular/material/select";
+import {MatFormField, MatInput} from "@angular/material/input";
 import {ENTITY_NAME} from "../../../../enums/entities";
-// import {MatSlideToggle} from "@angular/material/slide-toggle";
-// import {AppProtocol} from "../../../protocol/models/protocol";
 import {HttpErrorResponse} from "@angular/common/http";
 import {toSignal} from "@angular/core/rxjs-interop";
 import {debounceTime} from "rxjs/operators";
 import {DialogMode} from "../../../../enums/dialog";
 import {QuestionnaireConfigService} from "../../services/questionnaire-config.service";
-import {AppQuestion, AppQuestionnaire, ISO_LANGUAGES, RadarQuestion} from "../../models/questionnaire";
+import {AppQuestion, AppQuestionnaire, DEFAULT_LANGUAGE, ISO_LANGUAGES} from "../../models/questionnaire";
 import {
   DialogBodyDescriptionComponent
 } from "../../../../components/dialog/dialog-body-description/dialog-body-description.component";
-import {DialogTitleComponent} from "../../../../components/dialog/dialog-title/dialog-title.component";
 import {DialogActionsComponent} from "../../../../components/dialog/dialog-actions/dialog-actions.component";
-import QuestionComponent from "../../components/question/question.component";
-import {JsonPipe} from "@angular/common";
 import {
   MatSelectAutocompleteComponent
 } from "../../../../../shared/components/mat-select-autocomplete/mat-select-autocomplete.component";
 import {RadarOption} from "../../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component";
-import {MatSelect} from "@angular/material/select";
-import {MatOption} from "@angular/material/core";
-// import {QuestionComponent} from "../../components/question/question.component";
+import {EditorComponent} from "ngx-monaco-editor-v2";
+import {QuestionsFormArrayComponent} from './components/custom-form-controls/questions-form-array/questions-form-array.component'
+import {MatIconButton} from "@angular/material/button";
+import {MatTooltip} from "@angular/material/tooltip";
 
 export interface RadarCondition {
   conditionField: string;
@@ -59,21 +52,15 @@ export interface RadarCondition {
     ReactiveFormsModule,
     MatFormField,
     MatInput,
-    // MatHint,
-    // MatSelect,
-    // MatOption,
-    // QuestionComponent,
-    // MatSlideToggle,
     DialogBodyDescriptionComponent,
-    DialogTitleComponent,
     DialogActionsComponent,
-    // MatHint,
-    QuestionComponent,
-    // JsonPipe,
     MatSelectAutocompleteComponent,
-    // MatSelect,
-    // MatOption,
-    QuestionComponent,
+    QuestionsFormArrayComponent,
+    EditorComponent,
+    FormsModule,
+    MatDialogTitle,
+    MatIconButton,
+    MatTooltip,
   ]
 })
 export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
@@ -83,7 +70,6 @@ export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
     mode: DialogMode;
     entity: AppQuestionnaire;
     entities: AppQuestionnaire[];
-    // language: string;
   };
 
   protected readonly ENTITY_NAME = ENTITY_NAME;
@@ -91,27 +77,21 @@ export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
   protected readonly ValidatorHint = ValidatorHint;
   protected readonly ValidatorError = ValidatorError;
   protected readonly ISO_LANGUAGES = ISO_LANGUAGES;
-  protected readonly DEFAULT_LANG = {id: 'en', _name: 'English'};
+  protected readonly DEFAULT_LANG = DEFAULT_LANGUAGE;
 
-  units = [
-    { name: 'min', label: 'Minute' },
-    { name: 'hour', label: 'Hour' },
-    { name: 'day', label: 'Day' },
-    { name: 'week', label: 'Week' },
-    { name: 'month', label: 'Month' },
-    { name: 'year', label: 'Year' },
-  ];
+  editorOptions = { language: 'json', automaticLayout: true };
+  protected showCode = false;
+
+  updatedValue?: AppQuestionnaire;
+  updatedCode: string = '';
 
   formFields = this.configService.getFormFields();
 
   form = new FormGroup({
     name: new FormControl<string>('', {validators: [Validator.requiredValidator, Validator.stringIdValidator], nonNullable: true}),
     languages: new FormControl<RadarOption[]>([this.DEFAULT_LANG], {nonNullable: true}),
-    //
-    // language: new FormControl<string | undefined>({value: undefined, disabled: this.dialogData.language === 'en'}, {nonNullable: true}),
-    questions: new FormControl<AppQuestion[]>([])
-  })
-
+    questions: new FormControl<AppQuestion[]>([], {nonNullable: true}),
+  });
 
   loading$ = signal(false);
   error$ = signal<HttpErrorResponse | null>(null);
@@ -135,172 +115,14 @@ export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
   ngOnInit() {
     this.form.controls.name.addValidators(this.duplicateValidator);
 
-    // this.form.controls.languages.valueChanges.subscribe((languages: RadarOption[]) => {
-    //   this.updateNameControls(languages);
-    // });
-
-    console.log('Class: QuestionnaireDialogComponent, Function: ngOnInit, Line 136 this.dialogData.entity' , this.dialogData.entity);
     const updatedEntity: AppQuestionnaire = {
       ...this.dialogData.entity,
     };
-    // const lang = ISO_LANGUAGES.find(l => l.id === this.dialogData.language);
-    // const defaultLang = ISO_LANGUAGES.find(l => l.id === 'en');
+    this.updatedValue = {...updatedEntity};
+    this.updatedCode = JSON.stringify(this.updatedValue, null, 2);
     this.form.controls.languages.setValue(updatedEntity._languages ?? [this.DEFAULT_LANG]);
-    // this.updateNameControls(updatedEntity._languages ?? []);
-
     this.form.patchValue(updatedEntity);
-    // this.form.patchValue({
-    //   name: this.dialogData.entity?.name || '',
-    //   language: this.dialogData.language === 'new' ? '' : this.dialogData.language ?? 'en',
-    //   // language: this.dialogData.language === 'new' ? undefined : lang ?? defaultLang ?? {id: 'en', _name: 'English'},
-    //   // questions: this.dialogData.entity?.translations?.[this.dialogData.language] || [],
-    //   questions: this.dialogData.language === 'new' ? this.dialogData.entity?.translations['en'] : this.dialogData.entity?.translations?.[this.dialogData.language],
-    // });
   }
-
-  // updateNameControls(languages: RadarOption[]) {
-  //   const startTextGroup = this.form.controls.startText as FormGroup;
-  //
-  //   Object.keys(startTextGroup.controls).forEach(lang => {
-  //     if (!languages.find(l => l.id === lang)) {
-  //       startTextGroup.removeControl(lang);
-  //     }
-  //   });
-  //
-  //   languages.forEach(lang => {
-  //     if (!startTextGroup.controls[lang.id]) {
-  //       startTextGroup.addControl(lang.id.toString(), new FormControl(''));
-  //     }
-  //   });
-  //
-  //   const endTextGroup = this.form.controls.endText as FormGroup;
-  //
-  //   Object.keys(endTextGroup.controls).forEach(lang => {
-  //     if (!languages.find(l => l.id === lang)) {
-  //       endTextGroup.removeControl(lang);
-  //     }
-  //   });
-  //
-  //   languages.forEach(lang => {
-  //     if (!endTextGroup.controls[lang.id]) {
-  //       endTextGroup.addControl(lang.id.toString(), new FormControl(''));
-  //     }
-  //   });
-  //
-  //   const warnGroup = this.form.controls.warn as FormGroup;
-  //
-  //   Object.keys(warnGroup.controls).forEach(lang => {
-  //     if (!languages.find(l => l.id === lang)) {
-  //       warnGroup.removeControl(lang);
-  //     }
-  //   });
-  //
-  //   languages.forEach(lang => {
-  //     if (!warnGroup.controls[lang.id]) {
-  //       warnGroup.addControl(lang.id.toString(), new FormControl(''));
-  //     }
-  //   });
-  //
-  //   const notificationTitleGroup = this.form.controls.protocol.controls.notification.controls.title as FormGroup;
-  //
-  //   Object.keys(notificationTitleGroup.controls).forEach(lang => {
-  //     if (!languages.find(l => l.id === lang)) {
-  //       notificationTitleGroup.removeControl(lang);
-  //     }
-  //   });
-  //
-  //   languages.forEach(lang => {
-  //     if (!notificationTitleGroup.controls[lang.id]) {
-  //       notificationTitleGroup.addControl(lang.id.toString(), new FormControl(''));
-  //     }
-  //   });
-  //
-  //   const notificationTextGroup = this.form.controls.protocol.controls.notification.controls.text as FormGroup;
-  //
-  //   Object.keys(notificationTextGroup.controls).forEach(lang => {
-  //     if (!languages.find(l => l.id === lang)) {
-  //       notificationTextGroup.removeControl(lang);
-  //     }
-  //   });
-  //
-  //   languages.forEach(lang => {
-  //     if (!notificationTextGroup.controls[lang.id]) {
-  //       notificationTextGroup.addControl(lang.id.toString(), new FormControl(''));
-  //     }
-  //   });
-  // }
-
-  // updateNameControls(languages: RadarOption[]) {
-  //   const startTextGroup = this.form.controls.startText as FormGroup;
-  //
-  //   Object.keys(startTextGroup.controls).forEach(lang => {
-  //     if (!languages.find(l => l.id === lang)) {
-  //       startTextGroup.removeControl(lang);
-  //     }
-  //   });
-  //
-  //   languages.forEach(lang => {
-  //     if (!startTextGroup.controls[lang.id]) {
-  //       startTextGroup.addControl(lang.id.toString(), new FormControl(''));
-  //     }
-  //   });
-  //
-  //   const endTextGroup = this.form.controls.endText as FormGroup;
-  //
-  //   Object.keys(endTextGroup.controls).forEach(lang => {
-  //     if (!languages.find(l => l.id === lang)) {
-  //       endTextGroup.removeControl(lang);
-  //     }
-  //   });
-  //
-  //   languages.forEach(lang => {
-  //     if (!endTextGroup.controls[lang.id]) {
-  //       endTextGroup.addControl(lang.id.toString(), new FormControl(''));
-  //     }
-  //   });
-  //
-  //   const warnGroup = this.form.controls.warn as FormGroup;
-  //
-  //   Object.keys(warnGroup.controls).forEach(lang => {
-  //     if (!languages.find(l => l.id === lang)) {
-  //       warnGroup.removeControl(lang);
-  //     }
-  //   });
-  //
-  //   languages.forEach(lang => {
-  //     if (!warnGroup.controls[lang.id]) {
-  //       warnGroup.addControl(lang.id.toString(), new FormControl(''));
-  //     }
-  //   });
-  //
-  //   const notificationTitleGroup = this.form.controls.protocol.controls.notification.controls.title as FormGroup;
-  //
-  //   Object.keys(notificationTitleGroup.controls).forEach(lang => {
-  //     if (!languages.find(l => l.id === lang)) {
-  //       notificationTitleGroup.removeControl(lang);
-  //     }
-  //   });
-  //
-  //   languages.forEach(lang => {
-  //     if (!notificationTitleGroup.controls[lang.id]) {
-  //       notificationTitleGroup.addControl(lang.id.toString(), new FormControl(''));
-  //     }
-  //   });
-  //
-  //   const notificationTextGroup = this.form.controls.protocol.controls.notification.controls.text as FormGroup;
-  //
-  //   Object.keys(notificationTextGroup.controls).forEach(lang => {
-  //     if (!languages.find(l => l.id === lang)) {
-  //       notificationTextGroup.removeControl(lang);
-  //     }
-  //   });
-  //
-  //   languages.forEach(lang => {
-  //     if (!notificationTextGroup.controls[lang.id]) {
-  //       notificationTextGroup.addControl(lang.id.toString(), new FormControl(''));
-  //     }
-  //   });
-  // }
 
   ngAfterViewInit() {
     const dialogContainer = document.querySelector('.tailwind-slide-panel');
@@ -358,12 +180,20 @@ export class QuestionnaireDialogComponent implements OnInit, AfterViewInit {
   private duplicateValidator = (control: AbstractControl) => {
     return this.dialogData.entities?.find(
       (entity) =>
-        control.value === entity.name && this.dialogData.entity?.name !== entity.name
+        control.value === entity._name && this.dialogData.entity?._name !== entity._name
     )
       ? { duplicate: true }
       : null;
-  };
+  }
 
+  protected toggleCodeView() {
+    const value = this.form.getRawValue();
+    console.log('Class: QuestionnaireDialogComponent, Function: toggleCodeView, Line 192 value' , value);
+    const json = {...value, languages: undefined};
+    this.updatedValue = {...value, _name: value.name , _search: value.name, _languages: value.languages};
+    this.updatedCode = JSON.stringify(json, null, 2);
+    this.showCode = !this.showCode
+  }
 }
 
 export function moveItemInFormArray(

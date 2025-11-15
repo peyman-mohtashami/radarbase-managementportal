@@ -1,60 +1,73 @@
-<rb-dialog-title [mode$]='dialogData.mode'
-                 [name$]="ENTITY_NAME.questionnaire"
-                 (closeClicked)='close()'/>
+<!--<rb-dialog-title [mode$]='dialogData.mode'-->
+<!--                 [name$]="ENTITY_NAME.questionnaire"-->
+<!--                 (closeClicked)='close()'/>-->
 
-<mat-dialog-content>
-  @if (dialogData.mode === DialogMode.VIEW || dialogData.mode === DialogMode.DELETE) {
-    <rb-dialog-body-description [mode$]="dialogData.mode"
-                                [label$]="'Organization'"
-                                [entityName$]="dialogData.entity.name"/>
-  }
+<h2 mat-dialog-title class="border-b border-neutral-400 dark:border-neutral-500">
+  <span class='inline-flex items-center justify-between w-full'>
+    <span class="text-lg">
+      @if (dialogData.mode === DialogMode.EDIT) {
+        <span>{{ "SHARED.dialog.edit" | translate }}</span>
+      }
+      @if (dialogData.mode === DialogMode.ADD) {
+        <span>{{ "SHARED.dialog.add" | translate }}</span>
+      }
+      @if (dialogData.mode === DialogMode.DELETE) {
+        <span>{{ "SHARED.dialog.delete" | translate }}</span>
+      }
+      <span>{{ "ADMIN.questionnaire.title.singular" | translate }}</span>
+    </span>
+    <div>
+    <button mat-icon-button (click)="toggleCodeView()" [matTooltip]="showCode ? 'Show form' : 'Show code'">
+      <span class="material-symbols-outlined">{{ showCode ? 'assignment': 'code_blocks' }}</span>
+    </button>
+    <button mat-icon-button (click)='close()'>
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    </div>
+  </span>
+</h2>
 
-  @if (dialogData.mode === DialogMode.ADD || dialogData.mode === DialogMode.EDIT) {
-    <form [formGroup]='form' novalidate class="grid grid-cols-2 gap-4">
-<!--      <div class="">-->
-<!--      <div class="flex justify-between items-start gap-4">-->
-          <div class="">
-            <label for="name" class="text-sm">{{ 'ADMIN.questionnaire.name.label' | translate }} *</label>
-            <mat-form-field class='small-input w-1/2' appearance='outline'>
-              <input matInput formControlName='name' required/>
-            </mat-form-field>
-          </div>
 
-          <div class="">
-            <label for="language" class="text-sm">Languages *</label>
-            <rb-mat-select-autocomplete formControlName="languages" [options]="ISO_LANGUAGES" [label]="'Languages *'"
-                                        [required]="true"
-                                        [multiple]="true"
-                                        [notRemovable]="DEFAULT_LANG"
-            />
+<mat-dialog-content class="h-full overflow-auto">
+  @if (showCode) {
+    <div class="h-full">
+      <ngx-monaco-editor style="display:block;height:100%"
+                         [options]="editorOptions"
+                         [(ngModel)]="updatedCode"/>
+    </div>
+  } @else {
 
-<!--            -->
-<!--            <mat-form-field class='small-input w-1/2' [appearance]='dialogData.language === "en" ? "fill": "outline"'-->
-<!--                            appearance='outline'>-->
-<!--              &lt;!&ndash;            <mat-select formControlName='language' required>&ndash;&gt;-->
-<!--              &lt;!&ndash;              @for (language of ISO_LANGUAGES; track language.id) {&ndash;&gt;-->
-<!--              &lt;!&ndash;                 <mat-option [value]="language.id">{{language._name}}</mat-option>&ndash;&gt;-->
-<!--              &lt;!&ndash;               }&ndash;&gt;-->
-<!--              &lt;!&ndash;            </mat-select>&ndash;&gt;-->
-<!--              <input matInput formControlName='language' required/>-->
-<!--              &lt;!&ndash;            <rb-mat-select-autocomplete class="small-input w-1/4" [required]="true"&ndash;&gt;-->
-<!--              &lt;!&ndash;                                        formControlName='language'&ndash;&gt;-->
-<!--              &lt;!&ndash;                                        [legend]='"Languages"'&ndash;&gt;-->
-<!--              &lt;!&ndash;                                        [options]='ISO_LANGUAGES'&ndash;&gt;-->
-<!--              &lt;!&ndash;                                        [label]='"Languages"'&ndash;&gt;-->
-<!--              &lt;!&ndash;                                        [multiple]="false"/>&ndash;&gt;-->
-<!--              &lt;!&ndash;          <mat-select formControlName='language' required>&ndash;&gt;-->
-<!--              &lt;!&ndash;            <mat-option *ngFor="let language of LANGUAGES" [value]="language.code">{{language.name}}</mat-option>&ndash;&gt;-->
-<!--              &lt;!&ndash;          </mat-select>&ndash;&gt;-->
-<!--              <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-<!--            </mat-form-field>-->
-          </div>
-<!--        </div>-->
-<!--      <div></div>-->
+    @if (dialogData.mode === DialogMode.VIEW || dialogData.mode === DialogMode.DELETE) {
+      <rb-dialog-body-description [mode$]="dialogData.mode"
+                                  [label$]="'Organization'"
+                                  [entityName$]="dialogData.entity._name"/>
+    }
 
-      <rb-question class="col-span-2" [entity]="dialogData.entity" [languages]="form.controls.languages.value" formControlName="questions"/>
-<!--      </div>-->
-    </form>
+    @if (dialogData.mode === DialogMode.ADD || dialogData.mode === DialogMode.EDIT) {
+      <form [formGroup]='form' novalidate class="grid grid-cols-2 grid-rows-[auto_1fr] h-full gap-4">
+
+        <div class="">
+          <label for="name" class="text-sm">{{ 'ADMIN.questionnaire.name.label' | translate }} *</label>
+          <mat-form-field class='small-input w-1/2' appearance='outline'>
+            <input matInput formControlName='name' required/>
+          </mat-form-field>
+        </div>
+
+        <div class="">
+          <label for="language" class="text-sm">Languages *</label>
+          <rb-mat-select-autocomplete formControlName="languages"
+                                      [options]="ISO_LANGUAGES"
+                                      [label]="'Languages *'"
+                                      [required]="true"
+                                      [multiple]="true"
+                                      [notRemovable]="DEFAULT_LANG"/>
+        </div>
+
+        <app-questions-form-array class="col-span-2"
+                                  formControlName="questions"
+                                  [languages]="form.controls.languages.value"/>
+      </form>
+    }
   }
 </mat-dialog-content>
 

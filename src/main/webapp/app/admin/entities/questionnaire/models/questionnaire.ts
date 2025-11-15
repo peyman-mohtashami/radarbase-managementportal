@@ -25,34 +25,37 @@ export interface RadarQuestion extends Record<string, any> {
   range?: any;
 }
 
-export interface AppQuestion extends Record<string, any> {
-  field_name: string;
-  section_header: Record<string, string>;
-  field_type: string;
-  field_label: Record<string, string>;
-  select_choices_or_calculations: {code: string, label: Record<string, string>;}[];
-  field_note: string;
-  text_validation_type_or_show_slider_number: string;
-  text_validation_min: string;
-  text_validation_max: string;
-  branching_logic: string;
-  required_field: string;
-  custom_alignment: string;
-  question_number: string;
-  matrix_group_name: string;
-  matrix_ranking: string;
-  field_annotation: any;
-  range?: any;
-}
-
 export interface AppQuestionnaire extends Record<string, any> {
-  id: string | number;
-  name: string;
+  // id: string | number;
+  // name: string;
   _name: string;
   _search: string;
   _languages: RadarOption[];
+  // _defaultLanguage: string; //TODO
   questions: AppQuestion[];
 }
+
+export interface AppQuestion extends Record<string, any> {
+  field_name: string;
+  section_header?: Record<string, string>;
+  field_type: string;
+  field_label?: Record<string, string>;
+  select_choices_or_calculations?: {code: string, label: Record<string, string>;}[];
+  field_note?: string;
+  text_validation_type_or_show_slider_number?: string;
+  text_validation_min?: string;
+  text_validation_max?: string;
+  branching_logic?: string;
+  required_field?: string;
+  // custom_alignment: string;
+  // question_number: string;
+  matrix_group_name?: string;
+  matrix_ranking?: string;
+  field_annotation?: {image: string; timer: {start: number; end: number;}; unit: string;};
+  range?: any;
+}
+
+
 
 export const ISO_LANGUAGES_MAP: Record<string, any> = {
   // "ab": {
@@ -966,6 +969,8 @@ export const ISO_LANGUAGES_MAP: Record<string, any> = {
   //   "nativeName": "Saɯ cueŋƅ, Saw cuengh"
   // }
 }
+
+export const DEFAULT_LANGUAGE = {"id":"en","_name":"English","nativeName":"English"};
 
 
 export const ISO_LANGUAGES = [

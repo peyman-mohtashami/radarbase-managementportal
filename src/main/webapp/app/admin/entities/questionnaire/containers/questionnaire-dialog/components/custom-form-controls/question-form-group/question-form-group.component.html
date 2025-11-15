@@ -1,0 +1,105 @@
+<div class="">
+
+  <div class="">
+    <div class="" [formGroup]="form">
+
+      <div class='small-input text-sm flex justify-end gap-1 sticky -top-4 z-10 bg-white'>
+        @for (language of languages(); track language) {
+          <button mat-icon-button class="tiny uppercase"
+                  (click)='$event.stopPropagation(); questionnaireStateService.selectedLanguage.set(language.id.toString())'
+                  [class]="questionnaireStateService.selectedLanguage() === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">
+            <span class="h-full flex items-center justify-center">
+              <span class="text-sm font-bold">{{ language.id }}</span>
+            </span>
+          </button>
+        }
+      </div>
+
+      <div class="p-4 rounded-lg bg-primary/10">
+        <label for="field_name" class="text-sm">Field Name *</label>
+        <mat-form-field class='small-input w-1/2' appearance="outline">
+          <input matInput formControlName='field_name' required/>
+          @if (form.controls.field_name?.errors; as errors) {
+            <mat-error>
+              @if (errors?.['required']) {
+                {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <label for="field_type" class="text-sm">Field Type *</label>
+        <mat-form-field class='small-input w-1/2' appearance="outline">
+          <mat-select formControlName='field_type'>
+            @for (type of QUESTION_TYPES; track type) {
+              <mat-option [value]="type.name">{{ type.label }}</mat-option>
+            }
+          </mat-select>
+          @if (form.controls.field_type?.errors; as errors) {
+            <mat-error>
+              @if (errors?.['pattern']) {
+                {{ ValidatorError.normalTextValidator }}
+              }
+              @if (errors?.['required']) {
+                {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+              }
+            </mat-error>
+          }
+        </mat-form-field>
+
+        <div class="mb-4">
+          <app-text-form-group formControlName="field_label"
+                                                      [languages]="languages()"
+                                                      label="Field Label"
+                                                      [required]="true"
+                                                      [textarea]="true"
+                                                      [textareaAutosize]="true" />
+        </div>
+
+        <div class="mb-4">
+          <app-text-form-group formControlName="section_header"
+                                                      [languages]="languages()"
+                                                      label="Section Header"
+                                                      [textarea]="true"
+                                                      [textareaAutosize]="true" />
+        </div>
+
+        @if (form.controls.select_choices_or_calculations; as select_choices_or_calculations) {
+          <app-choices-form-array [formControl]="select_choices_or_calculations"
+                                  [languages]="languages()"
+                                  [selectedLanguage]="questionnaireStateService.selectedLanguage()"/>
+        }
+
+        @if (form.controls.field_annotation; as field_annotation) {
+          <app-annotation-form-group [formControl]="field_annotation" />
+        }
+
+        @if (form.controls.range; as range) {
+          <app-range-form-group [formControl]="range" />
+        }
+
+
+        @if (questionIndex() > 0) {
+          <div>
+          <label for="field_name" class="text-sm">Conditional Logic</label>
+          <mat-form-field class='small-input w-1/2' appearance="outline">
+            <textarea matInput formControlName='branching_logic' rows="4"></textarea>
+            @if (form.controls.branching_logic?.errors; as errors) {
+              <mat-error>
+                @if (errors?.['required']) {
+                  {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}
+                }
+              </mat-error>
+            }
+          </mat-form-field>
+          </div>
+        }
+<!--        </div>-->
+<!--        @if (questionIndex > 0) {-->
+<!--        <app-branching-logic-form-group formControlName="branching_logic" />-->
+<!--        <mat-slide-toggle formControlName="branching_logic_enabled">Enable conditional logic</mat-slide-toggle>-->
+<!--        }-->
+      </div>
+    </div>
+  </div>
+</div>

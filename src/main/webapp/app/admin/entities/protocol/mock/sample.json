@@ -1,0 +1,673 @@
+{
+  "config": {
+    "name": "main",
+    "value": [
+      {
+        "_search": "Demographics",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "Demographics",
+        "showIntroduction": true,
+        "showInCalendar": true,
+        "isDemo": false,
+        "order": 1,
+        "questionnaire": {
+          "name": "demographics",
+          "avsc": "questionnaire"
+        },
+        "startText": {
+          "en": "Some EN text"
+        },
+        "estimatedCompletionTime": 2,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 9999
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              480
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 8,
+            "repeat": 1
+          },
+          "completionWindow": {
+            "unit": "hour",
+            "amount": 16
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them by midnight."
+            }
+          }
+        }
+      },
+      {
+        "_search": "Health And Medication",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "Health And Medication",
+        "showIntroduction": true,
+        "showInCalendar": true,
+        "isDemo": false,
+        "order": 2,
+        "questionnaire": {
+          "name": "health_and_medication",
+          "avsc": "questionnaire"
+        },
+        "estimatedCompletionTime": 4,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 9999
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              480
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 8,
+            "repeat": 1
+          },
+          "completionWindow": {
+            "unit": "hour",
+            "amount": 16
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them by midnight."
+            }
+          }
+        }
+      },
+      {
+        "_search": "Social Responsiveness Scale",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "Social Responsiveness Scale",
+        "showIntroduction": true,
+        "showInCalendar": true,
+        "isDemo": false,
+        "order": 3,
+        "questionnaire": {
+          "name": "social_responsiveness_scale",
+          "avsc": "questionnaire"
+        },
+        "estimatedCompletionTime": 10,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 9999
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              480
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 8,
+            "repeat": 1
+          },
+          "completionWindow": {
+            "unit": "hour",
+            "amount": 16
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them by midnight."
+            }
+          }
+        }
+      },
+      {
+        "_search": "Technology Usage",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          },
+          {
+            "id": "it",
+            "_name": "Italian",
+            "nativeName": "Italiano"
+          }
+        ],
+        "onDemand": false,
+        "name": "Technology Usage",
+        "showIntroduction": true,
+        "showInCalendar": true,
+        "isDemo": false,
+        "questionnaire": {
+          "name": "technology_usage",
+          "avsc": "questionnaire"
+        },
+        "startText": {
+          "en": "Technology Usage startText en",
+          "it": "Technology Usage startText it"
+        },
+        "endText": {
+          "en": "Technology Usage endText en"
+        },
+        "warn": {
+          "en": "Technology Usage warn en"
+        },
+        "estimatedCompletionTime": 3,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 9999
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              480
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 8,
+            "repeat": 1
+          },
+          "completionWindow": {
+            "unit": "hour",
+            "amount": 16
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them by midnight."
+            }
+          }
+        }
+      },
+      {
+        "_search": "Regular Activities",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "Regular Activities",
+        "showIntroduction": true,
+        "showInCalendar": true,
+        "isDemo": false,
+        "order": 4,
+        "questionnaire": {
+          "name": "regular_activities",
+          "avsc": "questionnaire"
+        },
+        "estimatedCompletionTime": 5,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 28
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              480
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 24,
+            "repeat": 2
+          },
+          "completionWindow": {
+            "unit": "day",
+            "amount": 3
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them within 3 days."
+            }
+          }
+        }
+      },
+      {
+        "_search": "Nonregular Activities",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "Nonregular Activities",
+        "showIntroduction": true,
+        "showInCalendar": true,
+        "isDemo": false,
+        "order": 5,
+        "questionnaire": {
+          "name": "nonregular_activities",
+          "avsc": "questionnaire"
+        },
+        "estimatedCompletionTime": 2,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 28
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              480
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 24,
+            "repeat": 2
+          },
+          "completionWindow": {
+            "unit": "day",
+            "amount": 3
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them within 3 days."
+            }
+          }
+        }
+      },
+      {
+        "_search": "Sleep Routines And Smartphone Usage Questionnaire",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "Sleep Routines And Smartphone Usage Questionnaire",
+        "showIntroduction": false,
+        "showInCalendar": false,
+        "isDemo": false,
+        "order": 6,
+        "questionnaire": {
+          "name": "sleep_routine_smartphone_usage",
+          "avsc": "questionnaire"
+        },
+        "estimatedCompletionTime": 10,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 28
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              480
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 24,
+            "repeat": 2
+          },
+          "completionWindow": {
+            "unit": "day",
+            "amount": 3
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them within 3 days."
+            }
+          }
+        }
+      },
+      {
+        "_search": "PHQ8",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "PHQ8",
+        "showIntroduction": false,
+        "showInCalendar": false,
+        "isDemo": false,
+        "order": 7,
+        "questionnaire": {
+          "name": "phq8",
+          "avsc": "questionnaire"
+        },
+        "estimatedCompletionTime": 2,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 14
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              1110
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 12,
+            "repeat": 3
+          },
+          "completionWindow": {
+            "unit": "day",
+            "amount": 2
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them within 2 days."
+            }
+          }
+        }
+      },
+      {
+        "_search": "GAD7",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "GAD7",
+        "showIntroduction": false,
+        "showInCalendar": false,
+        "isDemo": false,
+        "order": 8,
+        "questionnaire": {
+          "name": "gad7",
+          "avsc": "questionnaire"
+        },
+        "estimatedCompletionTime": 2,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 14
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              1110
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 12,
+            "repeat": 3
+          },
+          "completionWindow": {
+            "unit": "day",
+            "amount": 2
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them within 2 days."
+            }
+          }
+        }
+      },
+      {
+        "_search": "Social Responsiveness Scale Short Form",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "Social Responsiveness Scale Short Form",
+        "showIntroduction": true,
+        "showInCalendar": true,
+        "isDemo": false,
+        "order": 9,
+        "questionnaire": {
+          "name": "social_responsiveness_scale_short",
+          "avsc": "questionnaire"
+        },
+        "estimatedCompletionTime": 5,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 14
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              1110
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 12,
+            "repeat": 3
+          },
+          "completionWindow": {
+            "unit": "day",
+            "amount": 2
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them within 2 days."
+            }
+          }
+        }
+      },
+      {
+        "_search": "ADHD",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "ADHD",
+        "showIntroduction": true,
+        "showInCalendar": true,
+        "isDemo": false,
+        "order": 10,
+        "questionnaire": {
+          "name": "adhd_symptoms",
+          "avsc": "questionnaire"
+        },
+        "estimatedCompletionTime": 2,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 4
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              6870
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 8,
+            "repeat": 2
+          },
+          "completionWindow": {
+            "unit": "day",
+            "amount": 1
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them within 1 day."
+            }
+          }
+        }
+      },
+      {
+        "_search": "Sleep Quality",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "Sleep Quality",
+        "showIntroduction": true,
+        "showInCalendar": true,
+        "isDemo": false,
+        "order": 11,
+        "questionnaire": {
+          "name": "sleep_quality_info",
+          "avsc": "questionnaire"
+        },
+        "estimatedCompletionTime": 1,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "day",
+            "amount": 1
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              510
+            ]
+          },
+          "reminders": {
+            "unit": "hour",
+            "amount": 2,
+            "repeat": 2
+          },
+          "completionWindow": {
+            "unit": "min",
+            "amount": 930
+          },
+          "notification": {
+            "title": {
+              "en": "Questionnaire time"
+            },
+            "text": {
+              "en": "Please finish them by midnight."
+            }
+          }
+        }
+      },
+      {
+        "_search": "Seizure Reporting On Demand",
+        "languages": [
+          {
+            "id": "en",
+            "_name": "English",
+            "nativeName": "English"
+          }
+        ],
+        "onDemand": false,
+        "name": "Seizure Reporting On Demand",
+        "showIntroduction": false,
+        "showInCalendar": true,
+        "isDemo": false,
+        "questionnaire": {
+          "name": "seizure_reporting_on_demand",
+          "avsc": "notification"
+        },
+        "estimatedCompletionTime": 1,
+        "protocol": {
+          "repeatProtocol": {
+            "unit": "year",
+            "amount": 9999
+          },
+          "repeatQuestionnaire": {
+            "unit": "min",
+            "unitsFromZero": [
+              480
+            ]
+          },
+          "reminders": {
+            "unit": "day",
+            "amount": 0,
+            "repeat": 0
+          },
+          "completionWindow": {
+            "unit": "min",
+            "amount": 960
+          },
+          "notification": {
+            "title": {
+              "en": "Seizure Diary"
+            },
+            "text": {
+              "en": "Have you experienced any seizures today? Please tap + in the app to add."
+            }
+          }
+        }
+      }
+    ]
+  }
+}

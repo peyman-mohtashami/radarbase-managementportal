@@ -8,7 +8,6 @@ import {
 import {Observable, of} from "rxjs";
 import {map} from "rxjs/operators";
 import {mockQuestionnaires} from "../mock/questionnaire-2";
-import {RadarProtocol} from "../../protocol/models/protocol";
 import {RadarOption} from "../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component";
 import {DEFAULT_LANGUAGE} from "../../protocol/services/protocol.service";
 
@@ -20,12 +19,10 @@ export class QuestionnaireService {
 
   toAppModel(entity: RadarQuestionnaire): AppQuestionnaire {
     return {
-      ...entity,
-      id: entity.name,
       _name: entity.name,
-      _search: `${entity.name}`,
+      _search: entity.name,
       _languages: this.extractLanguages(entity),
-      questions: this.toQuestionAppModel<RadarQuestion>(entity.questions)
+      questions: this.toQuestionAppModel(entity.questions),
     };
   }
 
@@ -63,7 +60,7 @@ export class QuestionnaireService {
 
   delete(entity: AppQuestionnaire): Observable<void> {
     return this.http.delete<void>(
-      `${this.resourceUrl}/${entity.id}`
+      `${this.resourceUrl}/${entity._name}`
     );
   }
 
@@ -101,31 +98,37 @@ export class QuestionnaireService {
   //   });
   // }
 
-  private toQuestionAppModel<T extends RadarQuestion>(
-    source: Record<string, T[]>
-  ): Array<AppQuestion> {
+  private toQuestionAppModel(source:  Record<string, RadarQuestion[]>): AppQuestion[] {
     const languages = Object.keys(source);
     const firstLang = languages[0];
 
     return source[firstLang].map((item) => {
-      // const field_label = languages.reduce((acc, lang) => {
-      //   const matchingItem = source[lang].find(x => x.field_name === item.field_name);
-      //   acc[lang] = matchingItem?.field_label || '';
-      //   return acc;
-      // }, {} as Record<string, string>);
-      // const select_choices_or_calculations = item.select_choices_or_calculations.map(c => {
-      //   return {code: c.code, label: this.customReducer2(source, item, c)}
-      // });
-
-      const rrr: AppQuestion =  {
-        ...item,
-        field_label: this.customReducer('field_label', source, item),
+      return {
+        field_name: item.field_name,
+        field_type: item.field_type,
         section_header: this.customReducer('section_header', source, item),
+        field_label: this.customReducer('field_label', source, item),
         select_choices_or_calculations: item.select_choices_or_calculations.map(c => {
           return {code: c.code, label: this.customReducer2(source, item, c)}
         }),
-      };
-      return rrr;
+        // field_note: item.field_note || undefined,
+        text_validation_type_or_show_slider_number: item.text_validation_type_or_show_slider_number || undefined,
+        text_validation_min: item.text_validation_min || undefined,
+        text_validation_max: item.text_validation_max || undefined,
+        branching_logic: item.branching_logic || undefined,
+        required_field: item.required_field || undefined,
+        matrix_group_name: item.field_type === 'matrix_radio' ? item.matrix_group_name || undefined : undefined,
+        // matrix_ranking: item.matrix_ranking || undefined,
+        field_annotation: item.field_type === 'timed' ? item.field_annotation ? {
+          image: item.field_annotation.image,
+          timer: {
+            start: item.field_annotation.timer?.start,
+            end: item.field_annotation.timer?.end,
+          },
+          unit: item.field_annotation.unit
+        } : undefined : undefined,
+        range: item.field_type === 'slider' ? item.range || undefined : undefined,
+      }
     });
   }
 

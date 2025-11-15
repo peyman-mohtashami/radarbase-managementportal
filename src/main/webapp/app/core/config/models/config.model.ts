@@ -13,4 +13,5 @@ export interface ConfigState {
   locale: Language[];
   translationsBaseUrl?: string;
   entities?: any;
+  loaded?: boolean;
 }

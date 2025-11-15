@@ -43,9 +43,9 @@ export class SourceDataConfigService {
 
   config$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => {
+      map((c: ConfigState | undefined) => {
         console.log('Class: SourceDataConfigService, Function: , Line 33 c' , c);
-        return c.entities?.[ENTITY_NAME.sourceData]?.['fields']
+        return c?.entities?.[ENTITY_NAME.sourceData]?.['fields']
       })
     ), { initialValue: {} });
 

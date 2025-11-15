@@ -80,12 +80,12 @@ export class SubjectConfigService {
 
   config$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => c.entities?.[ENTITY_NAME.subject]?.['fields'])
+      map((c: ConfigState | undefined) => c?.entities?.[ENTITY_NAME.subject]?.['fields'])
     ), { initialValue: {} });
 
   extraFields$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => c.entities?.[ENTITY_NAME.subject]?.['extraFields'])
+      map((c: ConfigState | undefined) => c?.entities?.[ENTITY_NAME.subject]?.['extraFields'])
     ), { initialValue: {} });
 
   getFormFields(): Record<string, boolean> {

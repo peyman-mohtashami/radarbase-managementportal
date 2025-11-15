@@ -5,7 +5,8 @@ export const selectConfigState = createFeatureSelector<ConfigState>('config')
 
 export const instanceConfig = createSelector(
   selectConfigState,
-  config => config
+  (cfg: ConfigState | undefined) => (cfg && cfg.loaded ? cfg : undefined),
+  // config => config
 )
 
 export const themeConfig = createSelector(

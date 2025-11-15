@@ -2,7 +2,7 @@
 <h2 mat-dialog-title class="border-b-2">
   <span class='inline-flex items-center justify-between w-full'>
     <span class="text-lg">
-      <span>{{dialogData.mode === "publish" ? "ADMIN.config.publish.title" : "ADMIN.config.unpublish.title"}}</span>
+      <span>{{ (dialogData.mode === "publish" ? "ADMIN.config.publish.title" : "ADMIN.config.discard.title") | translate}}</span>
     </span>
     <button mat-icon-button
             (click)='close()'
@@ -76,9 +76,9 @@
                   (click)='discard()'>
             @if (loading$()) {
               <mat-icon><mat-spinner diameter='20' /></mat-icon>
-              {{"ADMIN.config.unpublish.discarding" | translate}}
+              {{"ADMIN.config.discard.discarding" | translate}}
             } @else {
-              {{"ADMIN.config.unpublish.discard" | translate}}
+              {{"ADMIN.config.discard.discard" | translate}}
             }
           </button>
         }

@@ -36,7 +36,7 @@ export class ProjectConfigService {
 
   config$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => c.entities?.[ENTITY_NAME.project]?.['fields'])
+      map((c: ConfigState | undefined) => c?.entities?.[ENTITY_NAME.project]?.['fields'])
     ), { initialValue: {} });
 
   getFormFields(): Record<string, boolean> {

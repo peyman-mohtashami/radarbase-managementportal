@@ -1,48 +1,28 @@
-import {Component, effect, inject, input, signal} from "@angular/core";
-import { KeyValuePipe} from "@angular/common";
+import {Component, effect, input, signal, untracked} from "@angular/core";
 import {MatCard} from "@angular/material/card";
 import {MatIconButton} from "@angular/material/button";
 
 import {DetailType} from "../../../../enums/detail-type";
 import {ROLES} from "../../../../enums/entities";
 import {DialogMode} from "../../../../enums/dialog";
-// import {TABLE_ANIMATION} from "../../../../animation";
-import {MatMenu, MatMenuItem, MatMenuTrigger} from "@angular/material/menu";
-import {TranslatePipe} from "@ngx-translate/core";
 import {AppProtocol} from "../../models/protocol";
 import {TableElement} from "../../../../models/table.model";
-// import {
-//   OrganizationDetailsComponent
-// } from "../../../organization/components/organization-details/organization-details.component";
-// import {ActionsComponent} from "../../../user/components/actions/actions.component";
 import {UpdateTrigger} from "../../services/protocol-dialog.service";
 import {ProtocolDetailsComponent} from "../protocol-details/protocol-details.component";
 import {ActionsComponent} from "../actions/actions.component";
-import {ActivatedRoute, Router} from "@angular/router";
 
 @Component({
   selector: 'rb-protocol-table-row',
   templateUrl: './protocol-table-row.component.html',
-  // animations: TABLE_ANIMATION,
   imports: [
     MatCard,
     MatIconButton,
-    // KeyValuePipe,
-    MatMenuTrigger,
-    MatMenu,
-    MatMenuItem,
-    TranslatePipe,
     ActionsComponent,
     ProtocolDetailsComponent,
     ActionsComponent,
-    // ActionsComponent,
-    // OrganizationDetailsComponent,
   ]
 })
 export class ProtocolTableRowComponent {
-  private router = inject(Router);
-  private activatedRoute = inject(ActivatedRoute);
-
   protected readonly DialogMode = DialogMode;
   protected readonly DetailType = DetailType;
   protected readonly ROLES = ROLES;
@@ -62,14 +42,24 @@ export class ProtocolTableRowComponent {
       const updateTrigger = this.entityUpdateTrigger$();
       if (!updateTrigger) return;
 
-      const {mode, entity} = updateTrigger;
-      if (entity.id !== this.entity$().id) return;
-      if (mode === DialogMode.ADD || mode === DialogMode.EDIT) {
-        this.updated$.set(true);
-        setTimeout(() => {
+      untracked(() => {
+        const {mode, entity} = updateTrigger;
+        if (!entity) this.updated$.set(false);
+        if (entity?.name !== this.entity$()._name) return;
+        if (mode === DialogMode.ADD || mode === DialogMode.EDIT) {
+          this.updated$.set(true);
+        } else if (mode === "publish" || mode === "discard") {
           this.updated$.set(false);
-        }, 1000);
-      }
+        }
+      });
+      // const {mode, entity} = updateTrigger;
+      // if (entity?._name !== this.entity$()._name) return;
+      // if (mode === DialogMode.ADD || mode === DialogMode.EDIT) {
+      //   this.updated$.set(true);
+      //   setTimeout(() => {
+      //     this.updated$.set(false);
+      //   }, 1000);
+      // }
     });
   }
 
@@ -78,11 +68,11 @@ export class ProtocolTableRowComponent {
     this.expanded$.update((currentValue) => !currentValue);
   }
 
-  onTranslationAction(mode: DialogMode, entity: AppProtocol, language?: string) {
-    this.router.navigate([], {
-      relativeTo: this.activatedRoute,
-      queryParamsHandling: 'preserve',
-      fragment: `/${mode}/protocol/${this.entity$().id}/${language}`
-    }).then()
-  }
+  // onAction(mode: DialogMode) {
+  //   this.router.navigate([], {
+  //     relativeTo: this.activatedRoute,
+  //     queryParamsHandling: 'preserve',
+  //     fragment: `/${mode}/config/${this.entity$().id}`
+  //   }).then()
+  // }
 }

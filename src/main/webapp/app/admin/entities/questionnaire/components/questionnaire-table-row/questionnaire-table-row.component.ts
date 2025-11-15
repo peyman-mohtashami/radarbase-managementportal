@@ -63,7 +63,7 @@ export class QuestionnaireTableRowComponent {
       if (!updateTrigger) return;
 
       const {mode, entity} = updateTrigger;
-      if (entity.id !== this.entity$().id) return;
+      if (entity?._name !== this.entity$()._name) return;
       if (mode === DialogMode.ADD || mode === DialogMode.EDIT) {
         this.updated$.set(true);
         setTimeout(() => {
@@ -82,7 +82,7 @@ export class QuestionnaireTableRowComponent {
     this.router.navigate([], {
       relativeTo: this.activatedRoute,
       queryParamsHandling: 'preserve',
-      fragment: `/${mode}/questionnaire/${this.entity$().id}/${language}`
+      fragment: `/${mode}/questionnaire/${this.entity$()._name}/${language}`
     }).then()
   }
 }

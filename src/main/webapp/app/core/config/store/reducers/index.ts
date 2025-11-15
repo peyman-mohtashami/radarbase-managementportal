@@ -3,7 +3,9 @@ import { ConfigActions } from '../action.types';
 import {DEFAULT_CONFIG} from "../../consts/default-config.const";
 import {ConfigState} from "../../models/config.model";
 
-export const initialConfigState: ConfigState = {...DEFAULT_CONFIG};
+export const initialConfigState: ConfigState = {...DEFAULT_CONFIG,
+  loaded: false
+};
 
 export const configReducer = createReducer(
   initialConfigState,
@@ -11,6 +13,7 @@ export const configReducer = createReducer(
     return {
       ...state,
       ...action,
+      loaded: true,
     };
   }),
 );

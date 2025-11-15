@@ -29,7 +29,7 @@ export class GroupConfigService {
 
   config$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => c.entities?.[ENTITY_NAME.group]?.['fields'])
+      map((c: ConfigState | undefined) => c?.entities?.[ENTITY_NAME.group]?.['fields'])
     ), { initialValue: {} });
 
   getFormFields(): Record<string, boolean> {

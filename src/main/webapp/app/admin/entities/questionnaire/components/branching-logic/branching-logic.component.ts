@@ -242,3 +242,26 @@ export class BranchingLogicComponent
     // );
   }
 }
+
+
+/*
+"branching_logic": "[protect_vit_d] = '1' or [other_vit_d] = '1'",
+
+"branching_logic": "[smoke_days] = '1' or [smoke_days] = '2' or [smoke_days] = '3' or [smoke_days] = '4' or [smoke_days] = '5' or [smoke_days] = '6' or [smoke_days] = '7'",
+
+"branching_logic": "[smoke_days_3] = '1'",
+
+"branching_logic": "[smoke_days_2] = '1' or [smoke_days_2] = '2' or [smoke_days_2] = '3' or [smoke_days_2] = '4' or [smoke_days_2] = '5' or [smoke_days_2] = '6' or [smoke_days_2] = '7'",
+
+"branching_logic": "[smoke_days_2] = '1' or [smoke_days_2] = '2' or [smoke_days_2] = '3' or [smoke_days_2] = '4' or [smoke_days_2] = '5' or [smoke_days_2] = '6' or [smoke_days_2] = '7'",
+
+"branching_logic": "[smoke_days_2] = '1' or [smoke_days_2] = '2' or [smoke_days_2] = '3' or [smoke_days_2] = '4' or [smoke_days_2] = '5' or [smoke_days_2] = '6' or [smoke_days_2] = '7'",
+
+"branching_logic": "[smoke_days_2] = '1' or [smoke_days_2] = '2' or [smoke_days_2] = '3' or [smoke_days_2] = '4' or [smoke_days_2] = '5' or [smoke_days_2] = '6' or [smoke_days_2] = '7'",
+
+"branching_logic": "[ts_1] = '1'",
+
+"branching_logic": "[fitness_tracker_used]=\"1\" and [fitness_tracker_using]=\"0\"",
+
+"branching_logic": "[others] = '1' or [others] = '2'  or [others] = '3'",
+*/

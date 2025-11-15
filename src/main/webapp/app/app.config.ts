@@ -17,6 +17,7 @@ import {LoggerModule, NgxLoggerLevel} from 'ngx-logger';
 import {provideCore} from './core/provideCore';
 import {provideTranslateHttpLoader} from '@ngx-translate/http-loader';
 import {metaReducers, reducers} from './store/reducers';
+import {provideMonacoEditor} from "ngx-monaco-editor-v2";
 
 // Build an absolute i18n prefix based on the current document base URI so that
 // translation files are always requested under the deployed subpath (e.g., /managementportal/),
@@ -65,6 +66,8 @@ export const appConfig: ApplicationConfig = {
         // serverLogLevel: NgxLoggerLevel.ERROR
       }),
     ),
+    provideMonacoEditor({ baseUrl: '/assets/monaco/min/vs' }),
+    // provideMonacoEditor(),
     provideCore(),
     provideRouter(routes)
   ]

@@ -27,7 +27,7 @@ export class SourceConfigService {
 
   config$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => c.entities?.[ENTITY_NAME.source]?.['fields'])
+      map((c: ConfigState | undefined) => c?.entities?.[ENTITY_NAME.source]?.['fields'])
     ), { initialValue: {} });
 
   getFormFields(): Record<string, boolean> {

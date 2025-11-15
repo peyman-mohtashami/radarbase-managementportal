@@ -28,6 +28,7 @@ export class ConfigService {
       })
         .then(response => response.json())
         .then(config => {
+          console.log('Class: ConfigService, Function: , Line 31 config' , config);
           const validatedConfig = this.validateConfig(config);
           this.store.dispatch(ConfigActions.setConfig(validatedConfig));
           observer.next(validatedConfig);

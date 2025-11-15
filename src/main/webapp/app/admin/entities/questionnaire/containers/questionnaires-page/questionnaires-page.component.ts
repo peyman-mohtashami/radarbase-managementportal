@@ -193,7 +193,7 @@ export class QuestionnairesPageComponent implements OnInit, OnDestroy {
 
   private updateEntityInView(entity?: AppQuestionnaire) {
     if (entity) {
-      const updatedEntities = untracked(this.entities$).map(e => e.id === entity.id ? entity : e);
+      const updatedEntities = untracked(this.entities$).map(e => e._name === entity._name ? entity : e);
       this.entities$.set(updatedEntities);
       this.applyFilter();
     }
@@ -219,7 +219,7 @@ export class QuestionnairesPageComponent implements OnInit, OnDestroy {
   private processUrlFragment(fragment: string) {
     const [_, action, entityType, entityId, language] = fragment.split('/');
     if (entityType === 'questionnaire') {
-      const entity = this.visibleEntities$().find(e => e.id == entityId);
+      const entity = this.visibleEntities$().find(e => e._name == entityId);
       switch (action) {
         case 'add':
           this.dialogService.openDialog(DialogMode.ADD, undefined, this.entities$());

@@ -31,6 +31,7 @@ import {
 } from '../../../../components/dialog/dialog-body-description/dialog-body-description.component';
 import {DialogActionsComponent} from '../../../../components/dialog/dialog-actions/dialog-actions.component';
 import {JsonPipe} from "@angular/common";
+import {CdkTextareaAutosize} from "@angular/cdk/text-field";
 
 @Component({
   selector: 'rb-config-dialog',
@@ -44,7 +45,8 @@ import {JsonPipe} from "@angular/common";
     DialogActionsComponent,
     MatInput,
     ReactiveFormsModule,
-    JsonPipe
+    JsonPipe,
+    CdkTextareaAutosize
   ]
 })
 export class ConfigDialogComponent implements OnInit, AfterViewInit {

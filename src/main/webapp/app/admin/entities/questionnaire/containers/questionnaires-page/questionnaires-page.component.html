@@ -57,7 +57,7 @@
   }
 
   @if (entities$().length) {
-    @for (entity of visibleEntities$(); track entity.id) {
+    @for (entity of visibleEntities$(); track entity._name) {
       <rb-questionnaire-table-row [entity$]="entity" [tableFields$]="tableFields" [configFields$]="configFields"/>
 <!--                                       [entityUpdateTrigger$]="dialogService.dialogUpdateEvent$()"-->
           <!--                                 [tableFields$]="tableFields"-->

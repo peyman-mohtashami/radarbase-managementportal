@@ -65,7 +65,7 @@ export class UserConfigService {
 
   config$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => c.entities?.[ENTITY_NAME.user]?.['fields'])
+      map((c: ConfigState | undefined) => c?.entities?.[ENTITY_NAME.user]?.['fields'])
     ), { initialValue: {} });
 
   getFormFields(): Record<string, boolean> {

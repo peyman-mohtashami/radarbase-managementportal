@@ -46,9 +46,9 @@ export class OrganizationConfigService {
 
   private readonly config$ = toSignal(
     this.store.select(instanceConfig).pipe(
-      map((c: ConfigState) => {
+      map((c: ConfigState | undefined) => {
         console.log('Class: OrganizationConfigService, Function: , Line 50 c' , c);
-        return c.entities?.[ENTITY_NAME.organization]?.['fields']
+        return c?.entities?.[ENTITY_NAME.organization]?.['fields']
       })
     ), { initialValue: {} });
 

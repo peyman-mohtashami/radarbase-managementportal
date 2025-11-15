@@ -1,8 +1,37 @@
-<rb-dialog-title [mode$]='dialogData.mode'
-                 [name$]="ENTITY_NAME.protocol"
-                 (closeClicked)='close()'/>
+<h2 mat-dialog-title class="border-b border-neutral-400 dark:border-neutral-500">
+  <span class='inline-flex items-center justify-between w-full'>
+    <span class="text-lg">
+      @if (dialogData.mode === DialogMode.EDIT) {
+        <span>{{ "SHARED.dialog.edit" | translate }}</span>
+      }
+      @if (dialogData.mode === DialogMode.ADD) {
+        <span>{{ "SHARED.dialog.add" | translate }}</span>
+      }
+      @if (dialogData.mode === DialogMode.DELETE) {
+        <span>{{ "SHARED.dialog.delete" | translate }}</span>
+      }
+      <span>{{ "ADMIN.protocol.title.singular" | translate }}</span>
+    </span>
+    <div>
+    <button mat-icon-button (click)="toggleCodeView()" [matTooltip]="showCode ? 'Show form' : 'Show code'">
+      <span class="material-symbols-outlined">{{ showCode ? 'assignment': 'code_blocks' }}</span>
+    </button>
+    <button mat-icon-button (click)='close()'>
+      <span class="material-symbols-outlined">close</span>
+    </button>
+    </div>
+  </span>
+</h2>
+
 
 <mat-dialog-content>
+  @if (showCode) {
+    <div class="h-full">
+      <ngx-monaco-editor style="display:block;height:100%"
+                         [options]="editorOptions"
+                         [(ngModel)]="updatedCode"/>
+    </div>
+  } @else {
   @if (dialogData.mode === DialogMode.VIEW || dialogData.mode === DialogMode.DELETE) {
     <rb-dialog-body-description [mode$]="dialogData.mode"
                                 [label$]="'Organization'"
@@ -10,37 +39,12 @@
   }
 
   @if (dialogData.mode === DialogMode.ADD || dialogData.mode === DialogMode.EDIT) {
-    <form [formGroup]='form' novalidate>
+    <form class="py-4" [formGroup]='form' novalidate>
       <div class="grid grid-cols-2 gap-16 w-full">
         <div>
-<!--          <mat-form-field appearance="outline">-->
-<!--            <mat-label>URL Input</mat-label>-->
-<!--            <div class="flex items-center">-->
-<!--              &lt;!&ndash; Protocol Prefix &ndash;&gt;-->
-<!--              <mat-select [(ngModel)]="selectedProtocol" class="w-24 mr-2">-->
-<!--                <mat-option value="Http://">Http://</mat-option>-->
-<!--                <mat-option value="Https://">Https://</mat-option>-->
-<!--              </mat-select>-->
-
-<!--              &lt;!&ndash; Main Input &ndash;&gt;-->
-<!--              <input matInput [(ngModel)]="value" class="flex-1">-->
-
-<!--              &lt;!&ndash; Domain Suffix &ndash;&gt;-->
-<!--              <mat-select [(ngModel)]="selectedDomain" class="w-20 ml-2">-->
-<!--                <mat-option value=".com">.com</mat-option>-->
-<!--                <mat-option value=".jp">.jp</mat-option>-->
-<!--                <mat-option value=".cn">.cn</mat-option>-->
-<!--                <mat-option value=".org">.org</mat-option>-->
-<!--              </mat-select>-->
-<!--            </div>-->
-<!--          </mat-form-field>-->
-
-
-
           <div>
             <label for="name" class="text-sm">Name *</label>
-            <mat-form-field class='small-input w-full' [appearance]='dialogData.language !== "en" ? "fill": "outline"'
-                            appearance='outline' subscriptSizing="dynamic">
+            <mat-form-field class='small-input w-full' appearance='outline' subscriptSizing="dynamic">
               <input matInput formControlName='name' required/>
               <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>
               @if (form.controls['name']?.errors; as errors) {
@@ -61,7 +65,9 @@
 
           <div>
             <label for="language" class="text-sm">Languages *</label>
-            <rb-mat-select-autocomplete formControlName="languages" [options]="ISO_LANGUAGES" [label]="'Languages *'"
+            <rb-mat-select-autocomplete formControlName="languages"
+                                        [options]="ISO_LANGUAGES"
+                                        [label]="'Languages *'"
                                         [required]="true"
                                         [multiple]="true"
                                         [notRemovable]="DEFAULT_LANG"
@@ -84,7 +90,7 @@
 
           <div class="flex justify-between items-center gap-4 mb-4">
             <div class='small-input w-1/3 text-sm'>
-              <mat-slide-toggle formControlName='_onDemand' [checked]="true"
+              <mat-slide-toggle formControlName='onDemand' [checked]="true"
                                 class="mb-4" color="primary">
                 Type On Demand
               </mat-slide-toggle>
@@ -133,40 +139,25 @@
           </div>
 
 
-          @if (!this.form.controls._onDemand.value) {
+          @if (!this.form.controls.onDemand.value) {
             <mat-divider class="my-4!"/>
             <div formGroupName="protocol">
-              <!--              <div class="flex justify-between items-start gap-4">-->
-              <!--        @if (dialogData.language === 'en') {-->
               <p class="font-bold text-base mb-4">Schedule *</p>
               <div formGroupName="repeatProtocol">
                 <p class="text-base">Repeat protocol *</p>
-
-<!--                <div class="input-select" style="display: inherit;">-->
-<!--                  <mat-form-field class='small-input' appearance='outline'>-->
-<!--                    <input matInput formControlName='amount' type="number" min="1" max="10000" required/>-->
-<!--                    <mat-select class="" formControlName="unit" required>-->
-<!--                      @for (unit of units; track unit.name) {-->
-<!--                        <mat-option [value]="unit.name">{{ unit.label }}</mat-option>-->
-<!--                      }-->
-<!--                    </mat-select>-->
-<!--                  </mat-form-field>-->
-<!--                </div>-->
-
-
                 <div class="flex items-start gap-1">
                   <div class="w-1/3">
                     <label for="unit" class="text-sm">Unit *</label>
                     <mat-form-field class='small-input' appearance='outline'>
                       <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>
                       <mat-select formControlName='unit' required>
-                        @for (unit of units; track unit.name) {
+                        @for (unit of UNITS; track unit.name) {
                           <mat-option [value]="unit.name">{{ unit.label }}</mat-option>
                         }
                       </mat-select>
                     </mat-form-field>
                   </div>
-
+<!---->
                   <div class="w-1/3">
                     <label for="amount" class="text-sm">Amount *</label>
                     <mat-form-field class='small-input' appearance='outline'>
@@ -175,32 +166,7 @@
                     </mat-form-field>
                   </div>
                 </div>
-<!--              </div>-->
-
-<!--                <div class="flex items-start gap-1 text-sm border-2 rounded-md p-2">-->
-<!--                  <div class="w-1/2">-->
-<!--&lt;!&ndash;                    <label for="amount" class="text-sm">Amount *</label>&ndash;&gt;-->
-<!--&lt;!&ndash;                    <mat-form-field class='small-input' appearance='outline'>&ndash;&gt;-->
-<!--                      <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-<!--                      <input matInput formControlName='amount' type="number" min="1" max="10000" required/>-->
-<!--&lt;!&ndash;                    </mat-form-field>&ndash;&gt;-->
-<!--                  </div>-->
-<!--                  <div class="w-1/2">-->
-<!--&lt;!&ndash;                    <label for="unit" class="text-sm">Unit *</label>&ndash;&gt;-->
-<!--&lt;!&ndash;                    <mat-form-field class='small-input' appearance='outline'>&ndash;&gt;-->
-<!--                      <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-<!--                      <mat-select formControlName='unit' required>-->
-<!--                        @for (unit of units; track unit.name) {-->
-<!--                          <mat-option [value]="unit.name">{{ unit.label }}</mat-option>-->
-<!--                        }-->
-<!--                      </mat-select>-->
-<!--&lt;!&ndash;                    </mat-form-field>&ndash;&gt;-->
-<!--                  </div>-->
-<!--                </div>-->
               </div>
-
-              <!--          <mat-divider class="my-4!"/>-->
-
               <div formGroupName="repeatQuestionnaire">
                 <p class="text-base mb-2">Repeat Questionnaire *</p>
                 <div class="flex items-start gap-1">
@@ -209,50 +175,42 @@
                     <mat-form-field class='small-input w-1/2' appearance='outline'>
                       <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>
                       <mat-select formControlName='unit' required>
-<!--                        @for (unit of units; track unit.name) {-->
                           <mat-option value="min">{{ 'Minute' }}</mat-option>
                           <mat-option value="hour">{{ 'Hour' }}</mat-option>
-<!--                        }-->
                       </mat-select>
                     </mat-form-field>
                   </div>
-<!--                  class="flex items-center gap-1">-->
                   <div class="w-2/3">
-                    <label for="unit" class="text-sm">Amounts *</label>
-                    @for (
-                        time of form.controls.protocol.controls.repeatQuestionnaire.controls.unitsFromZero.controls; let
-                        i = $index; track time) {
-                      <div class="flex items-center gap-2 mb-1">
-                        <mat-form-field class='small-input'
-                                        appearance='outline' subscriptSizing="dynamic">
-                          <!--                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-                          <input matInput [formControl]="time">
-                          <span matSuffix class="mx-4 text-neutral-500! dark:text-neutral-400">
-                            @if (form.controls.protocol.controls.repeatQuestionnaire.controls.unit.value === 'hour') {
-                              {{ time.value | time:'hour' }}
-                            } @else {
-                              {{ time.value | time:'min' }}
-                            }
-                          </span>
+                    <app-time-from-zero-form-array formControlName="unitsFromZero" [unit]="form.controls.protocol.controls.repeatQuestionnaire.controls.unit.value"/>
+<!--                    <label for="unit" class="text-sm">Amounts *</label>-->
+<!--                    @for (-->
+<!--                        time of form.controls.protocol.controls.repeatQuestionnaire.controls.unitsFromZero.controls; let-->
+<!--                        i = $index; track time) {-->
+<!--                      <div class="flex items-center gap-2 mb-1">-->
+<!--                        <mat-form-field class='small-input'-->
+<!--                                        appearance='outline' subscriptSizing="dynamic">-->
+<!--                          <input matInput [formControl]="time">-->
+<!--                          <span matSuffix class="mx-4 text-neutral-500! dark:text-neutral-400">-->
+<!--                            @if (form.controls.protocol.controls.repeatQuestionnaire.controls.unit.value === 'hour') {-->
+<!--                              {{ time.value | time:'hour' }}-->
+<!--                            } @else {-->
+<!--                              {{ time.value | time:'min' }}-->
+<!--                            }-->
+<!--                          </span>-->
 
-                        </mat-form-field>
-                        <button class="material-symbols-outlined text-red-500" (click)="removeTime(i)">
-                          remove_circle
-                        </button>
-                        <button class="material-symbols-outlined" (click)="addTime(undefined, i + 1)">
-                          add_circle
-                        </button>
-                      </div>
-                    }
-                    <button class="material-symbols-outlined" (click)="addTime()">add_circle</button>
+<!--                        </mat-form-field>-->
+<!--                        <button class="material-symbols-outlined text-red-500" (click)="removeTime(i)">-->
+<!--                          remove_circle-->
+<!--                        </button>-->
+<!--                        <button class="material-symbols-outlined" (click)="addTime(undefined, i + 1)">-->
+<!--                          add_circle-->
+<!--                        </button>-->
+<!--                      </div>-->
+<!--                    }-->
+<!--                    <button class="material-symbols-outlined" (click)="addTime()">add_circle</button>-->
                   </div>
-
-
-
                 </div>
               </div>
-              <!--              </div>-->
-              <!--              <mat-divider class="my-4!"/>-->
 
               <div class="mt-4" formGroupName="completionWindow">
                 <p class="text-base">Completion Window</p>
@@ -262,7 +220,7 @@
                     <mat-form-field class='small-input' appearance='outline'>
                       <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>
                       <mat-select formControlName='unit' required>
-                        @for (unit of units; track unit.name) {
+                        @for (unit of UNITS; track unit.name) {
                           <mat-option [value]="unit.name">{{ unit.label }}</mat-option>
                         }
                       </mat-select>
@@ -275,47 +233,8 @@
                       <input matInput formControlName='amount' type="number" min="1" max="10000" required/>
                     </mat-form-field>
                   </div>
-
                 </div>
-
-                <!--                <div class="flex items-center gap-4">-->
-                <!--                  &lt;!&ndash;              <div>&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                <label for="amount" class="text-sm">Amount</label>&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                <mat-form-field class='suffix small-input w-1/2'&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                                appearance='outline'>&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                  <input matInput formControlName='amount' type="number" min="1" max="10000"/>&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                  <mat-select formControlName='unit' class="text-2xl">&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                    @for (unit of units; track unit.name) {&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                      <mat-option [value]="unit.name">{{ unit.label }}</mat-option>&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                    }&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                  </mat-select>&ndash;&gt;-->
-                <!--                  &lt;!&ndash;                </mat-form-field>&ndash;&gt;-->
-                <!--                  &lt;!&ndash;              </div>&ndash;&gt;-->
-
-                <!--                  <div>-->
-                <!--                    <label for="amount" class="text-sm">Amount</label>-->
-                <!--                    <mat-form-field class='small-input w-1/2'-->
-                <!--                                    appearance='outline'>-->
-                <!--                      <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-                <!--                      <input matInput formControlName='amount' type="number" min="1" max="10000"/>-->
-                <!--                    </mat-form-field>-->
-                <!--                  </div>-->
-                <!--                  <div>-->
-                <!--                    <label for="unit" class="text-sm">Unit</label>-->
-                <!--                    <mat-form-field class='small-input w-1/2'-->
-                <!--                                    appearance='outline'>-->
-                <!--                      <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-                <!--                      <mat-select formControlName='unit'>-->
-                <!--                        @for (unit of units; track unit.name) {-->
-                <!--                          <mat-option [value]="unit.name">{{ unit.label }}</mat-option>-->
-                <!--                        }-->
-                <!--                      </mat-select>-->
-                <!--                    </mat-form-field>-->
-                <!--                  </div>-->
-                <!--                </div>-->
               </div>
-              <!--              <mat-divider class="my-4!"/>-->
 
               <div formGroupName="reminders">
                 <p class="text-base">Reminders</p>
@@ -336,7 +255,7 @@
                       <mat-form-field class='small-input' appearance='outline'>
                         <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>
                         <mat-select formControlName='unit' required>
-                          @for (unit of units; track unit.name) {
+                          @for (unit of UNITS; track unit.name) {
                             <mat-option [value]="unit.name">{{ unit.label }}</mat-option>
                           }
                         </mat-select>
@@ -351,652 +270,64 @@
                     </div>
                   }
                 </div>
-
-                <!--                -->
-                <!--                <p class="text-base">reminders</p>-->
-                <!--                <div class="flex items-center gap-4">-->
-                <!--                  <div class="w-1/3">-->
-                <!--                    <label for="amount" class="text-sm">Amount</label>-->
-                <!--                    <mat-form-field class='small-input w-full'-->
-                <!--                                    subscriptSizing="dynamic"-->
-                <!--                                    appearance='outline'-->
-                <!--                                    floatLabel='always'>-->
-                <!--                      <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-                <!--                      <input matInput formControlName='amount' type="number" min="1" max="10000"/>-->
-                <!--                    </mat-form-field>-->
-                <!--                  </div>-->
-
-                <!--                  <div class="w-1/3">-->
-                <!--                    <label for="unit" class="text-sm">Unit</label>-->
-                <!--                    <mat-form-field class='small-input w-1/3'-->
-                <!--                                    subscriptSizing="dynamic"-->
-                <!--                                    appearance='outline'-->
-                <!--                                    floatLabel='always'>-->
-                <!--                      <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-                <!--                      <mat-select formControlName='unit'>-->
-                <!--                        @for (unit of units; track unit.name) {-->
-                <!--                          <mat-option [value]="unit.name">{{ unit.label }}</mat-option>-->
-                <!--                        }-->
-                <!--                      </mat-select>-->
-                <!--                    </mat-form-field>-->
-                <!--                  </div>-->
-                <!--                  <div class="w-1/3">-->
-                <!--                    <label for="repeat" class="text-sm">Repeat</label>-->
-                <!--                    <mat-form-field class='small-input w-1/3'-->
-                <!--                                    subscriptSizing="dynamic"-->
-                <!--                                    appearance='outline'-->
-                <!--                                    floatLabel='always'>-->
-                <!--                      <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-                <!--                      <input matInput type="number" formControlName='repeat'/>-->
-                <!--                    </mat-form-field>-->
-                <!--                  </div>-->
-                <!--                </div>-->
               </div>
-
             </div>
           }
         </div>
 
         <div>
-          <!--          <div class="flex justify-between items-start gap-4">-->
-          <div formGroupName="startText" class="w-full">
-            <div class="flex justify-between items-center gap-4">
-              <label for="startText" class="text-sm">Start Text</label>
-              <div class='small-input text-sm'>
-                @for (language of form.controls.languages.value; track language) {
-                  <button mat-icon-button class="tiny uppercase"
-                          (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'
-                          [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">
-                  <span class="h-full flex items-center justify-center"><span
-                      class="text-sm font-bold">{{ language.id }}</span></span>
-                  </button>
-                }
-              </div>
-            </div>
+          <div class='small-input text-sm flex justify-end gap-1 sticky top-0 z-10 bg-white'>
             @for (language of form.controls.languages.value; track language) {
-              @if (language.id === selectedLanguage) {
-                <mat-form-field class='small-input w-full' appearance='outline'>
-                  <textarea matInput rows="4" [formControlName]='language.id'></textarea>
-                </mat-form-field>
-              }
+              <button mat-icon-button class="tiny uppercase"
+                      (click)='$event.stopPropagation(); protocolStateService.selectedLanguage.set(language.id.toString())'
+                      [class]="protocolStateService.selectedLanguage() === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">
+            <span class="h-full flex items-center justify-center">
+              <span class="text-sm font-bold">{{ language.id }}</span>
+            </span>
+              </button>
             }
           </div>
+          <app-text-form-group formControlName="startText"
+                               [languages]="form.controls.languages.value"
+                               label="Start Text"
+                               [textarea]="true"
+                               [textareaAutosize]="true" />
 
-          <div formGroupName="endText" class="w-full">
-            <div class="flex justify-between items-center gap-4">
-              <label for="endText" class="text-sm">End Text</label>
-              <div class='small-input text-sm'>
-                @for (language of form.controls.languages.value; track language) {
-                  <button mat-icon-button class="tiny uppercase"
-                          (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'
-                          [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">
-                  <span class="h-full flex items-center justify-center"><span
-                      class="text-sm font-bold">{{ language.id }}</span></span>
-                  </button>
-                }
-              </div>
-            </div>
-            @for (language of form.controls.languages.value; track language) {
-              @if (language.id === selectedLanguage) {
-                <mat-form-field class='small-input w-full' appearance='outline'>
-                  <textarea matInput rows="4" [formControlName]='language.id'></textarea>
-                </mat-form-field>
-              }
-            }
-          </div>
+          <app-text-form-group formControlName="endText"
+                               [languages]="form.controls.languages.value"
+                               label="Start Text"
+                               [textarea]="true"
+                               [textareaAutosize]="true" />
 
-          <div formGroupName="warn" class="w-full">
-            <div class="flex justify-between items-center gap-4">
-              <label for="warn" class="text-sm">Warn Text</label>
-              <div class='small-input text-sm'>
-                @for (language of form.controls.languages.value; track language) {
-                  <button mat-icon-button class="tiny uppercase"
-                          (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'
-                          [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">
-                  <span class="h-full flex items-center justify-center"><span
-                      class="text-sm font-bold">{{ language.id }}</span></span>
-                  </button>
-                }
-              </div>
-            </div>
-            @for (language of form.controls.languages.value; track language) {
-              @if (language.id === selectedLanguage) {
-                <mat-form-field class='small-input w-full' appearance='outline'>
-                  <textarea matInput rows="4" [formControlName]='language.id'></textarea>
-                </mat-form-field>
-              }
-            }
-          </div>
+          <app-text-form-group formControlName="warn"
+                               [languages]="form.controls.languages.value"
+                               label="Start Text"
+                               [textarea]="true"
+                               [textareaAutosize]="true" />
 
-
-          @if (!this.form.controls._onDemand.value) {
+          @if (!this.form.controls.onDemand.value) {
             <mat-divider class="my-4!"/>
             <div formGroupName="protocol">
               <div formGroupName="notification">
                 <p class="text-base">Notification</p>
-                <div formGroupName="title" class="w-full">
-                  <div class="flex justify-between items-center gap-4">
-                    <label for="startText" class="text-sm">Title</label>
-                    <div class='small-input text-sm'>
-                      @for (language of form.controls.languages.value; track language) {
-                        <button mat-icon-button class="tiny uppercase"
-                                (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'
-                                [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">
-                  <span class="h-full flex items-center justify-center"><span
-                      class="text-sm font-bold">{{ language.id }}</span></span>
-                        </button>
-                      }
-                    </div>
-                  </div>
-                  @for (language of form.controls.languages.value; track language) {
-                    @if (language.id === selectedLanguage) {
-                      <mat-form-field class='small-input w-full' appearance='outline'>
-                        <input matInput [formControlName]='language.id'/>
-<!--                        <textarea matInput rows="4" [formControlName]='language.id'></textarea>-->
-                      </mat-form-field>
-                    }
-                  }
-                </div>
+                <app-text-form-group formControlName="title"
+                                     [languages]="form.controls.languages.value"
+                                     label="Title"
+                                     [textarea]="true"
+                                     [textareaAutosize]="true" />
 
-<!--                <div formGroupName="title">-->
-<!--                  <label for="en" class="text-sm">Title</label>-->
-<!--                  <mat-form-field class='small-input w-1/2'-->
-<!--                                  appearance='outline'>-->
-<!--                    <input matInput formControlName="translation"/>-->
-<!--                    &lt;!&ndash;              @if (dialogData.language !== 'en') {&ndash;&gt;-->
-<!--                    &lt;!&ndash;                <mat-hint align="start">ENGLISH: {{ dialogData.entity.protocol.notification?.title?.['en'] }}</mat-hint>&ndash;&gt;-->
-<!--                    &lt;!&ndash;              }&ndash;&gt;-->
-<!--                  </mat-form-field>-->
-<!--                </div>-->
-                <div formGroupName="text" class="w-full">
-                  <div class="flex justify-between items-center gap-4">
-                    <label for="startText" class="text-sm">Text</label>
-                    <div class='small-input text-sm'>
-                      @for (language of form.controls.languages.value; track language) {
-                        <button mat-icon-button class="tiny uppercase"
-                                (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'
-                                [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">
-                  <span class="h-full flex items-center justify-center"><span
-                      class="text-sm font-bold">{{ language.id }}</span></span>
-                        </button>
-                      }
-                    </div>
-                  </div>
-                  @for (language of form.controls.languages.value; track language) {
-                    @if (language.id === selectedLanguage) {
-                      <mat-form-field class='small-input w-full' appearance='outline'>
-                        <textarea matInput rows="4" [formControlName]='language.id'></textarea>
-                      </mat-form-field>
-                    }
-                  }
-                </div>
-<!--                <div formGroupName="text">-->
-<!--                  <label for="en" class="text-sm">Text</label>-->
-<!--                  <mat-form-field class='small-input w-1/2'-->
-<!--                                  appearance='outline'>-->
-<!--                    <input matInput formControlName="translation"/>-->
-<!--                    &lt;!&ndash;              @if (dialogData.language !== 'en') {&ndash;&gt;-->
-<!--                    &lt;!&ndash;                <mat-hint align="start">ENGLISH: {{ dialogData.entity.protocol.notification?.text?.['en'] }}</mat-hint>&ndash;&gt;-->
-<!--                    &lt;!&ndash;              }&ndash;&gt;-->
-<!--                  </mat-form-field>-->
-<!--                </div>-->
+                <app-text-form-group formControlName="text"
+                                     [languages]="form.controls.languages.value"
+                                     label="Text"
+                                     [textarea]="true"
+                                     [textareaAutosize]="true" />
               </div>
             </div>
           }
         </div>
       </div>
-
-      <!--      <div class="flex justify-between items-start gap-4">-->
-      <!--        <div class="w-1/2">-->
-      <!--          <label for="name" class="text-sm">Name *</label>-->
-      <!--          <mat-form-field class='small-input w-full' [appearance]='dialogData.language !== "en" ? "fill": "outline"'-->
-      <!--                          appearance='outline'>-->
-      <!--            <input matInput formControlName='name' required/>-->
-      <!--            <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--            @if (form.controls['name']?.errors; as errors) {-->
-      <!--              <mat-error>-->
-      <!--                @if (errors?.['duplicate']) {-->
-      <!--                  {{ "Protocol name exists" }}-->
-      <!--                }-->
-      <!--                @if (errors?.['pattern']) {-->
-      <!--                  {{ ValidatorError.normalTextValidator }}-->
-      <!--                }-->
-      <!--                @if (errors?.['required']) {-->
-      <!--                  {{ ValidatorError.requiredValidator | translate:{value: 'ADMIN.organization.name.label' | translate} }}-->
-      <!--                }-->
-      <!--              </mat-error>-->
-      <!--            }-->
-      <!--          </mat-form-field>-->
-
-      <!--          <div formGroupName="questionnaire">-->
-      <!--            &lt;!&ndash;            <div class="w-1/2">&ndash;&gt;-->
-      <!--            <label for="questionnaire" class="text-sm">Questionnaire *</label>-->
-      <!--            <mat-form-field class='small-input w-full'-->
-      <!--                            appearance='outline'>-->
-      <!--              <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--              <mat-select formControlName='name' required>-->
-      <!--                <mat-option [value]="'q1'">Q1</mat-option>-->
-      <!--                &lt;!&ndash;                    @for (q of data.questionnaires; track q.name) {&ndash;&gt;-->
-      <!--                &lt;!&ndash;                      <mat-option [value]="q.name">{{q.name}}</mat-option>&ndash;&gt;-->
-      <!--                &lt;!&ndash;                    }&ndash;&gt;-->
-      <!--              </mat-select>-->
-      <!--            </mat-form-field>-->
-      <!--            &lt;!&ndash;            </div>&ndash;&gt;-->
-
-      <!--            &lt;!&ndash;          <div class="w-1/2">&ndash;&gt;-->
-      <!--            &lt;!&ndash;            <label for="avsc" class="text-sm">AVCS *</label>&ndash;&gt;-->
-      <!--            &lt;!&ndash;            <mat-form-field class='small-input w-full'&ndash;&gt;-->
-      <!--            &lt;!&ndash;                            appearance='outline'>&ndash;&gt;-->
-      <!--            &lt;!&ndash;              <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>&ndash;&gt;-->
-      <!--            &lt;!&ndash;              <mat-select formControlName='avsc' required>&ndash;&gt;-->
-      <!--            &lt;!&ndash;                <mat-option [value]="'task'">Task</mat-option>&ndash;&gt;-->
-      <!--            &lt;!&ndash;                <mat-option [value]="'questionnaire'">Questionnaire</mat-option>&ndash;&gt;-->
-      <!--            &lt;!&ndash;              </mat-select>&ndash;&gt;-->
-      <!--            &lt;!&ndash;            </mat-form-field>&ndash;&gt;-->
-      <!--            &lt;!&ndash;          </div>&ndash;&gt;-->
-
-      <!--          </div>-->
-      <!--        </div>-->
-      <!--        <div class="w-1/2">-->
-      <!--          <label for="language" class="text-sm">Languages *</label>-->
-      <!--          <rb-mat-select-autocomplete formControlName="languages" [options]="ISO_LANGUAGES" [label]="'Languages *'"-->
-      <!--                                      [required]="true"-->
-      <!--                                      [multiple]="true"-->
-      <!--                                      [notRemovable]="DEFAULT_LANG"-->
-      <!--          />-->
-      <!--          &lt;!&ndash;          <mat-form-field class='small-input w-1/2' [appearance]='dialogData.language === "en" ? "fill": "outline"'&ndash;&gt;-->
-      <!--          &lt;!&ndash;                          appearance='outline'>&ndash;&gt;-->
-      <!--          &lt;!&ndash;            <input matInput formControlName='language' required/>&ndash;&gt;-->
-      <!--          &lt;!&ndash;            &lt;!&ndash;          <mat-select formControlName='language' required>&ndash;&gt;&ndash;&gt;-->
-      <!--          &lt;!&ndash;            &lt;!&ndash;            <mat-option *ngFor="let language of LANGUAGES" [value]="language.code">{{language.name}}</mat-option>&ndash;&gt;&ndash;&gt;-->
-      <!--          &lt;!&ndash;            &lt;!&ndash;          </mat-select>&ndash;&gt;&ndash;&gt;-->
-      <!--          &lt;!&ndash;            <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>&ndash;&gt;-->
-      <!--          &lt;!&ndash;          </mat-form-field>&ndash;&gt;-->
-      <!--        </div>-->
-      <!--      </div>-->
-      <!--      <mat-divider class="my-4!"/>-->
-
-      <!--      &lt;!&ndash;&lt;!&ndash;      @if (dialogData.language === 'en') {&ndash;&gt;&ndash;&gt;-->
-      <!--      &lt;!&ndash;        <div class="flex justify-between items-center gap-4" formGroupName="questionnaire">&ndash;&gt;-->
-
-      <!--      &lt;!&ndash;        </div>&ndash;&gt;-->
-      <!--      &lt;!&ndash;        <mat-divider class="my-4!"/>&ndash;&gt;-->
-
-      <!--      <div class="flex justify-between items-center gap-4">-->
-
-      <!--        &lt;!&ndash;          <div class="w-1/2">&ndash;&gt;-->
-      <!--        &lt;!&ndash;            <label for="type" class="text-sm">Type</label>&ndash;&gt;-->
-      <!--        &lt;!&ndash;            <mat-form-field class='small-input w-full' appearance='outline'>&ndash;&gt;-->
-      <!--        &lt;!&ndash;              <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>&ndash;&gt;-->
-      <!--        &lt;!&ndash;              <mat-select formControlName='type'>&ndash;&gt;-->
-      <!--        &lt;!&ndash;                <mat-option [value]="'on_demand'">On Demand</mat-option>&ndash;&gt;-->
-      <!--        &lt;!&ndash;                <mat-option [value]="undefined">Scheduled</mat-option>&ndash;&gt;-->
-      <!--        &lt;!&ndash;              </mat-select>&ndash;&gt;-->
-      <!--        &lt;!&ndash;            </mat-form-field>&ndash;&gt;-->
-      <!--        &lt;!&ndash;          </div>&ndash;&gt;-->
-      <!--        <div class='small-input w-1/2 text-sm'>-->
-      <!--          <mat-slide-toggle formControlName='type' [checked]="true"-->
-      <!--                            class="mb-4" color="primary">-->
-      <!--            Type On Demand-->
-      <!--          </mat-slide-toggle>-->
-      <!--        </div>-->
-      <!--        <div class="w-1/2">-->
-      <!--          <label for="estimatedCompletionTime" class="text-sm">Estimated Completion Time</label>-->
-      <!--          <mat-form-field class='small-input w-full'-->
-      <!--                          appearance='outline'>-->
-      <!--            <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--            <input matInput type="number" formControlName='estimatedCompletionTime'/>-->
-      <!--          </mat-form-field>-->
-      <!--        </div>-->
-      <!--        <div class="w-1/2">-->
-      <!--          <label for="order" class="text-sm">Order</label>-->
-      <!--          <mat-form-field class='small-input w-1/2'-->
-      <!--                          appearance='outline'>-->
-      <!--            <input matInput type="number" formControlName='order'/>-->
-      <!--            <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--          </mat-form-field>-->
-      <!--        </div>-->
-
-      <!--      </div>-->
-      <!--      <mat-divider class="my-4!"/>-->
-
-      <!--      <div class="flex justify-between items-center gap-4">-->
-      <!--        <div class='small-input w-1/3 text-sm'>-->
-      <!--          <mat-slide-toggle formControlName='showInCalendar'-->
-      <!--                            class="mb-4" color="primary">-->
-      <!--            Show In Calendar-->
-      <!--          </mat-slide-toggle>-->
-      <!--        </div>-->
-
-      <!--        <div class='w-1/3'>-->
-      <!--          <mat-slide-toggle formControlName='isDemo'-->
-      <!--                            class="mb-4 text-sm" color="primary">-->
-      <!--            Is Demo-->
-      <!--          </mat-slide-toggle>-->
-      <!--        </div>-->
-
-      <!--        <div class='small-input w-1/3 text-sm'>-->
-      <!--          <mat-slide-toggle formControlName='showIntroduction'-->
-      <!--                            class="mb-4" color="primary">-->
-      <!--            Show Introduction-->
-      <!--          </mat-slide-toggle>-->
-      <!--        </div>-->
-      <!--      </div>-->
-      <!--      <mat-divider class="my-4!"/>-->
-      <!--      &lt;!&ndash;      }&ndash;&gt;-->
-
-      <!--      <div class="flex justify-between items-start gap-4">-->
-      <!--        <div formGroupName="startText" class="w-full">-->
-      <!--          <div class="flex justify-between items-center gap-4">-->
-      <!--            <label for="startText" class="text-sm">Start Text</label>-->
-      <!--            <div class='small-input text-sm'>-->
-      <!--              @for (language of form.controls.languages.value; track language) {-->
-      <!--                <button mat-icon-button class="tiny uppercase"-->
-      <!--                        (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'-->
-      <!--                        [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">-->
-      <!--                  <span class="h-full flex items-center justify-center"><span-->
-      <!--                      class="text-sm font-bold">{{ language.id }}</span></span>-->
-      <!--                </button>-->
-      <!--              }-->
-      <!--            </div>-->
-      <!--          </div>-->
-      <!--          @for (language of form.controls.languages.value; track language) {-->
-      <!--            @if (language.id === selectedLanguage) {-->
-      <!--              <mat-form-field class='small-input w-full' appearance='outline'>-->
-      <!--                <textarea matInput rows="4" [formControlName]='language.id'></textarea>-->
-      <!--              </mat-form-field>-->
-      <!--            }-->
-      <!--          }-->
-      <!--        </div>-->
-
-      <!--        <div formGroupName="endText" class="w-full">-->
-      <!--          <div class="flex justify-between items-center gap-4">-->
-      <!--            <label for="endText" class="text-sm">End Text</label>-->
-      <!--            <div class='small-input text-sm'>-->
-      <!--              @for (language of form.controls.languages.value; track language) {-->
-      <!--                <button mat-icon-button class="tiny uppercase"-->
-      <!--                        (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'-->
-      <!--                        [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">-->
-      <!--                  <span class="h-full flex items-center justify-center"><span-->
-      <!--                      class="text-sm font-bold">{{ language.id }}</span></span>-->
-      <!--                </button>-->
-      <!--              }-->
-      <!--            </div>-->
-      <!--          </div>-->
-      <!--          @for (language of form.controls.languages.value; track language) {-->
-      <!--            @if (language.id === selectedLanguage) {-->
-      <!--              <mat-form-field class='small-input w-full' appearance='outline'>-->
-      <!--                <textarea matInput rows="4" [formControlName]='language.id'></textarea>-->
-      <!--              </mat-form-field>-->
-      <!--            }-->
-      <!--          }-->
-      <!--        </div>-->
-
-      <!--        <div formGroupName="warn" class="w-full">-->
-      <!--          <div class="flex justify-between items-center gap-4">-->
-      <!--            <label for="warn" class="text-sm">Warn Text</label>-->
-      <!--            <div class='small-input text-sm'>-->
-      <!--              @for (language of form.controls.languages.value; track language) {-->
-      <!--                <button mat-icon-button class="tiny uppercase"-->
-      <!--                        (click)='$event.stopPropagation(); selectedLanguage = language.id.toString()'-->
-      <!--                        [class]="selectedLanguage === language.id ? 'text-primary! dark:text-primary-dark!' : 'text-neutral-400! dark:text-neutral-500!'">-->
-      <!--                  <span class="h-full flex items-center justify-center"><span-->
-      <!--                      class="text-sm font-bold">{{ language.id }}</span></span>-->
-      <!--                </button>-->
-      <!--              }-->
-      <!--            </div>-->
-      <!--          </div>-->
-      <!--          @for (language of form.controls.languages.value; track language) {-->
-      <!--            @if (language.id === selectedLanguage) {-->
-      <!--              <mat-form-field class='small-input w-full' appearance='outline'>-->
-      <!--                <textarea matInput rows="4" [formControlName]='language.id'></textarea>-->
-      <!--              </mat-form-field>-->
-      <!--            }-->
-      <!--          }-->
-      <!--        </div>-->
-
-      <!--        &lt;!&ndash;        <div formGroupName="endText" class="w-full">&ndash;&gt;-->
-      <!--        &lt;!&ndash;          <label for="startText" class="text-sm">End Text</label>&ndash;&gt;-->
-      <!--        &lt;!&ndash;          <mat-form-field class='small-input w-full'&ndash;&gt;-->
-      <!--        &lt;!&ndash;                          appearance='outline'>&ndash;&gt;-->
-      <!--        &lt;!&ndash;            <input matInput formControlName="translation"/>&ndash;&gt;-->
-      <!--        &lt;!&ndash;            @if (dialogData.language !== 'en') {&ndash;&gt;-->
-      <!--        &lt;!&ndash;              <mat-hint align="start">ENGLISH: {{ dialogData.entity.endText['en'] }}</mat-hint>&ndash;&gt;-->
-      <!--        &lt;!&ndash;            }&ndash;&gt;-->
-      <!--        &lt;!&ndash;          </mat-form-field>&ndash;&gt;-->
-      <!--        &lt;!&ndash;        </div>&ndash;&gt;-->
-
-      <!--        &lt;!&ndash;        <div formGroupName="warn" class="w-full">&ndash;&gt;-->
-      <!--        &lt;!&ndash;          <label for="startText" class="text-sm">Warn Text</label>&ndash;&gt;-->
-      <!--        &lt;!&ndash;          <mat-form-field class='small-input w-full'&ndash;&gt;-->
-      <!--        &lt;!&ndash;                          appearance='outline'>&ndash;&gt;-->
-      <!--        &lt;!&ndash;            <input matInput formControlName="translation"/>&ndash;&gt;-->
-      <!--        &lt;!&ndash;            @if (dialogData.language !== 'en') {&ndash;&gt;-->
-      <!--        &lt;!&ndash;              <mat-hint align="start">ENGLISH: {{ dialogData.entity.warn['en'] }}</mat-hint>&ndash;&gt;-->
-      <!--        &lt;!&ndash;            }&ndash;&gt;-->
-      <!--        &lt;!&ndash;          </mat-form-field>&ndash;&gt;-->
-      <!--        &lt;!&ndash;        </div>&ndash;&gt;-->
-      <!--      </div>-->
-
-      <!--      <mat-divider class="my-4!"/>-->
-
-      <!--      @if (this.form.controls.type.value !== 'on_demand') {-->
-      <!--        <div formGroupName="protocol">-->
-      <!--          <div class="flex justify-between items-start gap-4">-->
-      <!--            &lt;!&ndash;        @if (dialogData.language === 'en') {&ndash;&gt;-->
-      <!--            <div formGroupName="repeatProtocol" class="border-1 rounded-lg border-neutral-300 p-2 w-full">-->
-      <!--              <p class="text-base">Repeat Protocol *</p>-->
-      <!--              <div class="flex items-start gap-1">-->
-      <!--                <div class="w-1/2">-->
-      <!--                  <label for="amount" class="text-sm">Amount *</label>-->
-      <!--                  <mat-form-field class='small-input' appearance='outline'>-->
-      <!--                    <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--                    <input matInput formControlName='amount' type="number" min="1" max="10000" required/>-->
-      <!--                  </mat-form-field>-->
-      <!--                </div>-->
-      <!--                <div class="w-1/2">-->
-      <!--                  <label for="unit" class="text-sm">Unit *</label>-->
-      <!--                  <mat-form-field class='small-input' appearance='outline'>-->
-      <!--                    <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--                    <mat-select formControlName='unit' required>-->
-      <!--                      @for (unit of units; track unit.name) {-->
-      <!--                        <mat-option [value]="unit.name">{{ unit.label }}</mat-option>-->
-      <!--                      }-->
-      <!--                    </mat-select>-->
-      <!--                  </mat-form-field>-->
-      <!--                </div>-->
-      <!--              </div>-->
-      <!--            </div>-->
-      <!--            &lt;!&ndash;          <mat-divider class="my-4!"/>&ndash;&gt;-->
-
-      <!--            <div formGroupName="repeatQuestionnaire" class="border-1 rounded-lg border-neutral-300 p-2 w-full">-->
-      <!--              <p class="text-base">Repeat Questionnaire *</p>-->
-
-      <!--              <div class="flex items-center gap-1">-->
-      <!--                <div class="">-->
-      <!--                  &lt;!&ndash;                <label for="unitsFromZero" class="text-sm">Units From Zero *</label>&ndash;&gt;-->
-      <!--                  @for (time of form.controls.protocol.controls.repeatQuestionnaire.controls.unitsFromZero.controls; let-->
-      <!--                      i = $index; track time) {-->
-      <!--                    <div class="flex items-center gap-2">-->
-      <!--                      <mat-form-field class='small-input'-->
-      <!--                                      appearance='outline' subscriptSizing="dynamic">-->
-      <!--                        &lt;!&ndash;                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>&ndash;&gt;-->
-      <!--                        <input matInput [formControl]="time">-->
-      <!--                        <span matSuffix class="mx-4 text-neutral-500! dark:text-neutral-400">-->
-      <!--                    {{ time.value | time }}-->
-      <!--                  </span>-->
-
-      <!--                      </mat-form-field>-->
-      <!--                      <button class="material-symbols-outlined text-red-500" (click)="removeTime(i)">remove_circle-->
-      <!--                      </button>-->
-      <!--                    </div>-->
-      <!--                  }-->
-      <!--                  <button class="material-symbols-outlined" (click)="addTime()">add_circle</button>-->
-      <!--                </div>-->
-
-
-      <!--                &lt;!&ndash;              <div>&ndash;&gt;-->
-      <!--                &lt;!&ndash;                <label for="unit" class="text-sm">Unit *</label>&ndash;&gt;-->
-      <!--                &lt;!&ndash;                <mat-form-field class='small-input w-1/2' appearance='outline'>&ndash;&gt;-->
-      <!--                &lt;!&ndash;                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>&ndash;&gt;-->
-      <!--                &lt;!&ndash;                  <mat-select formControlName='unit' required>&ndash;&gt;-->
-      <!--                &lt;!&ndash;                    @for (unit of units; track unit.name) {&ndash;&gt;-->
-      <!--                &lt;!&ndash;                      <mat-option [value]="unit.name">{{ unit.label }}</mat-option>&ndash;&gt;-->
-      <!--                &lt;!&ndash;                    }&ndash;&gt;-->
-      <!--                &lt;!&ndash;                  </mat-select>&ndash;&gt;-->
-      <!--                &lt;!&ndash;                </mat-form-field>&ndash;&gt;-->
-      <!--                &lt;!&ndash;              </div>&ndash;&gt;-->
-      <!--              </div>-->
-      <!--            </div>-->
-      <!--          </div>-->
-      <!--          <mat-divider class="my-4!"/>-->
-
-      <!--          <div class="border-1 rounded-lg border-neutral-300 p-2" formGroupName="completionWindow">-->
-      <!--            <p class="text-base">Completion Window</p>-->
-      <!--            <div class="flex items-center gap-4">-->
-      <!--              &lt;!&ndash;              <div>&ndash;&gt;-->
-      <!--              &lt;!&ndash;                <label for="amount" class="text-sm">Amount</label>&ndash;&gt;-->
-      <!--              &lt;!&ndash;                <mat-form-field class='suffix small-input w-1/2'&ndash;&gt;-->
-      <!--              &lt;!&ndash;                                appearance='outline'>&ndash;&gt;-->
-      <!--              &lt;!&ndash;                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>&ndash;&gt;-->
-      <!--              &lt;!&ndash;                  <input matInput formControlName='amount' type="number" min="1" max="10000"/>&ndash;&gt;-->
-      <!--              &lt;!&ndash;                  <mat-select formControlName='unit' class="text-2xl">&ndash;&gt;-->
-      <!--              &lt;!&ndash;                    @for (unit of units; track unit.name) {&ndash;&gt;-->
-      <!--              &lt;!&ndash;                      <mat-option [value]="unit.name">{{ unit.label }}</mat-option>&ndash;&gt;-->
-      <!--              &lt;!&ndash;                    }&ndash;&gt;-->
-      <!--              &lt;!&ndash;                  </mat-select>&ndash;&gt;-->
-      <!--              &lt;!&ndash;                </mat-form-field>&ndash;&gt;-->
-      <!--              &lt;!&ndash;              </div>&ndash;&gt;-->
-
-      <!--              <div>-->
-      <!--                <label for="amount" class="text-sm">Amount</label>-->
-      <!--                <mat-form-field class='small-input w-1/2'-->
-      <!--                                appearance='outline'>-->
-      <!--                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--                  <input matInput formControlName='amount' type="number" min="1" max="10000"/>-->
-      <!--                </mat-form-field>-->
-      <!--              </div>-->
-      <!--              <div>-->
-      <!--                <label for="unit" class="text-sm">Unit</label>-->
-      <!--                <mat-form-field class='small-input w-1/2'-->
-      <!--                                appearance='outline'>-->
-      <!--                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--                  <mat-select formControlName='unit'>-->
-      <!--                    @for (unit of units; track unit.name) {-->
-      <!--                      <mat-option [value]="unit.name">{{ unit.label }}</mat-option>-->
-      <!--                    }-->
-      <!--                  </mat-select>-->
-      <!--                </mat-form-field>-->
-      <!--              </div>-->
-      <!--            </div>-->
-      <!--          </div>-->
-      <!--          <mat-divider class="my-4!"/>-->
-
-      <!--          &lt;!&ndash;          <div class="border-1 rounded-lg border-neutral-300 p-2" formGroupName="clinicalProtocol">&ndash;&gt;-->
-      <!--          &lt;!&ndash;            <div>&ndash;&gt;-->
-      <!--          &lt;!&ndash;              <mat-slide-toggle formControlName='requiresInClinicCompletion'&ndash;&gt;-->
-      <!--          &lt;!&ndash;                                class="mb-4 text-sm" color="primary">&ndash;&gt;-->
-      <!--          &lt;!&ndash;                Requires In Clinic Completion&ndash;&gt;-->
-      <!--          &lt;!&ndash;              </mat-slide-toggle>&ndash;&gt;-->
-      <!--          &lt;!&ndash;            </div>&ndash;&gt;-->
-
-      <!--          &lt;!&ndash;            <div class="flex items-center gap-4" formGroupName="repeatAfterClinicVisit">&ndash;&gt;-->
-      <!--          &lt;!&ndash;              <div>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                <label for="unitsFromZero" class="text-sm">Units From Zero</label>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                <mat-form-field class='small-input w-1/4'&ndash;&gt;-->
-      <!--          &lt;!&ndash;                                appearance='outline'>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                  <input matInput formControlName='unitsFromZero'/>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                </mat-form-field>&ndash;&gt;-->
-      <!--          &lt;!&ndash;              </div>&ndash;&gt;-->
-      <!--          &lt;!&ndash;              <div>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                <label for="unit" class="text-sm">Unit</label>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                <mat-form-field class='small-input w-1/4'&ndash;&gt;-->
-      <!--          &lt;!&ndash;                                appearance='outline'>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                  <mat-select formControlName='unit'>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                    @for (unit of units; track unit.name) {&ndash;&gt;-->
-      <!--          &lt;!&ndash;                      <mat-option [value]="unit.name">{{ unit.label }}</mat-option>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                    }&ndash;&gt;-->
-      <!--          &lt;!&ndash;                  </mat-select>&ndash;&gt;-->
-      <!--          &lt;!&ndash;                </mat-form-field>&ndash;&gt;-->
-      <!--          &lt;!&ndash;              </div>&ndash;&gt;-->
-      <!--          &lt;!&ndash;            </div>&ndash;&gt;-->
-      <!--          &lt;!&ndash;          </div>&ndash;&gt;-->
-      <!--          &lt;!&ndash;          <mat-divider class="my-4!"/>&ndash;&gt;-->
-      <!--          &lt;!&ndash;        }&ndash;&gt;-->
-
-      <!--          <div class="border-1 rounded-lg border-neutral-300 p-2" formGroupName="notification">-->
-      <!--            <p class="text-base">Notification</p>-->
-      <!--            <div formGroupName="title">-->
-      <!--              <label for="en" class="text-sm">Title</label>-->
-      <!--              <mat-form-field class='small-input w-1/2'-->
-      <!--                              appearance='outline'>-->
-      <!--                <input matInput formControlName="translation"/>-->
-      <!--                &lt;!&ndash;              @if (dialogData.language !== 'en') {&ndash;&gt;-->
-      <!--                &lt;!&ndash;                <mat-hint align="start">ENGLISH: {{ dialogData.entity.protocol.notification?.title?.['en'] }}</mat-hint>&ndash;&gt;-->
-      <!--                &lt;!&ndash;              }&ndash;&gt;-->
-      <!--              </mat-form-field>-->
-      <!--            </div>-->
-
-      <!--            <div formGroupName="text">-->
-      <!--              <label for="en" class="text-sm">Text</label>-->
-      <!--              <mat-form-field class='small-input w-1/2'-->
-      <!--                              appearance='outline'>-->
-      <!--                <input matInput formControlName="translation"/>-->
-      <!--                &lt;!&ndash;              @if (dialogData.language !== 'en') {&ndash;&gt;-->
-      <!--                &lt;!&ndash;                <mat-hint align="start">ENGLISH: {{ dialogData.entity.protocol.notification?.text?.['en'] }}</mat-hint>&ndash;&gt;-->
-      <!--                &lt;!&ndash;              }&ndash;&gt;-->
-      <!--              </mat-form-field>-->
-      <!--            </div>-->
-      <!--          </div>-->
-      <!--          <mat-divider class="my-4!"/>-->
-
-      <!--          &lt;!&ndash;        @if (dialogData.language === 'en') {&ndash;&gt;-->
-      <!--          <div class="border-1 rounded-lg border-neutral-300 p-2" formGroupName="reminders">-->
-      <!--            <p class="text-base">reminders</p>-->
-      <!--            <div class="flex items-center gap-4">-->
-      <!--              <div class="w-1/3">-->
-      <!--                <label for="amount" class="text-sm">Amount</label>-->
-      <!--                <mat-form-field class='small-input w-full'-->
-      <!--                                subscriptSizing="dynamic"-->
-      <!--                                appearance='outline'-->
-      <!--                                floatLabel='always'>-->
-      <!--                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--                  <input matInput formControlName='amount' type="number" min="1" max="10000"/>-->
-      <!--                </mat-form-field>-->
-      <!--              </div>-->
-
-      <!--              <div class="w-1/3">-->
-      <!--                <label for="unit" class="text-sm">Unit</label>-->
-      <!--                <mat-form-field class='small-input w-1/3'-->
-      <!--                                subscriptSizing="dynamic"-->
-      <!--                                appearance='outline'-->
-      <!--                                floatLabel='always'>-->
-      <!--                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--                  <mat-select formControlName='unit'>-->
-      <!--                    @for (unit of units; track unit.name) {-->
-      <!--                      <mat-option [value]="unit.name">{{ unit.label }}</mat-option>-->
-      <!--                    }-->
-      <!--                  </mat-select>-->
-      <!--                </mat-form-field>-->
-      <!--              </div>-->
-      <!--              <div class="w-1/3">-->
-      <!--                <label for="repeat" class="text-sm">Repeat</label>-->
-      <!--                <mat-form-field class='small-input w-1/3'-->
-      <!--                                subscriptSizing="dynamic"-->
-      <!--                                appearance='outline'-->
-      <!--                                floatLabel='always'>-->
-      <!--                  <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>-->
-      <!--                  <input matInput type="number" formControlName='repeat'/>-->
-      <!--                </mat-form-field>-->
-      <!--              </div>-->
-      <!--            </div>-->
-      <!--          </div>-->
-      <!--          &lt;!&ndash;        }&ndash;&gt;-->
-      <!--        </div>-->
-      <!--      }-->
     </form>
+  }
   }
 </mat-dialog-content>
 @if (error$()) {
@@ -1009,4 +340,3 @@
 <rb-dialog-actions [mode$]='dialogData.mode'
                    [form$]='form'
                    (actionTriggered)='onAction($event)'/>
-<!--}-->
