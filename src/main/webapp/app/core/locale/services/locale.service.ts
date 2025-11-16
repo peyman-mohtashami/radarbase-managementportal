@@ -1,5 +1,5 @@
 import {inject, Injectable} from '@angular/core';
-import {catchError, Observable, throwError} from "rxjs";
+import {Observable} from "rxjs";
 import {map, take, tap} from 'rxjs/operators';
 import {select, Store} from '@ngrx/store';
 import { TranslateService } from '@ngx-translate/core';
@@ -11,13 +11,8 @@ import {locale} from "../store/locale.selectors";
 import {localeConfig} from "../../config/store/config.selectors";
 import {registerLocaleData} from "@angular/common";
 
-import localeEn from '@angular/common/locales/en';
-import localeEnGb from '@angular/common/locales/en-GB';
-import localeNl from '@angular/common/locales/nl';
-import localeFa from '@angular/common/locales/fa';
 import {Language} from '../../../shared/models/locale.model';
 import {Locale} from 'date-fns';
-import {enGB, enUS, nl, faIR} from 'date-fns/locale';
 
 @Injectable({providedIn: 'root'})
 export class localeService {
@@ -30,21 +25,45 @@ export class localeService {
    */
   readonly locale$ = this.store.pipe(select(locale));
 
-  localeMap: Record<string, any> = {
-    en: localeEn,
-    'en-GB': localeEnGb,
-    nl: localeNl,
-    fa: localeFa,
-  };
+  /**
+   * Decide which Angular locale module to load for a given localeId.
+   * This is dynamic in the sense that it's resolved at runtime,
+   * but the paths in import() remain static (so bundling works).
+   */
+  private getAngularLocaleLoader(localeId: string): (() => Promise<{ default: any }>) | undefined {
+    switch (localeId) {
+      case 'en':
+        return () => import('@angular/common/locales/en');
+      case 'en-GB':
+        return () => import('@angular/common/locales/en-GB');
+      case 'nl':
+        return () => import('@angular/common/locales/nl');
+      case 'fr':
+        return () => import('@angular/common/locales/fr');
+      default:
+        return undefined;
+    }
+  }
 
-  // Map Angular locale codes to date-fns locales
-  private dateFnsLocaleMap: Record<string, Locale> = {
-    'en': enGB,
-    'en-GB': enGB,
-    'nl': nl,
-    'fa': faIR,
-  };
-
+  /**
+   * Decide which date-fns locale module to load for a given localeId.
+   */
+  private getDateFnsLocaleLoader(localeId: string): (() => Promise<Locale>) | undefined {
+    switch (localeId) {
+      case 'en':
+      case 'en-GB':
+        return () =>
+          import('date-fns/locale/en-GB').then(m => m.enGB);
+      case 'nl':
+        return () =>
+          import('date-fns/locale/nl').then(m => m.nl);
+      case 'fr':
+        return () =>
+          import('date-fns/locale/fr').then(m => m.fr);
+      default:
+        return undefined;
+    }
+  }
 
   /**
    * Initializes available locales and sets the app's default locale.
@@ -53,9 +72,10 @@ export class localeService {
   init(): Observable<Language[]> {
     return this.store.select(localeConfig).pipe(
       take(1),
-      tap((languages) => this.initLocales(languages)),
-      catchError((err) => throwError(() => err))
-    )
+      tap((languages) => {
+        this.initLocales(languages)
+      })
+    );
   }
 
   /**
@@ -112,27 +132,44 @@ export class localeService {
     this.store.dispatch(LocaleActions.languageSwitched({ currentLanguage: language }));
   }
 
-  /**
-   * Registers Angular Material and ngx-translate culture and starts translation loading.
-   * @param language Language to register
-   */
   registerCulture(language: Language): void {
     const localeCode = language.locale;
     if (!localeCode) return;
 
-    // Angular i18n locale (for registerLocaleData and DateAdapter)
-    const angularLocaleId = localeCode === 'en-GB' ? 'en-GB' : localeCode.substring(0, 2);
-    this.localeInitializer(angularLocaleId);
+    const angularLocaleId =
+      localeCode === 'en-GB' ? 'en-GB' : localeCode.substring(0, 2);
 
-    // Set date-fns locale for the DateAdapter
-    const dateFnsLocale = this.dateFnsLocaleMap[angularLocaleId];
-    if (dateFnsLocale) {
-      this.dateAdapter.setLocale(dateFnsLocale);
+    this.localeInitializer(angularLocaleId)
+      .then(() => this.switchLanguage(language).subscribe())
+      .catch(err => console.warn('Error initializing locale', angularLocaleId, err));
+  }
+
+  private async localeInitializer(localeId: string): Promise<void> {
+    // Angular i18n locale
+    const angularLoader = this.getAngularLocaleLoader(localeId);
+    if (angularLoader) {
+      try {
+        const module = await angularLoader();
+        registerLocaleData(module.default);
+      } catch (e) {
+        console.warn(`Failed to load Angular locale data for ${localeId}`, e);
+      }
     } else {
-      console.warn(`date-fns locale for ${angularLocaleId} not found`);
+      console.warn(`Angular locale loader for ${localeId} not found`);
     }
 
-    this.switchLanguage(language).subscribe();
+    // date-fns locale
+    const dateFnsLoader = this.getDateFnsLocaleLoader(localeId);
+    if (dateFnsLoader) {
+      try {
+        const locale = await dateFnsLoader();
+        this.dateAdapter.setLocale(locale);
+      } catch (e) {
+        console.warn(`Failed to load date-fns locale for ${localeId}`, e);
+      }
+    } else {
+      console.warn(`date-fns locale loader for ${localeId} not found`);
+    }
   }
 
   /**
@@ -146,14 +183,5 @@ export class localeService {
       tap(() => this.languageSwitched(language)),
       map(() => language)
     );
-  }
-
-  private localeInitializer(localeId: string): void {
-    const localeData = (this.localeMap)[localeId];
-    if (localeData) {
-      registerLocaleData(localeData);
-    } else {
-      console.warn(`Locale ${localeId} not found`);
-    }
   }
 }

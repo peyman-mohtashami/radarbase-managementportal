@@ -10,36 +10,18 @@ import {UiEffects} from "./store/ui.effects";
 import {provideConfig} from "./config/provideConfig";
 import {provideError} from "./error/provideError";
 import {provideLocale} from "./locale/provideLocale";
-import {map} from "rxjs/operators";
 import {provideTranslateService, TranslateLoader} from "@ngx-translate/core";
 import {localeService} from "./locale/services/locale.service";
 import {RuntimeConfigTranslateLoader} from "./locale/runtime-config-translate.loader";
 
 
 function configInitializerFn(configService: ConfigService, themeService: ThemeService, localeService: localeService) {
-  console.log('!!!Class: configInitializerFn, Function: configInitializerFn, Line 20 ' , );
   return async () => {
-    console.log('!!!Class: configInitializerFn, Function: , Line 22 ' , );
     await firstValueFrom(configService.init());
-    console.log('!!!Class: configInitializerFn, Function: , Line 24 ' , );
     await firstValueFrom(themeService.init());
-    console.log('!!!Class: configInitializerFn, Function: , Line 26 ' , );
-    return localeService.init().pipe(map(() => true));
+    await firstValueFrom(localeService.init());
   };
 }
-
-// function configInitializerFn(configService: ConfigService, themeService: ThemeService, localeService: localeService) {
-//   return async () => {
-//     await firstValueFrom(configService.init());
-//     await firstValueFrom(themeService.init());
-//     return localeService.init().pipe(map(() => true));
-//   };
-// }
-
-
-// const localeInitializerFn = (localeService: localeService) => {
-//   return () => localeService.init().pipe(map(() => true));
-// };
 
 export function provideCore() {
   return makeEnvironmentProviders([
@@ -56,7 +38,6 @@ export function provideCore() {
     { provide: TranslateLoader, useClass: RuntimeConfigTranslateLoader },
 
     provideAppInitializer(() => {
-      console.log('!!!Class: provideCore, Function: , Line 55 ' , );
       const initializerFn = configInitializerFn(
         inject(ConfigService),
         inject(ThemeService),
