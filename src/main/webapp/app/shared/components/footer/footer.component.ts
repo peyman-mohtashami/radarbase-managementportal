@@ -10,6 +10,6 @@ import { environment } from '../../../../environments/environment';
   ],
 })
 export class FooterComponent {
-  isMenuOpen$ = input<boolean>(true)
+  isMenuOpen = input<boolean>(true)
   readonly version = environment.version;
 }

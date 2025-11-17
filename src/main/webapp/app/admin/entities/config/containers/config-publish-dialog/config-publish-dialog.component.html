@@ -63,8 +63,10 @@
                   [disabled]='loading$()'
                   (click)='publish()'>
             @if (loading$()) {
+              <ng-container>
               <mat-icon><mat-spinner diameter='20' /></mat-icon>
               {{"ADMIN.config.publish.publishing" | translate}}
+              </ng-container>
             } @else {
               {{"ADMIN.config.publish.publish" | translate}}
             }
@@ -75,8 +77,10 @@
                   [disabled]='loading$()'
                   (click)='discard()'>
             @if (loading$()) {
+              <ng-container>
               <mat-icon><mat-spinner diameter='20' /></mat-icon>
               {{"ADMIN.config.discard.discarding" | translate}}
+              </ng-container>
             } @else {
               {{"ADMIN.config.discard.discard" | translate}}
             }

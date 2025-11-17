@@ -12,7 +12,7 @@
                formControlName='username'
                required
                type="text"/>
-        @if (form.controls.username?.errors?.['required']) {
+        @if (form.controls.username.errors?.['required']) {
           <mat-error>
             {{
               ValidatorError.requiredValidator | translate:
@@ -30,7 +30,7 @@
                formControlName='password'
                required
                type="password"/>
-        @if (form.controls.password?.errors?.['required']) {
+        @if (form.controls.password.errors?.['required']) {
           <mat-error>
             {{
               ValidatorError.requiredValidator | translate:
@@ -40,7 +40,7 @@
         }
       </mat-form-field>
 
-      @if (error || stateError) {
+      @if (error() || stateError()) {
         <rb-message/>
       }
 
@@ -49,9 +49,9 @@
               color='primary'
               type='submit'
               name='update'
-              [disabled]='!form.valid || !form.dirty || isLoading'
+              [disabled]='!form.valid || !form.dirty || loading()'
               (click)='loginHandler()'>
-        @if (isLoading) {
+        @if (loading()) {
           <mat-icon>
             <mat-spinner diameter='20'></mat-spinner>
           </mat-icon>

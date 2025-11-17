@@ -12,9 +12,7 @@ import {FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import {MAT_DIALOG_DATA, MatDialogContent, MatDialogRef} from '@angular/material/dialog';
 
 import {Validator, ValidatorError, ValidatorHint} from "../../../../../shared/utils/validators";
-import { AppProject } from "../../../project/models/project";
 import {AppConfig} from "../../models/config";
-import {Store} from "@ngrx/store";
 import {TranslatePipe} from "@ngx-translate/core";
 import {MatFormField, MatInput} from "@angular/material/input";
 import {ENTITY_NAME} from "../../../../enums/entities";
@@ -22,7 +20,6 @@ import {SubjectConfigService} from '../../../subject/services/subject-config.ser
 import {HttpErrorResponse} from '@angular/common/http';
 import {toSignal} from '@angular/core/rxjs-interop';
 import {debounceTime} from 'rxjs/operators';
-import {locale} from '../../../../../core/locale/store/locale.selectors';
 import {DetailType} from '../../../../enums/detail-type';
 import {DialogMode} from '../../../../enums/dialog';
 import {DialogTitleComponent} from '../../../../components/dialog/dialog-title/dialog-title.component';
@@ -30,7 +27,6 @@ import {
   DialogBodyDescriptionComponent
 } from '../../../../components/dialog/dialog-body-description/dialog-body-description.component';
 import {DialogActionsComponent} from '../../../../components/dialog/dialog-actions/dialog-actions.component';
-import {JsonPipe} from "@angular/common";
 import {CdkTextareaAutosize} from "@angular/cdk/text-field";
 
 @Component({
@@ -45,12 +41,11 @@ import {CdkTextareaAutosize} from "@angular/cdk/text-field";
     DialogActionsComponent,
     MatInput,
     ReactiveFormsModule,
-    JsonPipe,
     CdkTextareaAutosize
   ]
 })
 export class ConfigDialogComponent implements OnInit, AfterViewInit {
-  private store = inject(Store);
+  // private store = inject(Store);
   private configService = inject(SubjectConfigService);
   private dialogRef = inject(MatDialogRef<ConfigDialogComponent>);
   public dialogData = inject(MAT_DIALOG_DATA) as {
@@ -80,7 +75,7 @@ export class ConfigDialogComponent implements OnInit, AfterViewInit {
   @Output()
   dialogActionEvent = new EventEmitter<{ action: DialogMode, entity?: AppConfig }>();
 
-  dateFormat = 'mm/dd/yyy';
+  // dateFormat = 'mm/dd/yyy';
 
   private readonly formValueChanges = toSignal(
     this.form.valueChanges.pipe(debounceTime(300)),
@@ -96,9 +91,9 @@ export class ConfigDialogComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    this.store?.select(locale).subscribe((locale) => {
-      this.dateFormat = locale.currentLanguage?.dateFormat || 'mm/dd/yyy';
-    });
+    // this.store?.select(locale).subscribe((locale) => {
+    //   this.dateFormat = locale.currentLanguage?.dateFormat || 'mm/dd/yyy';
+    // });
 
     this.form.patchValue(this.dialogData.entity);
   }

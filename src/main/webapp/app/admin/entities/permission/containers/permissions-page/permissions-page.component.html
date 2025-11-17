@@ -56,7 +56,7 @@
       }
     </div>
   }
-  @if (visibleEntities$()?.length) {
+  @if (visibleEntities$().length) {
     @for (entity of visibleEntities$(); track entity.id) {
       <rb-permission-table-row [entity$]="entity"
                                [entityUpdateTrigger$]="dialogService.dialogUpdateEvent$()"

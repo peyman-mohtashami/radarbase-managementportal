@@ -24,10 +24,10 @@
                       appearance="outline">
         <input matInput formControlName='sourceDataType' required
                id="search-source-data-type" autocomplete="off" data-lpignore="true"/>
-        @if (form.controls.sourceDataType?.errors?.['pattern']) {
+        @if (form.controls.sourceDataType.errors?.['pattern']) {
           <mat-error>{{ValidatorError.normalTextValidator}}</mat-error>
         }
-        @if (form.controls.sourceDataType?.errors?.['required']) {
+        @if (form.controls.sourceDataType.errors?.['required']) {
           <mat-error>
             {{ValidatorError.requiredValidator | translate: {value: 'ADMIN.sourceData.sourceDataType.label' | translate } }}
           </mat-error>
@@ -46,7 +46,7 @@
                       appearance="outline">
         <input matInput formControlName='sourceDataName' required
                id="search-source-data-name" autocomplete="off" data-lpignore="true" />
-        @if (form.controls.sourceDataName?.errors?.['required']) {
+        @if (form.controls.sourceDataName.errors?.['required']) {
           <mat-error>
             {{ValidatorError.requiredValidator | translate: {value: 'ADMIN.sourceData.sourceDataName.label' | translate } }}
           </mat-error>

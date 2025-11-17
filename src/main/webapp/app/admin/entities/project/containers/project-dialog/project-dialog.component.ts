@@ -19,14 +19,12 @@ import {
 import {MatDatepicker, MatDatepickerInput, MatDatepickerToggle} from '@angular/material/datepicker';
 import {MatOption, MatSelect} from '@angular/material/select';
 import {AppSourceType, RadarSourceType} from '../../../source-type/models/source-type';
-import {locale} from '../../../../../core/locale/store/locale.selectors';
-import {Store} from '@ngrx/store';
 import {DialogTitleComponent} from '../../../../components/dialog/dialog-title/dialog-title.component';
 import {
   DialogBodyDescriptionComponent
 } from '../../../../components/dialog/dialog-body-description/dialog-body-description.component';
 import {DialogActionsComponent} from '../../../../components/dialog/dialog-actions/dialog-actions.component';
-import {JsonPipe} from "@angular/common";
+import {LocaleService} from "../../../../../core/locale/services/locale.service";
 
 @Component({
   selector: 'rb-project-dialog',
@@ -52,11 +50,10 @@ import {JsonPipe} from "@angular/common";
     MatSelect,
     MatDatepickerInput,
     MatSuffix,
-    JsonPipe,
   ]
 })
 export class ProjectDialogComponent implements OnInit, AfterViewInit {
-  private store = inject(Store);
+  localeService = inject(LocaleService);
   private configService = inject(ProjectConfigService);
   private dialogRef = inject(MatDialogRef<ProjectDialogComponent>);
   public dialogData = inject(MAT_DIALOG_DATA) as {
@@ -108,7 +105,7 @@ export class ProjectDialogComponent implements OnInit, AfterViewInit {
     {initialValue: this.form.getRawValue()}
   );
 
-  dateFormat = 'mm/dd/yyy';
+  // dateFormat = 'mm/dd/yyy';
 
   minDate: Date = new Date(2000, 0, 1);
   maxDate: Date = new Date(2050, 0, 1);
@@ -122,10 +119,10 @@ export class ProjectDialogComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    console.log('Class: ProjectDialogComponent, Function: ngOnInit, Line 122 ' , this.dialogData);
-    this.store?.select(locale).subscribe((locale) => {
-      this.dateFormat = locale.currentLanguage?.dateFormat || 'mm/dd/yyy';
-    });
+    // console.log('Class: ProjectDialogComponent, Function: ngOnInit, Line 122 ' , this.dialogData);
+    // this.store?.select(locale).subscribe((locale) => {
+    //   this.dateFormat = locale.currentLanguage?.dateFormat || 'mm/dd/yyy';
+    // });
 
     this.form.controls.projectName.addValidators(this.duplicateValidator);
     this.form.patchValue(this.dialogData.entity);

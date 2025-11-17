@@ -1,4 +1,4 @@
-@if (filters$()?.length) {
+@if (filters$().length) {
   <div class='rounded-sm'>
     @if (form) {
       <form [formGroup]="form" novalidate autocomplete="off" class='w-full flex gap-1 justify-between'>
@@ -26,7 +26,7 @@
 
                 @if (filter.type === FilterType.INPUT) {
                   <mat-form-field class="m-0! small no-subscript"
-                                  [class.mat-focused]="form?.controls?.[filter.name]?.value"
+                                  [class.mat-focused]="form.controls[filter.name]?.value"
 
 
                   appearance="outline">
@@ -45,7 +45,7 @@
                            matInput autocomplete="off" data-lpignore="true"
                            placeholder='{{ filter.label | translate }}'>
 <!--                    <input matInput type="text" [formControlName]='filter.name'>-->
-                      @if (form?.controls?.[filter.name]?.value) {
+                      @if (form.controls[filter.name]?.value) {
                         <button matSuffix matIconButton aria-label="Clear" class="mx-2 tiny" (click)="form.controls[filter.name].setValue('')">
                           <mat-icon>close</mat-icon>
                         </button>
@@ -60,7 +60,7 @@
                                   appearance="outline"
                                   floatLabel="auto"
                                   subscriptSizing="dynamic">
-                  <input [formControlName]='filter.name' matInput [matDatepicker]="picker" [placeholder]='dateFormat'>
+                  <input [formControlName]='filter.name' matInput [matDatepicker]="picker" [placeholder]='localeService.currentLocale()?.dateFormat || "dd/MM/yyyy"'>
                   <mat-datepicker-toggle matSuffix [for]="picker"/>
                   <mat-datepicker #picker/>
                   </mat-form-field>
@@ -72,8 +72,8 @@
                                   appearance="outline"
                                   subscriptSizing="fixed">
                     <mat-date-range-input [rangePicker]="rangePicker">
-                      <input matStartDate [formControlName]="filter.names[0]" [placeholder]='dateFormat'>
-                      <input matEndDate [formControlName]="filter.names[1]" [placeholder]='dateFormat'>
+                      <input matStartDate [formControlName]="filter.names[0]" [placeholder]='localeService.currentLocale()?.dateFormat || "dd/MM/yyyy"'>
+                      <input matEndDate [formControlName]="filter.names[1]" [placeholder]='localeService.currentLocale()?.dateFormat || "dd/MM/yyyy"'>
                     </mat-date-range-input>
                     <mat-datepicker-toggle matSuffix [for]="rangePicker"/>
                     <mat-date-range-picker #rangePicker/>
@@ -143,7 +143,7 @@
                             <input [formControlName]='filter.name'
                                    matInput
                                    [matDatepicker]="filterDatePicker"
-                                   [placeholder]='dateFormat'>
+                                   [placeholder]='localeService.currentLocale()?.dateFormat || "dd/MM/yyyy"'>
                             <mat-datepicker-toggle matSuffix [for]="filterDatePicker"/>
                             <mat-datepicker #filterDatePicker/>
                           </mat-form-field>
@@ -156,8 +156,8 @@
                                             (click)="$event.stopPropagation()">
 <!--                              <input [formControlName]='filter.names[0]'>-->
                               <mat-date-range-input [rangePicker]="rangePicker">
-                                <input matStartDate [formControlName]="filter.names[0]" [placeholder]='dateFormat'>
-                                <input matEndDate [formControlName]="filter.names[1]" [placeholder]='dateFormat'>
+                                <input matStartDate [formControlName]="filter.names[0]" [placeholder]='localeService.currentLocale()?.dateFormat || "dd/MM/yyyy"'>
+                                <input matEndDate [formControlName]="filter.names[1]" [placeholder]='localeService.currentLocale()?.dateFormat || "dd/MM/yyyy"'>
                               </mat-date-range-input>
                               <mat-datepicker-toggle matSuffix [for]="rangePicker"/>
                               <mat-date-range-picker #rangePicker/>

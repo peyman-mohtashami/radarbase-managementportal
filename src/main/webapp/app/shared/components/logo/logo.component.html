@@ -1,5 +1,3 @@
 <a [routerLink]="['/admin/organizations']">
-  @if ((instanceConfig$ | async)?.logo; as logo) {
-    <img class="max-h-10 inline" [src]="logo" alt="App Logo">
-  }
+  <img class="max-h-10 inline" [src]="url()" alt="App Logo">
 </a>

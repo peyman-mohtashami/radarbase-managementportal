@@ -15,7 +15,7 @@
       <mat-form-field subscriptSizing="fixed"
                       [appearance]='dialogData.entity ? "fill": "outline"'>
         <input matInput formControlName='clientId' required />
-        @if (form.controls.clientId?.errors; as errors) {
+        @if (form.controls.clientId.errors; as errors) {
           <mat-error>
             @if (errors?.['duplicate']) {
               {{ 'ADMIN.client.clientId.duplicate' | translate }}
@@ -47,7 +47,7 @@
                   (click)='generateRandomSecret(36)'>
             {{ 'ADMIN.client.clientSecret.generateKey' | translate }}
           </button>
-          @if (form.controls.clientSecret?.errors; as errors) {
+          @if (form.controls.clientSecret.errors; as errors) {
             <mat-error>
               @if (errors?.['required']) {
                 {{ValidatorError.requiredValidator | translate: {value: 'ADMIN.client.clientSecret.label' | translate} }}
@@ -61,7 +61,7 @@
       <mat-form-field subscriptSizing="fixed" class="mb-16"
                       appearance='outline'>
         <textarea rows="3" matInput formControlName='scope' required></textarea>
-        @if (form.controls.scope?.errors; as errors) {
+        @if (form.controls.scope.errors; as errors) {
           <mat-error>
             @if (errors?.['pattern']) {
               {{ValidatorError.normalTextValidator}}
@@ -78,7 +78,7 @@
       <mat-form-field class="mb-4" subscriptSizing="fixed"
                       appearance='outline'>
         <input matInput formControlName='resourceIds' required/>
-        @if (form.controls.resourceIds?.errors; as errors) {
+        @if (form.controls.resourceIds.errors; as errors) {
           <mat-error>
             @if (errors?.['pattern']) {
               {{ValidatorError.normalTextValidator}}
@@ -149,7 +149,7 @@
         <input matInput
                formControlName='accessTokenValiditySeconds'
                type='number' required/>
-        @if (form.controls.accessTokenValiditySeconds?.errors; as errors) {
+        @if (form.controls.accessTokenValiditySeconds.errors; as errors) {
           <mat-error>
             @if (errors?.['required']) {
               {{ValidatorError.requiredValidator | translate: {value: 'ADMIN.client.accessTokenValiditySeconds.label' | translate} }}
@@ -168,7 +168,7 @@
         <input matInput
                formControlName='refreshTokenValiditySeconds'
                type='number' required />
-        @if (form.controls.accessTokenValiditySeconds?.errors; as errors) {
+        @if (form.controls.accessTokenValiditySeconds.errors; as errors) {
           <mat-error>
             @if (errors?.['required']) {
               {{ValidatorError.requiredValidator | translate: {value: 'ADMIN.client.refreshTokenValiditySeconds.label' | translate} }}

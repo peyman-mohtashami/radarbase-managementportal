@@ -33,24 +33,22 @@ import {MatIcon} from '@angular/material/icon';
 import {MatProgressSpinner} from '@angular/material/progress-spinner';
 import {SubjectDetailsComponent} from '../../components/subject-details/subject-details.component';
 import {DetailType} from '../../../../enums/detail-type';
-import {locale} from '../../../../../core/locale/store/locale.selectors';
-import {Store} from '@ngrx/store';
+// import {locale} from '../../../../../core/locale/store/locale.selectors';
+// import {Store} from '@ngrx/store';
 import {DialogActionsComponent} from '../../../../components/dialog/dialog-actions/dialog-actions.component';
 import {DialogTitleComponent} from '../../../../components/dialog/dialog-title/dialog-title.component';
 import {
   DialogBodyDescriptionComponent
 } from '../../../../components/dialog/dialog-body-description/dialog-body-description.component';
 import {MatDynamicInputComponent} from '../../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component';
+import {LocaleService} from "../../../../../core/locale/services/locale.service";
 
 @Component({
   selector: 'rb-subject-dialog',
   templateUrl: './subject-dialog.component.html',
   imports: [
     TranslatePipe,
-    DialogActionsComponent,
-    DialogTitleComponent,
     MatDialogContent,
-    DialogBodyDescriptionComponent,
     ReactiveFormsModule,
     MatFormField,
     MatInput,
@@ -60,7 +58,6 @@ import {MatDynamicInputComponent} from '../../../../../shared/components/mat-dyn
     MatSelect,
     MatOption,
     MatError,
-    JsonPipe,
     MatButton,
     MatIcon,
     MatProgressSpinner,
@@ -72,7 +69,9 @@ import {MatDynamicInputComponent} from '../../../../../shared/components/mat-dyn
   ]
 })
 export class SubjectDialogComponent implements OnInit, AfterViewInit {
-  private store = inject(Store);
+  // private store = inject(Store);
+  localeService = inject(LocaleService);
+
   private configService = inject(SubjectConfigService);
   private dialogRef = inject(MatDialogRef<SubjectDialogComponent>);
   public dialogData = inject(MAT_DIALOG_DATA) as {
@@ -112,7 +111,7 @@ export class SubjectDialogComponent implements OnInit, AfterViewInit {
   @Output()
   dialogActionEvent = new EventEmitter<{ action: SubjectDialogMode, entity?: AppSubject }>();
 
-  dateFormat = 'mm/dd/yyy';
+  // dateFormat = 'mm/dd/yyy';
 
   private readonly formValueChanges = toSignal(
     this.form.valueChanges.pipe(debounceTime(300)),
@@ -128,13 +127,13 @@ export class SubjectDialogComponent implements OnInit, AfterViewInit {
   }
 
   ngOnInit() {
-    this.store?.select(locale)
-      // ?.getLocale()
-      // .pipe(takeUntil(this.subscription$))
-      .subscribe((locale) => {
-        // this.dateAdapter?.setLocale(locale.currentLanguage?.locale);
-        this.dateFormat = locale.currentLanguage?.dateFormat || 'mm/dd/yyy';
-      });
+    // this.store?.select(locale)
+    //   // ?.getLocale()
+    //   // .pipe(takeUntil(this.subscription$))
+    //   .subscribe((locale) => {
+    //     // this.dateAdapter?.setLocale(locale.currentLanguage?.locale);
+    //     this.dateFormat = locale.currentLanguage?.dateFormat || 'mm/dd/yyy';
+    //   });
 
     this.extraFields.forEach((field: any) => {
       this.form.controls.attributes.addControl(field.name, new FormControl<string | undefined>(undefined, {validators: null, nonNullable: true}));

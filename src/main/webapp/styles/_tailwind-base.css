@@ -1,3 +1,4 @@
+@import 'tailwindcss';
 /* Tailwind base + config */
 
 /* Explicitly tell Tailwind where to look for class names in Angular templates and TS files */
@@ -5,7 +6,6 @@
 /* Also scan SCSS for class names or @apply usage */
 @source "../**/*.scss";
 
-@import 'tailwindcss';
 
 /* Include any additional sources (for example, third-party components) as needed */
 @custom-variant dark (&:is(.dark *));

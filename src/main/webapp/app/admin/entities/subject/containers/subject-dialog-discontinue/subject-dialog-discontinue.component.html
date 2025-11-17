@@ -49,10 +49,12 @@
             [disabled]='loading$()'
             (click)='onAction("delete")'>
       @if (loading$()) {
+        <ng-container>
         <mat-icon>
           <mat-spinner diameter='20'/>
         </mat-icon>
         {{ 'ADMIN.subject.discontinue.deleting' | translate }}
+        </ng-container>
       } @else {
         {{ 'ADMIN.subject.discontinue.discontinue' | translate }}
       }

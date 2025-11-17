@@ -150,7 +150,7 @@
     </div>
   }
 
-  @if (visibleEntities$()?.length) {
+  @if (visibleEntities$().length) {
     @for (entity of visibleEntities$(); track entity._name) {
       <rb-config-table-row [entity$]="entity"
                            [entityUpdateTrigger$]="dialogService.dialogUpdateEvent$()"

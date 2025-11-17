@@ -1,12 +1,8 @@
-import {inject, Injectable} from '@angular/core';
-import {instanceConfig} from '../../../../core/config/store/config.selectors';
-import {Store} from '@ngrx/store';
-import {toSignal} from '@angular/core/rxjs-interop';
-import {map} from 'rxjs/operators';
+import {computed, inject, Injectable} from '@angular/core';
 import {ENTITY_NAME} from '../../../enums/entities';
-import {ConfigState} from '../../../../core/config/models/config.model';
 import {FilterItem, TableElement} from '../../../models/table.model';
 import {FormFieldType} from '../../../models/dialog.model';
+import {AppCustomizationService} from "../../../../core/app-customization/services/app-customization.service";
 
 export const TableElements: TableElement[] = [
   { name: 'id', width: 'w-16', tableClass: "hidden sm:block", extensionClass: "block sm:hidden", sortable: true, editable: false},
@@ -61,21 +57,20 @@ export const filters: FilterItem[] = [
 
 @Injectable({providedIn: 'root'})
 export class UserConfigService {
-  private readonly store = inject(Store);
+  private readonly appCustomizationService = inject(AppCustomizationService);
 
-  config$ = toSignal(
-    this.store.select(instanceConfig).pipe(
-      map((c: ConfigState | undefined) => c?.entities?.[ENTITY_NAME.user]?.['fields'])
-    ), { initialValue: {} });
+  config = computed(() => {
+    return this.appCustomizationService.entitiesCustomization()[ENTITY_NAME.user];
+  })
 
   getFormFields(): Record<string, boolean> {
-    return this.config$();
+    return this.config();
   }
 
   getTableFields() {
     return TableElements.filter(e => {
       if (e.editable) {
-        return this.config$()?.[e.name] !== false;
+        return this.config()?.[e.name] !== false;
       } else {
         return true;
       }
@@ -83,6 +78,6 @@ export class UserConfigService {
   }
 
   getTableFilters() {
-    return filters.filter(f => this.config$()?.[f.name] !== false);
+    return filters.filter(f => this.config()?.[f.name] !== false);
   }
 }

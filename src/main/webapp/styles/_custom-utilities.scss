@@ -11,39 +11,39 @@
 }
 
 @layer utilities {
-  //#region SCROLLBAR
-  /* Base scrollbar style */
+  /*#region SCROLLBAR*/
+  /* Base scrollbar style*/
   .scrollbar::-webkit-scrollbar {
     width: 8px;
     height: 8px;
   }
 
   .scrollbar::-webkit-scrollbar-track {
-    background: transparent; //#00ff00;//theme('colors.red.500');
+    background: transparent; /*#00ff00;/*theme('colors.red.500');*/
   }
 
   .scrollbar::-webkit-scrollbar-thumb {
-    background-color: var(--rb-accent); //theme('colors.yellow.500');
+    background-color: var(--rb-accent); /*theme('colors.yellow.500');*/
     border-radius: 9999px;
-    //border: 2px solid transparent;//theme('colors.red.300');
+    /*border: 2px solid transparent;/*theme('colors.red.300');*/
   }
 
-  /* Firefox */
+   /*Firefox*/
   .scrollbar {
-    //scrollbar-base-color: #8e24aa;
-    //scrollbar-face-color: #0000ef;
-    //scrollbar-track-color: #0f766e;
+    /*scrollbar-base-color: #8e24aa;*/
+    /*scrollbar-face-color: #0000ef;*/
+    /*scrollbar-track-color: #0f766e;*/
     scrollbar-width: thin;
-    scrollbar-color: var(--rb-accent) transparent; //#8e24aa; //theme('colors.cyan.500') theme('colors.cyan.200');
+    scrollbar-color: var(--rb-accent) transparent; /*#8e24aa; /*theme('colors.cyan.500') theme('colors.cyan.200');*/
   }
 
-  /* Optional hover effect */
+  /*Optional hover effect*/
   .scrollbar::-webkit-scrollbar-thumb:hover {
-    background-color: var(--rb-accent); //theme('colors.orange.600');
+    background-color: var(--rb-accent); /*theme('colors.orange.600');*/
   }
-  //#endregion
+  /*#endregion*/
 
-  //#region TABLE
+  /*#region TABLE*/
   .rb-table {
     @apply w-full text-sm relative px-4;
   }
@@ -68,9 +68,9 @@
     @apply flex gap-4 items-center py-2 px-4 border-t border-t-neutral-300 dark:border-neutral-500;
   }
 
-  //.rb-table-extension-row {
-  //  @apply px-4 mt-0.5 overflow-hidden transition-[height] duration-500 border-t border-t-neutral-300 dark:border-neutral-500 w-full max-w-[calc(100vw-56px)];
-  //}
+  /*.rb-table-extension-row {*/
+  /*  @apply px-4 mt-0.5 overflow-hidden transition-[height] duration-500 border-t border-t-neutral-300 dark:border-neutral-500 w-full max-w-[calc(100vw-56px)];*/
+  /*}*/
   .rb-table-extension-row {
     @apply px-4 mt-0.5 border-t border-t-neutral-300 dark:border-neutral-500 w-full max-w-[calc(100vw-56px)] grid;
   }
@@ -90,18 +90,16 @@
   .grid-container {
     @apply grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-3 2xl:grid-cols-4 3xl:grid-cols-6 gap-4 px-4 text-base items-stretch;
   }
-  //#endregion
+  /*#endregion*/
 
-  //#region SLIDE PANEL
+  /*#region SLIDE PANEL*/
   .tailwind-slide-panel {
     @apply fixed top-0 right-0 h-screen m-0 rounded-none bg-white shadow-lg overflow-hidden;
     transform: translateX(100%);
-    /*transition: transform 0.3s ease;*/
   }
 
   .dialog-enter-active {
     animation: slideInRight 0.3s ease-out forwards;
-    /*transform: translateX(0);*/
   }
 
   .dialog-exit-active {
@@ -126,9 +124,9 @@
       transform: translateX(100%);
     }
   }
-  //#endregion
+  /*#endregion*/
 
-  //#region FORM FIELD
+  /*#region FORM FIELD*/
   .mat-mdc-form-field {
     @apply w-full;
   }
@@ -156,7 +154,7 @@
   .suffix .mat-mdc-form-field-infix {
     display: flex;
   }
-  //#endregion
+  /*#endregion*/
 }
 
 @keyframes expand-in {
@@ -168,62 +166,6 @@
   }
 }
 
-//mat-expansion-panel {
-//  /*@apply text-neutral-300! bg-black/10! hover:bg-black/20! my-1!;*/
-//  @apply hover:bg-black/20!;
-//}
-
-//mat-expansion-panel-header {
-//  /*@apply py-2! bg-transparent! h-auto!;*/
-//  @apply py-2! h-auto!;
-//}
-
-//mat-nav-list {
-//  @apply p-0!;
-//}
-
-/*rb-sidebar-nav mat-list-item {*/
-/*  @apply px-0! py-2! rounded-sm! transition-all! hover:text-primary-color! dark:hover:text-primary-dark-color!;*/
-/*}*/
-//mat-list-item {
-//  @apply px-0! py-2! rounded-sm! transition-all! hover:text-primary! dark:hover:text-primary!;
-//}
-
-/*rb-sidebar-nav .routerLinkActive {*/
-/*  @apply bg-linear-to-r! from-primary-color-500! to-accent-color-500! dark:bg-primary-dark-color-400! [&>span>span]:text-white! dark:from-primary-dark-color-500! dark:to-accent-dark-color-500!;*/
-/*}*/
-/*rb-sidebar-nav .routerLinkActive {*/
-/*  @apply bg-linear-to-r! from-primary! to-secondary! [&>span>span]:text-white!;*/
-/*}*/
-
-//.rb-hint {
-//  @apply text-xs leading-3 mb-4 -mt-3;
-//}
-
-//.gradient-btn {
-//  @apply text-white! bg-linear-to-r! from-secondary! to-primary! disabled:opacity-50!;
-//}
-
-//.mat-mdc-dialog-content {
-//  @apply max-h-none!;
-//}
-
-
-
-//.mdc-checkbox__mixedmark {
-//  @apply border-red-500
-//}
-//
-//
-//@layer utilities {
-//
-//}
-
-//}
-
-//.border-highlight .mdc-text-field--outlined {
-//  @apply border-indigo-500 ring-2 ring-indigo-200;
-//}
 .input-select .mat-form-field-infix {
   display: inherit;
 }

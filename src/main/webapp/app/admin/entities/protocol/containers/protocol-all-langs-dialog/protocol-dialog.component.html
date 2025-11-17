@@ -249,7 +249,7 @@
                       <input matInput type="number" formControlName='repeat'/>
                     </mat-form-field>
                   </div>
-                  @if ((form.controls.protocol.controls.reminders.controls.repeat.value ?? 0) > 0) {
+                  @if (form.controls.protocol.controls.reminders.controls.repeat.value > 0) {
                     <div class="w-1/3">
                       <label for="unit" class="text-sm">Unit *</label>
                       <mat-form-field class='small-input' appearance='outline'>

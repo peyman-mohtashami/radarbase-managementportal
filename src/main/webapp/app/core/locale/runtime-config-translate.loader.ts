@@ -1,38 +1,36 @@
-import {Injectable} from '@angular/core';
+import {inject, Injectable} from '@angular/core';
 import {HttpClient} from '@angular/common/http';
 import {TranslateLoader} from '@ngx-translate/core';
-import {filter, from, Observable} from 'rxjs';
-import {Store} from '@ngrx/store';
-import {ConfigState} from '../config/models/config.model';
-import {instanceConfig} from '../config/store/config.selectors';
-import {switchMap, take} from 'rxjs/operators';
+import {from, Observable, switchMap} from 'rxjs';
+import {AppCustomizationService} from "../app-customization/services/app-customization.service";
+import {environment} from "../../../environments/environment";
 
 @Injectable({providedIn: 'root'})
 export class RuntimeConfigTranslateLoader implements TranslateLoader {
-  constructor(private http: HttpClient, private store: Store) {}
+  private appCustomizationService = inject(AppCustomizationService)
+  private http = inject(HttpClient);
 
   getTranslation(lang: string): Observable<any> {
-    return this.store.select(instanceConfig).pipe(
-      // Wait until config is actually loaded
-      filter((cfg: ConfigState | undefined): cfg is ConfigState => !!cfg),
-      take(1),
-      switchMap((cfg: ConfigState) => {
-        const base = (cfg as any).translationsBaseUrl || this.defaultBase();
-        const url = this.joinUrl(base, `${lang}.json`);
-        return from(
-          fetch(url, {
-            method: 'GET',
-          })
-        ).pipe(
-          switchMap(response => {
-            if (!response.ok) {
-              throw new Error(`Translation request failed with status ${response.status}`);
-            }
-            return response.json(); // Promise -> Observable via switchMap
-          })
-        );
-      })
-    );
+    const localeCustomization = this.appCustomizationService.localeCustomization();
+    const base = localeCustomization?.translationsBaseUrl || this.defaultBase();
+    const url = this.joinUrl(base, `${lang}.json`);
+
+    if (environment.production) {
+     return this.http.get(url);
+    } else {
+      return from(
+        fetch(url, {
+          method: 'GET',
+        })
+      ).pipe(
+        switchMap(response => {
+          if (!response.ok) {
+            throw new Error(`Translation request failed with status ${response.status}`);
+          }
+          return response.json(); // Promise -> Observable via switchMap
+        })
+      );
+    }
   }
 
   private defaultBase(): string {

@@ -18,10 +18,12 @@
               mat-raised-button
               type="button">
         @if (isLoading) {
+          <ng-container>
           <mat-icon>
             <mat-spinner diameter='20' />
           </mat-icon>
           {{ 'SHARED.dialog.deletingButton' | translate }}
+          </ng-container>
         } @else {
           {{ 'SHARED.dialog.yes' | translate }}
         }

@@ -65,6 +65,8 @@ export class UsersPageComponent implements OnInit, OnDestroy {
     pageSize: this.activatedRoute.snapshot.queryParams['pageSize'] ?? DEFAULT_PAGE_SIZE,
     length: 0,
   });
+
+
   sort$ = signal<RbSort>({
     sortField: this.activatedRoute.snapshot.queryParams['sortField'] ?? 'id',
     sortOrder: this.activatedRoute.snapshot.queryParams['sortOrder'] ?? 'desc',

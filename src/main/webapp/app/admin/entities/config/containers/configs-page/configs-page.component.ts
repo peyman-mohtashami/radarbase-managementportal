@@ -1,27 +1,20 @@
-import {Component, computed, effect, inject, OnDestroy, OnInit, signal, untracked, WritableSignal} from '@angular/core';
-import {ActivatedRoute, Params, Router} from '@angular/router';
+import {Component, effect, inject, OnDestroy, OnInit, signal, untracked, WritableSignal} from '@angular/core';
+import {ActivatedRoute, Router} from '@angular/router';
 
 
 import { DialogMode } from '../../../../enums/dialog';
 import {
-  FilterItem, TableElement,
-  // TableType
+  TableElement,
 } from '../../../../models/table.model';
 import { ConfigService } from '../../services/config.service';
-import {Observable, of, Subject} from 'rxjs';
-import { DomSanitizer, SafeUrl } from '@angular/platform-browser';
+import {Subject} from 'rxjs';
 import {ENTITY_NAME, ROLES} from "../../../../enums/entities";
-// import {TABLE_ANIMATION} from "../../../../animation";
 import {AppConfig} from "../../models/config";
-import {FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
-// import {ConfigPublishComponent} from "../../components/config-publish/config-publish.component";
+import {ReactiveFormsModule} from "@angular/forms";
 import {LoaderComponent} from "../../../../../shared/components/loader/loader.component";
 import {RbSort, TableQueryReflectorDirective} from "../../../../directives/table-query-reflector.directive";
 import {TranslatePipe} from "@ngx-translate/core";
-import {MatOption} from "@angular/material/core";
-import {MatFormField} from "@angular/material/input";
-import {MatLabel, MatSelect} from "@angular/material/select";
-import {MatAnchor, MatButton, MatIconButton} from "@angular/material/button";
+import {MatAnchor, MatButton} from "@angular/material/button";
 import {MatPaginator, PageEvent} from "@angular/material/paginator";
 import {ConfigTableRowComponent} from "../../components/config-table-row/config-table-row.component";
 import {
@@ -35,35 +28,23 @@ import {MatCheckbox} from "@angular/material/checkbox";
 import {ConfigConfigService} from "../../services/config-config.service";
 import {ConfigDialogService} from "../../services/config-dialog.service";
 import {AppClient} from "../../../client/models/client";
-import {JsonPipe} from "@angular/common";
 import {AppProject} from '../../../project/models/project';
 import {AppSubject} from "../../../subject/models/subject";
-// import {ConfigPublishComponent} from "../../components/config-publish/config-publish.component";
 
 @Component({
   selector: 'rb-configs-page',
   templateUrl: './configs-page.component.html',
-  // animations: TABLE_ANIMATION,
   imports: [
-    // MatFormField,
-    // MatLabel,
-    // MatSelect,
-    // MatOption,
-    // MatFormField,
-    // ConfigPublishComponent,
     LoaderComponent,
     TableQueryReflectorDirective,
     TranslatePipe,
     MatPaginator,
     ReactiveFormsModule,
-    // MatButton,
     MatAnchor,
     ConfigTableRowComponent,
     EntitiesPageHeaderComponent,
     MatCheckbox,
     DataTableFilterComponent,
-    JsonPipe,
-    // ConfigPublishComponent,
     MatButton
   ]
 })

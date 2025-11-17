@@ -11,5 +11,5 @@ import {MatProgressSpinner} from "@angular/material/progress-spinner";
   ],
 })
 export class LoaderComponent {
-  loadingText$ = input<string>();
+  loadingText = input<string>();
 }

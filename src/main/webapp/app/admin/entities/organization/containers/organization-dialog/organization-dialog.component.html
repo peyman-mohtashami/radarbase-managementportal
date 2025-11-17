@@ -28,7 +28,7 @@
                type="text"/>
         <mat-hint align="start">{{ValidatorHint.normalTextValidator}}</mat-hint>
 
-        @if (form.controls.name?.errors; as errors) {
+        @if (form.controls.name.errors; as errors) {
           <mat-error>
             @if (errors?.['duplicate']) {
               {{ "Organization name exists" }}
@@ -61,7 +61,7 @@
           <mat-hint align="start">{{ValidatorHint.longTextValidator}}</mat-hint>
           <mat-hint align="end">{{description.value.length}} / 255</mat-hint>
 
-          @if (form.controls.description?.errors; as errors) {
+          @if (form.controls.description.errors; as errors) {
             <mat-error>
               @if (errors?.['pattern']) {
                 {{ValidatorError.longTextValidator}}

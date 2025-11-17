@@ -1,35 +1,70 @@
-import {inject, Injectable} from '@angular/core';
-import {Observable} from "rxjs";
-import {map, take, tap} from 'rxjs/operators';
-import {select, Store} from '@ngrx/store';
+import {inject, Injectable, signal} from '@angular/core';
 import { TranslateService } from '@ngx-translate/core';
 import { DateAdapter } from '@angular/material/core';
-
-import { LocaleActions } from '../store/action.types';
-import { LocaleStorageItem } from '../enums/locale-storage-item';
-import {locale} from "../store/locale.selectors";
-import {localeConfig} from "../../config/store/config.selectors";
 import {registerLocaleData} from "@angular/common";
-
-import {Language} from '../../../shared/models/locale.model';
 import {Locale} from 'date-fns';
 
+import {Language} from '../../../shared/models/locale.model';
+import {AppCustomizationService} from "../../app-customization/services/app-customization.service";
+
 @Injectable({providedIn: 'root'})
-export class localeService {
-  private readonly store = inject(Store);
+export class LocaleService {
+  private readonly appCustomizationService = inject(AppCustomizationService);
   private readonly translate = inject(TranslateService);
   private readonly dateAdapter = inject(DateAdapter<string>);
 
-  /**
-   * Observable for current locale (from the store).
-   */
-  readonly locale$ = this.store.pipe(select(locale));
+  private _locales = signal<Language[]>([]);
+  readonly locales = this._locales.asReadonly();
 
-  /**
-   * Decide which Angular locale module to load for a given localeId.
-   * This is dynamic in the sense that it's resolved at runtime,
-   * but the paths in import() remain static (so bundling works).
-   */
+  private _currentLocale = signal<Language | undefined>(undefined);
+  readonly currentLocale = this._currentLocale.asReadonly();
+
+  init(): void {
+    const languages = this.appCustomizationService.localeCustomization().languages;
+    this.initLocales(languages);
+  }
+
+  switchLanguage(language: Language): void {
+    this.storeLocale(language.code);
+
+    document.dir = language.direction || 'ltr';
+    this.registerCulture(language);
+    this.translate.use(language.code).subscribe(() => {
+      this._currentLocale.set(language);
+    });
+  }
+
+  private initLocales(languages: Language[]) {
+    const browserLanguage = this.getBrowserLanguage(languages);
+    document.dir = browserLanguage.direction || 'ltr';
+    this.registerCulture(browserLanguage);
+    this._locales.set(languages);
+    this._currentLocale.set(browserLanguage);
+  }
+
+  private getBrowserLanguage(languages: Language[]) {
+    const availableCodes = languages.map(lang => lang.code);
+    this.translate.addLangs(availableCodes);
+
+    const browserLang = this.translate.getBrowserLang();
+    const storedLang = localStorage.getItem('locale');
+
+    const selectedLang = storedLang ?? (
+      browserLang && availableCodes.includes(browserLang)
+        ? browserLang
+        : availableCodes[0]
+    );
+
+    // Set to localStorage if not already stored
+    if (!storedLang) {
+      localStorage.setItem('locale', selectedLang);
+      this.translate.addLangs([selectedLang]);
+      this.translate.use(selectedLang);
+    }
+
+    return languages.find(lang => lang.code === selectedLang) || languages[0];
+  }
+
   private getAngularLocaleLoader(localeId: string): (() => Promise<{ default: any }>) | undefined {
     switch (localeId) {
       case 'en':
@@ -45,9 +80,6 @@ export class localeService {
     }
   }
 
-  /**
-   * Decide which date-fns locale module to load for a given localeId.
-   */
   private getDateFnsLocaleLoader(localeId: string): (() => Promise<Locale>) | undefined {
     switch (localeId) {
       case 'en':
@@ -65,82 +97,18 @@ export class localeService {
     }
   }
 
-  /**
-   * Initializes available locales and sets the app's default locale.
-   * Uses `localeConfig` from the store and initializes culture settings.
-   */
-  init(): Observable<Language[]> {
-    return this.store.select(localeConfig).pipe(
-      take(1),
-      tap((languages) => {
-        this.initLocales(languages)
-      })
-    );
+  private storeLocale(languageCode: string): void {
+    localStorage.setItem('locale', languageCode);
   }
 
-  /**
-   * Initializes translations, directionality, and dispatches initial locale state.
-   * @param languages Supported languages
-   */
-  private initLocales(languages: Language[]) {
-    const browserLanguage = this.getBrowserLanguage(languages);
-    document.dir = browserLanguage.direction || 'ltr';
-    this.registerCulture(browserLanguage);
-    this.store.dispatch(LocaleActions.initLocales({ languages, currentLanguage: browserLanguage }));
-  }
-
-  /**
-   * Detects and returns the most appropriate language from browser or localStorage.
-   * @param languages Supported language list
-   */
-  private getBrowserLanguage(languages: Language[]) {
-    const availableCodes = languages.map(lang => lang.code);
-    this.translate.addLangs(availableCodes);
-
-    const browserLang = this.translate.getBrowserLang();
-    const storedLang = localStorage.getItem(LocaleStorageItem.LOCALE);
-
-    const selectedLang = storedLang ?? (
-      browserLang && availableCodes.includes(browserLang)
-        ? browserLang
-        : availableCodes[0]
-    );
-
-    // Set to localStorage if not already stored
-    if (!storedLang) {
-      localStorage.setItem(LocaleStorageItem.LOCALE, selectedLang);
-      this.translate.addLangs([selectedLang]);
-      this.translate.use(selectedLang);
-    }
-
-    return languages.find(lang => lang.code === selectedLang) || languages[0];
-  }
-
-  /**
-   * Stores the selected language code in localStorage.
-   * @param languageCode Code to store
-   */
-  storeLocale(languageCode: string): void {
-    localStorage.setItem(LocaleStorageItem.LOCALE, languageCode);
-  }
-
-  /**
-   * Dispatches language switch action to the store.
-   * @param language The language switched to
-   */
-  private languageSwitched(language: Language): void {
-    this.store.dispatch(LocaleActions.languageSwitched({ currentLanguage: language }));
-  }
-
-  registerCulture(language: Language): void {
+  private registerCulture(language: Language): void {
     const localeCode = language.locale;
     if (!localeCode) return;
-
     const angularLocaleId =
       localeCode === 'en-GB' ? 'en-GB' : localeCode.substring(0, 2);
 
     this.localeInitializer(angularLocaleId)
-      .then(() => this.switchLanguage(language).subscribe())
+      .then(() => this.translate.use(language.code))
       .catch(err => console.warn('Error initializing locale', angularLocaleId, err));
   }
 
@@ -170,18 +138,5 @@ export class localeService {
     } else {
       console.warn(`date-fns locale loader for ${localeId} not found`);
     }
-  }
-
-  /**
-   * Switches language using ngx-translate and updates the store.
-   * @param language Language to switch to
-   */
-  private switchLanguage(language: Language): Observable<Language> {
-    this.storeLocale(language.code);
-
-    return this.translate.use(language.code).pipe(
-      tap(() => this.languageSwitched(language)),
-      map(() => language)
-    );
   }
 }

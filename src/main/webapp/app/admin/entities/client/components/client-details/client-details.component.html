@@ -7,7 +7,7 @@
 <ng-template #detailsTemplate let-property>
   @switch (property.name) {
     @case ('dynamic_registration') {
-      @if (entity$().additionalInformation?.['dynamic_registration']) {
+      @if (entity$().additionalInformation['dynamic_registration']) {
         <span class="text-green-700"><mat-icon>check</mat-icon></span>
       } @else {
         <span class="text-red-700"><mat-icon>clear</mat-icon></span>

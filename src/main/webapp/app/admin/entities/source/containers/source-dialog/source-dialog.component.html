@@ -39,7 +39,7 @@
         <input matInput formControlName='sourceName'
                placeholder=''
                required/>
-        @if (form.controls.sourceName?.errors; as errors) {
+        @if (form.controls.sourceName.errors; as errors) {
           <mat-error>
             @if (errors?.['pattern']) {
               {{ ValidatorError.normalTextValidator }}
@@ -59,7 +59,7 @@
                         appearance="outline">
           <input matInput formControlName='expectedSourceName'
                  placeholder=''/>
-          @if (form.controls.expectedSourceName?.errors; as errors) {
+          @if (form.controls.expectedSourceName.errors; as errors) {
             <mat-error>
               @if (errors?.['pattern']) {
                 {{ ValidatorError.normalTextValidator }}
@@ -87,7 +87,7 @@
                             subscriptSizing="fixed"
                             appearance='outline'>
               <input matInput formControlName='External-identifier'/>
-              @if (form.controls.attributes?.controls?.['External-identifier']?.errors; as errors) {
+              @if (form.controls.attributes.controls['External-identifier'].errors; as errors) {
                 <mat-error>
                   @if (errors?.['pattern']) {
                     {{ ValidatorError.normalTextValidator }}

@@ -133,7 +133,7 @@
 <!--                </div>-->
               }
               @case ('questionCount') {
-                {{ entity$().questions?.length || '-' }}
+                {{ entity$().questions.length || '-' }}
               }
               @case ('actions') {
                 <button mat-icon-button

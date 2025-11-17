@@ -2,11 +2,9 @@ import {Component, inject, OnDestroy, OnInit} from '@angular/core';
 import {ActivatedRoute, Router, RouterOutlet} from '@angular/router';
 import {FormControl, FormGroup, ReactiveFormsModule} from "@angular/forms";
 import { AppClient } from "../../models/client";
-import {TranslatePipe} from "@ngx-translate/core";
 import {MatFormField} from "@angular/material/input";
-import {MatLabel, MatSelect} from "@angular/material/select";
+import {MatSelect} from "@angular/material/select";
 import {MatOption} from "@angular/material/core";
-import {EntitiesPageHeaderComponent} from "../../../../components/entities-page-header/entities-page-header.component";
 import {ENTITY_NAME} from "../../../../enums/entities";
 import {ENTITIES} from "../../../../consts/entities";
 
@@ -16,9 +14,9 @@ import {ENTITIES} from "../../../../consts/entities";
   imports: [
     ReactiveFormsModule,
     MatFormField,
-    TranslatePipe,
     MatSelect,
-    MatOption, MatLabel, RouterOutlet, EntitiesPageHeaderComponent,
+    MatOption,
+    RouterOutlet,
   ]
 })
 export class ClientsSelectPageComponent implements OnInit, OnDestroy {

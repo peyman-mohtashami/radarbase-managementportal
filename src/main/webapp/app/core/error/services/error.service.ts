@@ -1,10 +1,13 @@
-import { Injectable } from '@angular/core';
+import {Injectable, signal} from '@angular/core';
 import { HttpErrorResponse } from '@angular/common/http';
+import {AppError} from "../models/error.model";
 
 @Injectable({
   providedIn: 'root',
 })
 export class ErrorService {
+  error = signal<AppError | null>(null);
+
   getClientMessage(error: Error): string[] {
     console.log(error);
     if (!navigator.onLine) {

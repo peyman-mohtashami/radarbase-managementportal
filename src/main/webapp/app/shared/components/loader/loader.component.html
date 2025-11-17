@@ -3,7 +3,7 @@
                diameter="30"
                color="primary"/>
 
-  @let _loadingText = loadingText$();
+  @let _loadingText = loadingText();
   @if (_loadingText) {
     <p>{{ _loadingText | translate }} ...</p>
   }

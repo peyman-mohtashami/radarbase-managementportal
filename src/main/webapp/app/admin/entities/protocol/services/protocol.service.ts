@@ -8,12 +8,12 @@ import {mockProtocols} from "../mock/protocols-2";
 import {ISO_LANGUAGES_MAP} from "../../questionnaire/models/questionnaire";
 import {RadarOption} from "../../../../shared/components/mat-dynamic-input/mat-dynamic-input.component";
 import {AppConfig, RadarConfig, RadarConfigBundle} from "../../config/models/config";
+import {environment} from "../../../../../environments/environment";
 
 export const DEFAULT_LANGUAGE = ISO_LANGUAGES_MAP['en'];
 
 @Injectable({providedIn: 'root'})
 export class ProtocolService {
-  localDevelopment = false;
 
   private http = inject(HttpClient);
 
@@ -63,7 +63,7 @@ export class ProtocolService {
 
   getAll(clientId: string, projectId?: string, subjectId?: string): Observable<AppProtocol[]> {
     clientId = 'armt-protocol';
-    if (!this.localDevelopment) { // server side config
+    if (environment.production) { // server side config
       const headers = new HttpHeaders().set('Authorization', 'Bearer ' + localStorage.getItem('access_token'));
       const baseUrl = 'http://localhost/appconfig/api';
 

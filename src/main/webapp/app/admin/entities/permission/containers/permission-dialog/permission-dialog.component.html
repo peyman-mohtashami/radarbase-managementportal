@@ -36,7 +36,7 @@
       <mat-form-field subscriptSizing="fixed"
                       appearance='outline'>
         <input matInput formControlName='email' required/>
-        @if (form.controls.email?.errors; as errors) {
+        @if (form.controls.email.errors; as errors) {
           <mat-error>
             @if (errors?.['required']) {
               {{ ValidatorError.requiredValidator | translate: {value: 'ADMIN.permission.search.label' | translate} }}
@@ -118,15 +118,17 @@
               mat-raised-button
               type="button">
         @if (loading$()) {
+          <ng-container>
           <mat-icon><mat-spinner diameter='20'></mat-spinner></mat-icon>
             {{ 'SHARED.dialog.deletingButton' | translate }}
+          </ng-container>
         } @else {
             {{ 'ADMIN.permission.remove' | translate }}
         }
       </button>
     }
     @if (dialogData.mode === DialogMode.ADD) {
-      <button [disabled]='!form?.valid || loading$() || !selectedUser$()'
+      <button [disabled]='!form.valid || loading$() || !selectedUser$()'
               (click)='onAction("save")'
               color="primary"
               mat-raised-button

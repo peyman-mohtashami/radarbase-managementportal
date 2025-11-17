@@ -17,7 +17,7 @@
       <rb-subject-group [group$]="entity$()['group']"/>
     }
     @case ('sources') {
-      @if (entity$().sources && entity$()?.sources?.length) {
+      @if (entity$().sources && entity$().sources?.length) {
         @for (source of entity$().sources; track source.sourceName) {
           <rb-tag class="bg-primary/10 text-primary">{{ source.sourceName }}</rb-tag>
         }

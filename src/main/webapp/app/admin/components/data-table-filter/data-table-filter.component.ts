@@ -1,5 +1,5 @@
 import {
-  Component,
+  Component, effect,
   inject,
   input,
   OnDestroy,
@@ -12,7 +12,7 @@ import {Subject} from 'rxjs';
 import {debounceTime, takeUntil} from 'rxjs/operators';
 import {DateAdapter, MatOption} from '@angular/material/core';
 
-import {Store} from "@ngrx/store";
+// import {Store} from "@ngrx/store";
 import {TranslatePipe} from "@ngx-translate/core";
 import {MatFormField, MatInput, MatPrefix, MatSuffix} from "@angular/material/input";
 import {
@@ -29,11 +29,12 @@ import {MatIconButton} from "@angular/material/button";
 import {ValidatorError} from '../../../shared/utils/validators';
 import {FormFieldType} from '../../models/dialog.model';
 import {FilterItem} from '../../models/table.model';
-import {locale} from '../../../core/locale/store/locale.selectors';
+// import {locale} from '../../../core/locale/store/locale.selectors';
 import {format, isValid, parse} from 'date-fns';
 import { enGB, nl, faIR } from 'date-fns/locale';
 import {LocalDateComponent} from '../../../core/locale/components/local-date/local-date.component';
 import {TagComponent} from '../../../shared/components/tag/tag.component';
+import {LocaleService} from "../../../core/locale/services/locale.service";
 
 export interface FilterEvent {
   [key: string]: string | null | undefined;
@@ -71,9 +72,10 @@ export class DataTableFilterComponent implements OnInit, OnDestroy {
   protected readonly ValidatorError = ValidatorError;
   protected readonly FilterType = FormFieldType;
 
+  localeService = inject(LocaleService);
   private router = inject(Router);
   private activatedRoute = inject(ActivatedRoute);
-  private store = inject(Store);
+  // private store = inject(Store);
   private dateAdapter = inject(DateAdapter<any>);
 
   filters$ = input<FilterItem[]>([]);
@@ -86,24 +88,34 @@ export class DataTableFilterComponent implements OnInit, OnDestroy {
 
   filterEnabled = false;
 
-  dateFormat = 'mm/dd/yyy';
+  // dateFormat = 'mm/dd/yyy';
   advancedFilterEnabled = false;
 
   _destroy$: Subject<void> = new Subject<void>();
 
-  ngOnInit(): void {
-    this.advancedFilterEnabled = !!this.filters$()?.find(filter => filter.advanced);
-
-    this.store.select(locale).pipe(
-      takeUntil(this._destroy$)
-    ).subscribe((state) => {
-      const rawLocale = state.currentLanguage?.locale;
+  constructor() {
+    effect(() => {
+      const rawLocale = this.localeService.currentLocale()?.locale;
       const angularLocaleId = rawLocale === 'en-GB' ? 'en-GB' : rawLocale?.substring(0,2);
       const dfLocaleMap: Record<string, any> = { 'en': enGB, 'en-GB': enGB, 'nl': nl, 'fa': faIR };
       const dfLocale = angularLocaleId ? (dfLocaleMap[angularLocaleId] || enGB) : enGB;
       this.dateAdapter?.setLocale(dfLocale);
-      this.dateFormat = state.currentLanguage?.dateFormat || 'mm/dd/yyy';
     });
+  }
+
+  ngOnInit(): void {
+    this.advancedFilterEnabled = !!this.filters$()?.find(filter => filter.advanced);
+
+    // this.store.select(locale).pipe(
+    //   takeUntil(this._destroy$)
+    // ).subscribe((state) => {
+    //   const rawLocale = state.currentLanguage?.locale;
+    //   const angularLocaleId = rawLocale === 'en-GB' ? 'en-GB' : rawLocale?.substring(0,2);
+    //   const dfLocaleMap: Record<string, any> = { 'en': enGB, 'en-GB': enGB, 'nl': nl, 'fa': faIR };
+    //   const dfLocale = angularLocaleId ? (dfLocaleMap[angularLocaleId] || enGB) : enGB;
+    //   this.dateAdapter?.setLocale(dfLocale);
+    //   this.dateFormat = state.currentLanguage?.dateFormat || 'mm/dd/yyy';
+    // });
 
     const filterGroup = this.filters$()?.reduce(
       (acc: { [key: string]: FormControl }, filterItem: FilterItem) => {

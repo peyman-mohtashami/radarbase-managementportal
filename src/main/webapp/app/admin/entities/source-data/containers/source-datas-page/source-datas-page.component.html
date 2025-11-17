@@ -56,7 +56,7 @@
     </div>
   }
 
-  @if (visibleEntities$()?.length) {
+  @if (visibleEntities$().length) {
     @for (entity of visibleEntities$(); track entity.id) {
       <rb-source-data-table-row [entity$]="entity"
                                 [entityUpdateTrigger$]="dialogService.dialogUpdateEvent$()"
@@ -72,7 +72,7 @@
   @if (entityService.total === 0) {
     <span class="py-4">{{ 'ADMIN.sourceData.noItemFound' | translate }}</span>
   } @else {
-    @if (!visibleEntities$()?.length) {
+    @if (!visibleEntities$().length) {
       <span class="py-4">{{ 'No item found with this filter' | translate }}</span>
     }
   }

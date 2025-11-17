@@ -8,6 +8,7 @@ import {
 } from "../mock/mock-configs";
 import { map } from "rxjs/operators";
 import {AppConfig, RadarConfig, RadarConfigBundle} from "../models/config";
+import {environment} from "../../../../../environments/environment";
 
 export const RESERVED_CONFIG_NAMES = [
   'measurements',
@@ -18,7 +19,6 @@ export const RESERVED_CONFIG_NAMES = [
 
 @Injectable({ providedIn: 'root' })
 export class ConfigService {
-  localDevelopment = false;
 
   private http = inject(HttpClient);
 
@@ -42,7 +42,7 @@ export class ConfigService {
   }
 
   getAll(clientId: string, projectId?: string, subjectId?: string): Observable<AppConfig[]> {
-    if (!this.localDevelopment) { // server side config
+    if (environment.production) { // server side config
       const headers = new HttpHeaders().set('Authorization', 'Bearer ' + localStorage.getItem('access_token'));
       const baseUrl = 'http://localhost/appconfig/api';
 

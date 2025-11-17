@@ -1,24 +1,23 @@
-import { Injectable } from '@angular/core';
+import {inject, Injectable} from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 import { tap } from 'rxjs/operators';
-import { Store } from '@ngrx/store';
+// import { Store } from '@ngrx/store';
 
-import { AuthState } from '../store/reducers';
-import { AuthActions } from "../store/action.types";
-import { user } from "../store/auth.selectors";
+// import { AuthState } from '../store/reducers';
+// import { AuthActions } from "../store/action.types";
+// import { user } from "../store/auth.selectors";
 import {ManagementPortalUser} from '../../../shared/models/auth.model';
+import {AuthService} from "./auth.service";
 
 @Injectable({providedIn: 'root'})
 export class ProfileService {
-  constructor(
-    private http: HttpClient,
-    private store: Store<AuthState>
-  ) {}
+  http = inject(HttpClient);
+  authService = inject(AuthService);
 
-  getUser(): Observable<ManagementPortalUser | undefined> {
-    return this.store.select(user);
-  }
+  // getUser(): Observable<ManagementPortalUser | undefined> {
+  //   return this.store.select(user);
+  // }
 
   requestResetPassword(email: string): Observable<void> {
     return this.http.post<void>('api/account/reset_password/init', email);
@@ -28,7 +27,8 @@ export class ProfileService {
     return this.http.post<ManagementPortalUser>('api/account', user).pipe(
       tap(() => {
         console.log(user);
-        this.store.dispatch(AuthActions.update({ user }))
+        this.authService.setUser(user);
+        // this.store.dispatch(AuthActions.update({ user }))
       })
     );
   }

@@ -10,7 +10,7 @@
   }
   @if (dialogData.mode === DialogMode.ADD || dialogData.mode === DialogMode.EDIT) {
     <form [formGroup]='form' novalidate>
-      @if (!dialogData.organization && !dialogData.entity?.organization) {
+      @if (!dialogData.organization && !dialogData.entity.organization) {
         <rb-mat-select-autocomplete formControlName='organization'
                                     [legend]="('ADMIN.project.organization.label' | translate) + ' *'"
                                     [options]='dialogData.organizations'
@@ -34,7 +34,7 @@
                       [appearance]='dialogData.entity ? "fill": "outline"'>
         <mat-hint align="start">{{ ValidatorHint.normalTextValidator }}</mat-hint>
         <input matInput formControlName='projectName' required/>
-        @if (form.controls.projectName?.errors; as errors) {
+        @if (form.controls.projectName.errors; as errors) {
           <mat-error>
             @if (errors?.['duplicate']) {
               {{ "Project Name exists" }}
@@ -57,7 +57,7 @@
                         subscriptSizing="fixed"
                         appearance='outline'>
           <input matInput formControlName='humanReadableProjectName'/>
-          @if (form.controls.humanReadableProjectName?.errors; as errors) {
+          @if (form.controls.humanReadableProjectName.errors; as errors) {
             <mat-error>
               @if (errors?.['pattern']) {
                 {{ ValidatorError.normalTextValidator }}
@@ -78,7 +78,7 @@
           <textarea matInput #description formControlName='description' rows='3' maxlength='255'></textarea>
           <mat-hint align="start">{{ ValidatorHint.longTextValidator }}</mat-hint>
           <mat-hint align="end">{{ description.value.length }} / 255</mat-hint>
-          @if (form.controls.description?.errors; as errors) {
+          @if (form.controls.description.errors; as errors) {
             <mat-error>
               @if (errors?.['pattern']) {
                 {{ ValidatorError.longTextValidator }}
@@ -97,7 +97,7 @@
                         subscriptSizing="fixed"
                         appearance='outline'>
           <input matInput formControlName='location'/>
-          @if (form.controls.location?.errors; as errors) {
+          @if (form.controls.location.errors; as errors) {
             <mat-error>
               @if (errors?.['pattern']) {
                 {{ ValidatorError.longTextValidator }}
@@ -148,10 +148,10 @@
           <input matInput [matDatepicker]='startDatePicker'
                  formControlName='startDate'
                  [min]="minDate" [max]="maxDate"
-                 [placeholder]='dateFormat'>
+                 [placeholder]='localeService.currentLocale()?.dateFormat || "dd/MM/yyyy"'>
           <mat-datepicker-toggle matSuffix [for]='startDatePicker'/>
           <mat-datepicker #startDatePicker/>
-          @if (form.controls.startDate?.errors; as errors) {
+          @if (form.controls.startDate.errors; as errors) {
             <mat-error>
               @if (errors?.['matDatepickerMin']) {
                 Date is out of range. It should be after 2000. <!-- TODO translate -->
@@ -178,10 +178,10 @@
           <input matInput [matDatepicker]='endDatePicker'
                  formControlName='endDate'
                  [min]="minDate" [max]="maxDate"
-                 [placeholder]='dateFormat'>
+                 [placeholder]='localeService.currentLocale()?.dateFormat || "dd/MM/yyyy"'>
           <mat-datepicker-toggle matSuffix [for]='endDatePicker'/>
           <mat-datepicker #endDatePicker/>
-          @if (form.controls.endDate?.errors; as errors) {
+          @if (form.controls.endDate.errors; as errors) {
             <mat-error>
               @if (errors?.['matDatepickerMin']) {
                 Date is out of range. It should be after 2000. <!-- TODO translate -->

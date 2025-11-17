@@ -52,7 +52,7 @@
     </div>
   }
 
-  @if (visibleEntities$()?.length) {
+  @if (visibleEntities$().length) {
     @for (entity of visibleEntities$(); track entity.timestamp) {
       <rb-revision-table-row [entity$]="entity"
                              [tableFields$]="tableFields"
@@ -67,7 +67,7 @@
   @if (entityService.total === 0) {
     <span class="py-4">{{ 'ADMIN.revision.noItemFound' | translate }}</span>
   } @else {
-    @if (!visibleEntities$()?.length) {
+    @if (!visibleEntities$().length) {
       <span class="py-4">{{ 'No item found with this filter' | translate }}</span>
     }
   }

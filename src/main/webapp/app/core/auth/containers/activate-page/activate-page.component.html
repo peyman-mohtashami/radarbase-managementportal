@@ -8,12 +8,12 @@
         {{ 'CORE.AUTH.ACTIVATION_PAGE.invalidKeyErrorDescription' | translate }}
       </p>
     } @else {
-      @if (success) {
+      @if (success()) {
         <p>
           {{ 'CORE.AUTH.ACTIVATION_PAGE.successMessage' | translate }}
         </p>
       }
-      @if (error) {
+      @if (error()) {
         <rb-message/>
         <p>
           {{ 'CORE.AUTH.ACTIVATION_PAGE.errorMessage' | translate }}

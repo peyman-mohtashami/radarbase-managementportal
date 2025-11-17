@@ -53,7 +53,7 @@ import {UNITS} from "./models/unit";
 import {
   TimeFromZeroFormArrayComponent
 } from "./components/custom-form-controls/time-from-zero-form-array/time-from-zero-form-array.component";
-import {Store} from "@ngrx/store";
+// import {Store} from "@ngrx/store";
 
 @Component({
   selector: 'rb-protocol-dialog',
@@ -69,7 +69,6 @@ import {Store} from "@ngrx/store";
     MatError,
     MatDivider,
     DialogActionsComponent,
-    MatAnchor,
     DialogBodyDescriptionComponent,
     DialogActionsComponent,
     MatSelect,
@@ -90,7 +89,7 @@ import {Store} from "@ngrx/store";
 export class ProtocolDialogComponent implements OnInit, AfterViewInit {
   protocolStateService = inject(ProtocolStateService);
 
-  private store = inject(Store);
+  // private store = inject(Store);
   private configService = inject(ProtocolConfigService);
   private dialogRef = inject(MatDialogRef<ProtocolDialogComponent>);
   public dialogData = inject(MAT_DIALOG_DATA) as {

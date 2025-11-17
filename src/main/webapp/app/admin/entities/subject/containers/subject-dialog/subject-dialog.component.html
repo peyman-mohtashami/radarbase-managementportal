@@ -74,10 +74,10 @@
                         appearance="outline">
           <input matInput [matDatepicker]="picker"
                  formControlName='dateOfBirth'
-                 [placeholder]='dateFormat'>
+                 [placeholder]='localeService.currentLocale()?.dateFormat || "dd/MM/yyyy"'>
           <mat-datepicker-toggle matSuffix [for]="picker"/>
           <mat-datepicker #picker/>
-          @if (form.controls.dateOfBirth?.errors; as errors) {
+          @if (form.controls.dateOfBirth.errors; as errors) {
             <mat-error>
               @if (errors?.['matStartDateInvalid']) {
                 {{ 'ADMIN.subject.dateOfBirth.invalid' | translate }}
@@ -178,17 +178,19 @@
               mat-raised-button
               type="button">
         @if (loading$()) {
+          <ng-container>
           <mat-icon>
             <mat-spinner diameter='20'></mat-spinner>
           </mat-icon>
           {{ 'SHARED.dialog.deletingButton' | translate }}
+          </ng-container>
         } @else {
           {{ 'SHARED.dialog.yes' | translate }}
         }
       </button>
     }
     @if (dialogData.mode === DialogMode.EDIT) {
-      <button [disabled]='!form?.valid || !form?.dirty || loading$()'
+      <button [disabled]='!form.valid || !form.dirty || loading$()'
               (click)='onAction(dialogData.mode)'
               mat-raised-button
               color="primary"
@@ -202,7 +204,7 @@
       </button>
     }
     @if (dialogData.mode === DialogMode.ADD) {
-      <button [disabled]='!form?.valid || loading$()'
+      <button [disabled]='!form.valid || loading$()'
               (click)='onAction(dialogData.mode)'
               color="primary"
               mat-raised-button

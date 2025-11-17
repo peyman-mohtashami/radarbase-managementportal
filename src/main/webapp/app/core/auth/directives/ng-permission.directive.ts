@@ -1,6 +1,6 @@
 import {
-  Directive,
-  EmbeddedViewRef,
+  Directive, effect,
+  EmbeddedViewRef, inject,
   Input,
   OnDestroy,
   TemplateRef,
@@ -8,37 +8,50 @@ import {
 } from '@angular/core';
 import {Subject} from 'rxjs';
 import {AuthService} from '../services/auth.service';
-import {takeUntil} from 'rxjs/operators';
 import {ManagementPortalUser} from '../../../shared/models/auth.model';
 
 @Directive({
   selector: '[rbPermission]',
 })
 export class RbPermissionDirective implements OnDestroy {
+
+  authService = inject(AuthService);
+  private templateRef = inject(TemplateRef<never>);
+  private _viewContainer = inject(ViewContainerRef);
+
   private _thenTemplateRef: TemplateRef<any> | null = null;
   private _elseTemplateRef: TemplateRef<any> | null = null;
   private _thenViewRef: EmbeddedViewRef<any> | null = null;
   private _elseViewRef: EmbeddedViewRef<any> | null = null;
 
-  private _user?: ManagementPortalUser;
+  private _user: ManagementPortalUser | null = this.authService.user()
   private _roles?: { role: string; entityName?: string }[];
   private _hasPermission?: boolean;
   // private hasView = false;
   private _destroy$: Subject<void> = new Subject<void>();
 
   constructor(
-    private templateRef: TemplateRef<never>,
-    private _viewContainer: ViewContainerRef,
-    private authService: AuthService
+    // private templateRef: TemplateRef<never>,
+    // private _viewContainer: ViewContainerRef,
+    // private authService: AuthService
   ) {
-    this._thenTemplateRef = templateRef;
-    this.authService.getUserFromStore().pipe(takeUntil(this._destroy$)).subscribe({
-      next: (user) => {
-        this._user = user;
-        this.checkPermission();
-        this._updateView();
-      },
+    this._thenTemplateRef = this.templateRef;
+
+    effect(() => {
+      this._user = this.authService.user()
+      this.checkPermission();
+      this._updateView();
     });
+    // this._user = this.authService.user()
+    // this.checkPermission();
+    // this._updateView();
+    // this.authService.getUserFromStore().pipe(takeUntil(this._destroy$)).subscribe({
+    //   next: (user) => {
+    //     this._user = user;
+    //     this.checkPermission();
+    //     this._updateView();
+    //   },
+    // });
   }
 
   ngOnDestroy(): void {

@@ -2,9 +2,8 @@ import {Component, input, OnInit, viewChild} from '@angular/core';
 import {ENTITY_NAME, ROLES} from '../../enums/entities';
 import {ENTITIES} from '../../consts/entities';
 import {animate, state, style, transition, trigger,} from '@angular/animations';
-import {Store} from '@ngrx/store';
-import {isMenuOpen} from '../../../core/store/ui.selectors';
-import {NgTemplateOutlet} from "@angular/common";
+// import {Store} from '@ngrx/store';
+// import {isMenuOpen} from '../../../core/store/ui.selectors';
 import {RbPermissionDirective} from "../../../core/auth/directives/ng-permission.directive";
 import {
   MatAccordion,
@@ -46,7 +45,6 @@ export interface NavGroupItem {
     MatExpansionPanel,
     MatTooltip,
     TranslatePipe,
-    NgTemplateOutlet,
     MatNavList,
     MatListItem,
     RouterLink,
@@ -201,7 +199,7 @@ export class SidebarNavComponent implements OnInit {
 
   expandedElement = true;
 
-  constructor(private store: Store) {}
+  // constructor(private store: Store) {}
 
   ngOnInit() {
     // this.store.select(isMenuOpen).subscribe((isMenuOpen) => {

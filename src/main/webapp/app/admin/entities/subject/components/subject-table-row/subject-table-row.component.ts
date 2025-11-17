@@ -19,7 +19,6 @@ import {ActionsComponent} from '../actions/actions.component';
 import {SelectionModel} from '@angular/cdk/collections';
 import {SubjectDialogMode} from '../../enums/dialog';
 import {TruncatePipe} from '../../../../../shared/pipes/truncate-pipe';
-import {JsonPipe} from '@angular/common';
 import {TagComponent} from '../../../../../shared/components/tag/tag.component';
 
 @Component({
@@ -38,7 +37,6 @@ import {TagComponent} from '../../../../../shared/components/tag/tag.component';
     ActionsComponent,
     TruncatePipe,
     MatTooltip,
-    JsonPipe,
     TagComponent,
   ]
 })

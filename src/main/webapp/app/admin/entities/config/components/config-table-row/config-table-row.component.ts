@@ -2,28 +2,20 @@ import {Component, effect, inject, input, signal, untracked} from "@angular/core
 import {DetailType} from "../../../../enums/detail-type";
 import {ROLES} from "../../../../enums/entities";
 import {DialogMode} from "../../../../enums/dialog";
-// import {TABLE_ANIMATION} from "../../../../animation";
 import {MatCard} from "@angular/material/card";
 import {MatIconButton} from "@angular/material/button";
 import {TableElement} from '../../../../models/table.model';
 import {AppConfig} from '../../models/config';
 import {UpdateTrigger} from '../../services/config-dialog.service';
-import {ActionsComponent} from '../actions/actions.component';
-import {JsonPipe} from '@angular/common';
 import {ActivatedRoute, Router} from "@angular/router";
-import {TagComponent} from "../../../../../shared/components/tag/tag.component";
 import {MatTooltip} from "@angular/material/tooltip";
 
 @Component({
   selector: 'rb-config-table-row',
   templateUrl: './config-table-row.component.html',
-  // animations: TABLE_ANIMATION,
   imports: [
     MatCard,
     MatIconButton,
-    ActionsComponent,
-    JsonPipe,
-    TagComponent,
     MatTooltip,
   ]
 })
